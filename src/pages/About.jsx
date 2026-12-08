@@ -24,7 +24,7 @@ export default function About() {
   usePageSeo({
     title: "About Uttam Marakana",
     description:
-      "Learn about Uttam Marakana's experience in Shopify development, React frontend engineering, ecommerce optimization, and performance-focused delivery.",
+      "Learn about Uttam Marakana's approach to Shopify development, React frontend engineering, and building clear, performance-focused interfaces.",
     path: "/about",
     image: profileImage,
     keywords: [
@@ -44,53 +44,6 @@ export default function About() {
       },
     },
   });
-
-  const skills = [
-    {
-      title: "Frontend Development",
-      items: [
-        "ReactJS",
-        "JavaScript (ES6+)",
-        "HTML5",
-        "CSS3",
-        "Redux",
-        "Tailwind CSS",
-        "Bootstrap",
-        "Responsive Design",
-        "Mobile-First Development",
-      ],
-    },
-    {
-      title: "Shopify & E-Commerce",
-      items: [
-        "Shopify Theme Development",
-        "Liquid Templating",
-        "Section-Based Themes",
-        "Theme Customisation",
-        "Responsive Storefront Development",
-        "Conversion-Focused UI",
-      ],
-    },
-    {
-      title: "Integrations & Backend",
-      items: [
-        "REST API Integration",
-        "Firebase Authentication",
-        "Firestore",
-        "Third-Party Shopify App Integration",
-      ],
-    },
-    {
-      title: "Development & Performance",
-      items: [
-        "Git",
-        "GitHub",
-        "Debugging",
-        "Performance Optimisation",
-        "Cross-Browser Compatibility",
-      ],
-    },
-  ];
 
   return (
     <section className="pt-6 pb-8">
@@ -155,114 +108,21 @@ export default function About() {
           </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="premium-panel p-6 md:p-8">
-            <span className="eyebrow">Working principles</span>
-            <h2 className="section-title mt-5">How I usually approach the build.</h2>
-            <div className="mt-8 space-y-5">
-              {principles.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
-                >
-                  <h3 className="font-(--font-display) text-2xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-(--text-2)">
-                    {item.body}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="premium-panel p-6 md:p-8">
-            <span className="eyebrow">Skill snapshot</span>
-            <h2 className="section-title mt-5">
-              Capabilities that show up repeatedly.
-            </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {skills.map((group) => (
-                <article
-                  key={group.title}
-                  className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
-                >
-                  <h3 className="text-xl font-semibold">{group.title}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-full border border-(--line-soft) px-3 py-2 text-sm text-(--text-2)"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr]">
-          <div className="premium-panel p-6 md:p-8">
-            <span className="eyebrow">Education</span>
-            <h2 className="section-title mt-5">
-              Academic base with frontend-specialized delivery on top.
-            </h2>
-            <article className="mt-8 rounded-3xl border border-(--line-soft) bg-white/6 p-5">
-              <h3 className="font-(--font-display) text-2xl">
-                {personal.education.degree}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-(--text-2)">
-                {personal.education.institution}
-              </p>
-              <p className="mt-4 text-xs uppercase tracking-[0.22em] text-(--brand-2)">
-                {personal.education.result}
-              </p>
-            </article>
-          </div>
-
-          <div className="premium-panel p-6 md:p-8">
-            <span className="eyebrow">Currently learning</span>
-            <h2 className="section-title mt-5">
-              Expanding from frontend execution into broader commerce systems.
-            </h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {personal.currentLearning.map((item) => (
-                <article
-                  key={item}
-                  className="rounded-3xl border border-(--line-soft) bg-white/6 px-5 py-5 text-sm leading-7 text-(--text-2)"
-                >
-                  {item}
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-
         <div className="premium-panel px-6 py-8 md:px-10">
-          <span className="eyebrow">Experience</span>
-          <h2 className="section-title mt-5">Professional timeline</h2>
-          <div className="mt-8 grid gap-5">
-            {personal.experience.map((exp) => (
+          <span className="eyebrow">Working principles</span>
+          <h2 className="section-title mt-5">How I approach the work.</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {principles.map((item) => (
               <article
-                key={`${exp.company}-${exp.duration}`}
-                className="rounded-[1.75rem] border border-(--line-soft) bg-white/6 px-5 py-5 md:px-6"
+                key={item.title}
+                className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
               >
-                <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                  <div>
-                    <h3 className="font-(--font-display) text-3xl leading-none">
-                      {exp.role}
-                    </h3>
-                    <p className="mt-3 text-base text-(--text-2)">
-                      {exp.company}
-                    </p>
-                  </div>
-                  <p className="text-sm uppercase tracking-[0.2em] text-(--text-2)">
-                    {exp.duration}
-                  </p>
-                </div>
+                <h3 className="font-(--font-display) text-2xl">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-(--text-2)">
+                  {item.body}
+                </p>
               </article>
             ))}
           </div>

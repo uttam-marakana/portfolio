@@ -62,6 +62,20 @@ describe("app routes", () => {
     ).toBeInTheDocument();
   });
 
+  it("keeps the about page focused on the introduction and working principles", async () => {
+    renderAppAt("/about");
+
+    expect(
+      await screen.findByRole("heading", {
+        name: /frontend delivery with more structure, less wasted motion\./i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /how i approach the work\./i }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/professional timeline/i)).not.toBeInTheDocument();
+  });
+
   it("renders the resume page", async () => {
     renderAppAt("/resume");
 

@@ -104,10 +104,10 @@ export default function Resume() {
                   Frontend experience presented for faster hiring decisions.
                 </h1>
                 <p className="section-copy mt-5">
-                  {personal.summary} This page is structured for recruiters,
-                  clients, and teams who need a quicker view of current role,
-                  relevant experience, and delivery strengths without opening the
-                  PDF first.
+                  {personal.summary} This page brings together the details
+                  recruiters typically scan first: experience, skills,
+                  education, and contact information. Open or download the PDF
+                  for the complete CV.
                 </p>
 
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row">
