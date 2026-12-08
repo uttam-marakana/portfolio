@@ -97,7 +97,7 @@ export default function Resume() {
           <BackButton fallback="/" />
 
           <div className="premium-panel overflow-hidden px-6 py-8 md:px-10 md:py-10">
-            <div className="grid gap-8 xl:grid-cols-[1.08fr_0.92fr] xl:items-center">
+            <div className="grid gap-8 xl:grid-cols-[1.08fr_0.92fr] xl:items-start">
               <div>
                 <span className="eyebrow">Resume</span>
                 <h1 className="section-title mt-5">
@@ -152,20 +152,8 @@ export default function Resume() {
                     <p className="metric-label mt-3">Academic base</p>
                   </div>
                 </div>
-              </div>
 
-              <div className="grid gap-5">
-                <div className="premium-panel p-4 md:p-5">
-                  <img
-                    src={profileImage}
-                    alt="Uttam Marakana portrait"
-                    width="320"
-                    height="400"
-                    className="aspect-4/5 w-full rounded-3xl object-cover"
-                  />
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <div className="metric-card">
                     <p className="metric-label">Current role</p>
                     <p className="mt-3 text-lg font-medium">
@@ -185,6 +173,16 @@ export default function Resume() {
                     </p>
                   </div>
                 </div>
+              </div>
+
+              <div className="premium-panel p-4 md:p-5">
+                <img
+                  src={profileImage}
+                  alt="Uttam Marakana portrait"
+                  width="320"
+                  height="400"
+                  className="aspect-4/5 w-full rounded-3xl object-cover"
+                />
               </div>
             </div>
           </div>
