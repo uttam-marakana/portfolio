@@ -175,7 +175,7 @@ export default function ProjectDetails() {
                     </div>
                   </div>
 
-                  <div className="project-media-stage aspect-16/11 overflow-hidden p-5 md:p-6 xl:p-7">
+                  <div className="project-media-stage aspect-4/3 overflow-hidden p-5 md:aspect-16/11 md:p-6 xl:p-7">
                     <ProjectImage
                       src={project.image}
                       loading="eager"

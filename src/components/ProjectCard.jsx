@@ -18,7 +18,7 @@ export default function ProjectCard({ project }) {
       <Link to={getProjectDetailsPath(project.id)} className="block h-full">
         <article className="premium-panel group flex h-full flex-col overflow-hidden">
           <div className="relative border-b border-(--line-soft)">
-            <div className="project-media-stage aspect-16/10 overflow-hidden px-4 pt-4 pb-3 md:px-5 md:pt-5 md:pb-4">
+            <div className="project-media-stage aspect-4/3 overflow-hidden px-4 pt-4 pb-3 md:aspect-16/10 md:px-5 md:pt-5 md:pb-4">
               <ProjectImage
                 src={project.image}
                 alt={project.title}
