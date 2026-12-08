@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
-import personal from "../data/personal";
 import BackButton from "../components/BackButton";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl } from "../lib/site";
-import profileImage from "../assets/profile.png";
+import { useSiteContent } from "../context/siteContent-context";
 
 const principles = [
   {
@@ -21,12 +20,15 @@ const principles = [
 ];
 
 export default function About() {
+  const { content } = useSiteContent();
+  const { personal, site } = content;
+
   usePageSeo({
     title: "About Uttam Marakana",
     description:
       "Learn about Uttam Marakana's approach to Shopify development, React frontend engineering, and building clear, performance-focused interfaces.",
     path: "/about",
-    image: profileImage,
+    image: site.profileImage,
     keywords: [
       "about Uttam Marakana",
       "Shopify experience",
@@ -52,10 +54,10 @@ export default function About() {
 
         <div className="premium-panel overflow-hidden px-6 py-8 md:px-10 md:py-10">
           <div className="grid gap-8 xl:grid-cols-[0.95fr_1.05fr] xl:items-center">
-            <div className="premium-panel p-4 md:p-5">
+            <div className="premium-panel mx-auto w-full max-w-md p-4 md:p-5 xl:max-w-none">
               <img
-                src={profileImage}
-                alt="Uttam Marakana portrait"
+                src={site.profileImage}
+                alt={`${site.name} portrait`}
                 width="320"
                 height="400"
                 className="aspect-4/5 w-full rounded-3xl object-cover"

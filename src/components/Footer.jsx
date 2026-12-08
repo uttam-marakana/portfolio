@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import SocialLinks from "./SocialLinks";
-import mainLogo from "../assets/logo.webp";
 import { motion } from "framer-motion";
 import { FaPlus } from "react-icons/fa";
+import { useSiteContent } from "../context/siteContent-context";
 
 function FooterAccordion({ title, children, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -44,6 +44,9 @@ function FooterAccordion({ title, children, defaultOpen = true }) {
 }
 
 export default function Footer() {
+  const { content } = useSiteContent();
+  const { site } = content;
+
   return (
     <motion.footer
       className="pb-6 pt-10"
@@ -62,8 +65,8 @@ export default function Footer() {
             <div className="text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
                 <img
-                  src={mainLogo}
-                  alt="Uttam Marakana Logo"
+                  src={site.logoImage}
+                  alt={`${site.name} logo`}
                   width="48"
                   height="48"
                   className="h-12 w-12 rounded-2xl border border-(--line-soft) bg-white/8 p-2"
@@ -71,17 +74,16 @@ export default function Footer() {
 
                 <div>
                   <h3 className="text-(--text-1) font-semibold text-lg">
-                    Uttam Marakana
+                    {site.name}
                   </h3>
                   <p className="text-sm text-(--text-2)">
-                    Shopify & React Developer
+                    {site.role}
                   </p>
                 </div>
               </div>
 
               <p className="text-sm leading-relaxed max-w-sm mx-auto lg:mx-0 text-(--text-2)">
-                Conversion-aware ecommerce builds, frontend systems with better
-                structure, and interfaces that feel sharp under pressure.
+                {site.footerDescription}
               </p>
             </div>
 

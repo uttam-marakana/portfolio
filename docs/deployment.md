@@ -8,13 +8,17 @@ The portfolio has two deployment surfaces:
 Vercel
   └── React/Vite frontend
 
+Supabase
+  └── Portfolio content, admin authentication, and media storage
+
 Firebase
-  └── Firestore database + Security Rules
+  └── Firestore database + Security Rules for contact submissions
 ```
 
 The Vercel deployment serves the static Vite application.
 
-Firebase provides the Firestore data service used by the contact form.
+Supabase provides admin-managed portfolio content. Firebase continues to
+provide the Firestore data service used by the contact form.
 
 ## 2. Vercel Deployment
 
@@ -58,6 +62,8 @@ VITE_FIREBASE_PROJECT_ID
 VITE_FIREBASE_STORAGE_BUCKET
 VITE_FIREBASE_MESSAGING_SENDER_ID
 VITE_FIREBASE_APP_ID
+VITE_SUPABASE_URL
+VITE_SUPABASE_ANON_KEY
 VITE_SITE_URL
 ```
 
@@ -95,7 +101,38 @@ The sitemap is assembled from:
 
 The robots file points crawlers to the generated sitemap.
 
-## 5. Local Production Verification
+## 5. Supabase Admin Setup
+
+The private `/admin` route uses Supabase email/password authentication,
+Postgres with row-level security, and a public media bucket. The frontend only
+uses the Supabase URL and anon key; never put a service-role key in a `VITE_`
+variable or the repository.
+
+1. Create a Supabase project and configure its Auth email provider. Disable
+   public sign-ups; create or invite the single administrator account from the
+   Supabase dashboard.
+2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` locally and in Vercel.
+3. Run [`supabase/schema.sql`](../supabase/schema.sql) in the Supabase SQL
+   Editor. It creates the content tables, RLS policies, and `portfolio-media`
+   bucket.
+4. Add the administrator account to the allowlist. Replace the email below
+   with the account created in step 1:
+
+   ```sql
+   insert into public.portfolio_admins (user_id)
+   select id from auth.users where email = 'you@example.com'
+   on conflict do nothing;
+   ```
+
+5. Deploy the site, open `/admin`, and sign in. The editors start with the
+   current local content; saving a section publishes it immediately.
+
+The dashboard manages projects and galleries, resume/profile data, homepage
+and services copy, site identity, social links, and uploaded images/PDFs. Public
+visitors can read portfolio content but only allowlisted administrators can
+change it.
+
+## 6. Local Production Verification
 
 Run:
 
@@ -119,7 +156,7 @@ Then verify:
 - generated `robots.txt` exists;
 - images and resume assets load.
 
-## 6. Firebase Setup
+## 7. Firebase Setup
 
 The application uses the Firebase Web SDK and Firestore.
 
@@ -131,7 +168,7 @@ VITE_FIREBASE_*
 
 When these values are absent, the app intentionally disables the contact form.
 
-## 7. Firestore Rules Deployment
+## 8. Firestore Rules Deployment
 
 The repository contains:
 

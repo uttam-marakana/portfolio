@@ -2,19 +2,14 @@
 
 ## 1. Security Model
 
-Portfolio is primarily a client-side application. The most important security boundary is therefore the external service authorization layer, especially Firestore Security Rules.
+Portfolio is primarily a client-side application. Authorization must be
+enforced by the external services: Supabase row-level security for content and
+Firestore Security Rules for contact submissions.
 
 ```text
-Browser validation
-       │
-       ▼
-Firebase Web SDK
-       │
-       ▼
-Firestore Security Rules
-       │
-       ├── allow valid contact creates
-       └── deny reads/updates/deletes
+Browser
+  ├── Supabase Auth → Postgres RLS → portfolio content
+  └── Firebase Web SDK → Firestore Rules → contact submissions
 ```
 
 Client-side validation improves UX but must not be treated as authoritative security.
@@ -29,9 +24,13 @@ These values are exposed to the browser as part of the frontend build.
 
 Firebase web configuration values are not equivalent to server-side secrets. The Firebase API key and related web configuration identify the Firebase project, while Firestore Rules determine whether an operation is authorized.
 
+`VITE_SUPABASE_ANON_KEY` is also public client configuration. Supabase RLS,
+not the frontend, determines whether a request can change content.
+
 Do not place:
 
 - Firebase Admin credentials
+- Supabase service-role keys
 - service-account private keys
 - GitHub personal access tokens
 - private API credentials
@@ -51,7 +50,25 @@ When configuration is incomplete:
 
 This prevents an incomplete local environment from producing misleading successful submissions.
 
-## 4. Firestore Rules
+## 4. Supabase Admin and Content
+
+The private `/admin` route uses Supabase email/password authentication. Public
+sign-up should be disabled; create the single administrator account through
+the Supabase dashboard and add its user ID to `portfolio_admins` using the
+documented SQL setup.
+
+[`supabase/schema.sql`](../supabase/schema.sql) enables row-level security:
+
+- visitors can read published portfolio content and public media;
+- only allowlisted admin users can insert, update, or delete content;
+- only allowlisted admins can upload, update, or delete media;
+- browser clients cannot add themselves to the administrator allowlist.
+
+The JSON editor validates content shape for usability, but those checks are
+not a security boundary. Database and Storage RLS policies remain authoritative.
+Never use a Supabase service-role key in the browser or a `VITE_*` variable.
+
+## 5. Firestore Rules
 
 The `contacts` collection allows only `create`.
 
@@ -124,7 +141,7 @@ allow delete: false
 
 This prevents the public client from reading or modifying existing contact submissions.
 
-## 5. Contact Form Validation
+## 6. Contact Form Validation
 
 The contact page performs several client-side checks before sending:
 
@@ -140,7 +157,7 @@ The hidden `website` field acts as a basic bot honeypot.
 
 A populated honeypot field causes the submission to be rejected before Firestore access.
 
-## 6. Service Detection
+## 7. Service Detection
 
 The form derives a service category from the explicit project type or message text.
 
@@ -155,7 +172,7 @@ General
 
 This value is also validated by Firestore Rules, preventing an arbitrary category from being stored through direct client manipulation.
 
-## 7. Abuse Considerations
+## 8. Abuse Considerations
 
 The current application does not implement:
 
@@ -170,7 +187,7 @@ Firestore Rules restrict document shape and content lengths, but they do not pro
 
 If the public contact form becomes a spam target, move submission handling behind a backend endpoint or serverless function and add rate limiting/bot protection there.
 
-## 8. GitHub API Security
+## 9. GitHub API Security
 
 The application requests public GitHub repository data directly from the browser.
 
@@ -190,7 +207,7 @@ Risks:
 
 The application catches README request failures and renders a fallback message.
 
-## 9. External Markdown Rendering
+## 10. External Markdown Rendering
 
 README content returned by GitHub is rendered through `react-markdown`.
 
@@ -200,13 +217,13 @@ That keeps the README rendering model narrower than a raw HTML injection pipelin
 
 External Markdown should still be treated as untrusted content, especially if the rendering configuration changes in the future.
 
-## 10. External Links
+## 11. External Links
 
 Project previews, GitHub links, LinkedIn links, and other external destinations should remain explicitly marked as external.
 
 Where a new-tab link is used, `rel="noreferrer"` should remain in place unless there is a deliberate reason to change it.
 
-## 11. Client-Side Storage
+## 12. Client-Side Storage
 
 The application stores only the selected theme in browser `localStorage`:
 
@@ -216,7 +233,7 @@ theme = dark | light
 
 No authentication tokens, contact submissions, or private application data are stored there.
 
-## 12. Firebase Data Minimization
+## 13. Firebase Data Minimization
 
 The contact form stores only information needed for a project inquiry:
 
@@ -230,7 +247,7 @@ The contact form stores only information needed for a project inquiry:
 
 The application does not currently expose contact records in the frontend.
 
-## 13. Deployment Security
+## 14. Deployment Security
 
 Production deployments should ensure:
 
@@ -240,7 +257,7 @@ Production deployments should ensure:
 - GitHub tokens are never added to client environment variables;
 - preview deployments do not accidentally point at unintended production data.
 
-## 14. Security Checklist
+## 15. Security Checklist
 
 Before deployment:
 
@@ -258,7 +275,7 @@ Before deployment:
 - [ ] `npm run test:run` passes.
 - [ ] `npm run build` passes.
 
-## 15. Future Hardening
+## 16. Future Hardening
 
 If the portfolio becomes a higher-volume lead-generation system, consider:
 

@@ -4,8 +4,8 @@ import { FaShopify, FaReact } from "react-icons/fa";
 import PageTransition from "../components/PageTransition";
 import ProjectCard from "../components/ProjectCard";
 import BackButton from "../components/BackButton";
-import projectsData from "../data/projectsData";
 import { SearchContext } from "../context/search-context";
+import { useSiteContent } from "../context/siteContent-context";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl, getProjectDetailsPath } from "../lib/site";
 
@@ -73,12 +73,14 @@ function matchesProject(project, searchTerm) {
 
 export default function Projects() {
   const { searchTerm } = useContext(SearchContext);
+  const { content } = useSiteContent();
+  const { projects } = content;
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
-  const totalProjects = projectsData.length;
+  const totalProjects = projects.length;
 
   const filteredProjects = useMemo(
-    () => projectsData.filter((project) => matchesProject(project, normalizedSearchTerm)),
-    [normalizedSearchTerm],
+    () => projects.filter((project) => matchesProject(project, normalizedSearchTerm)),
+    [normalizedSearchTerm, projects],
   );
 
   usePageSeo({
@@ -148,7 +150,7 @@ export default function Projects() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {categoryCards.map((category) => {
               const Icon = category.icon;
-              const projectCount = projectsData.filter(
+              const projectCount = projects.filter(
                 (project) => project.tech === category.tech,
               ).length;
 

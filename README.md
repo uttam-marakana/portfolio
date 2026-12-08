@@ -1,8 +1,8 @@
 # Uttam Marakana Portfolio
 
-A production-oriented personal portfolio built with React 19, Vite 7, Tailwind CSS 4, Firebase Firestore, GitHub API integration, and Vercel Analytics.
+A production-oriented personal portfolio built with React 19, Vite 7, Tailwind CSS 4, Supabase, Firebase Firestore, GitHub API integration, and Vercel Analytics.
 
-The application is structured as a data-driven portfolio system rather than a collection of hardcoded project pages. Project content is maintained in `src/data/projectsData.js`, while reusable pages and components render the catalogue, technology filters, case studies, contact workflow, resume, and SEO metadata.
+The application is structured as a data-driven portfolio system rather than a collection of hardcoded project pages. Local defaults live in `src/data/`; when Supabase is configured, its published content is used by the public pages and managed through the private `/admin` dashboard.
 
 ## Project Goals
 
@@ -12,6 +12,7 @@ The application is structured as a data-driven portfolio system rather than a co
 - Pull public GitHub README content into selected case studies.
 - Provide route-level SEO metadata and generated `sitemap.xml` / `robots.txt`.
 - Provide a Firebase-backed contact form with Firestore security rules.
+- Manage projects, resume/profile data, site copy, links, and media through a private admin panel.
 - Maintain responsive desktop, tablet, and mobile layouts.
 - Keep the frontend deployable as a static Vite application.
 
@@ -26,7 +27,8 @@ The application is structured as a data-driven portfolio system rather than a co
 | Animation           | Framer Motion                    |
 | Icons               | React Icons                      |
 | Content rendering   | React Markdown + remark-gfm      |
-| Backend/data        | Firebase Firestore               |
+| Content/admin       | Supabase Auth, Postgres, Storage |
+| Contact form        | Firebase Firestore               |
 | External content    | GitHub REST API                  |
 | Analytics           | Vercel Analytics                 |
 | Testing             | Vitest + Testing Library + jsdom |
@@ -48,9 +50,15 @@ The application is structured as a data-driven portfolio system rather than a co
 - `/contact` — contact form
 - `*` — 404 page
 
+### Private route
+
+- `/admin` — Supabase-authenticated dashboard for projects, resume/profile,
+  homepage/services content, site links, and media uploads. Configure it using
+  the steps in [`docs/deployment.md`](docs/deployment.md).
+
 ### Portfolio content system
 
-Projects are defined as structured objects in `src/data/projectsData.js`.
+Projects are defined as structured objects in `src/data/projectsData.js` for local defaults. Published edits are stored in Supabase and consumed by the same public routes.
 
 A project can contain:
 
@@ -203,9 +211,11 @@ VITE_SITE_URL=https://example.com
 | `VITE_FIREBASE_STORAGE_BUCKET`      | Firebase web configuration                       |
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase web configuration                       |
 | `VITE_FIREBASE_APP_ID`              | Firebase web configuration                       |
+| `VITE_SUPABASE_URL`                 | Supabase project URL                             |
+| `VITE_SUPABASE_ANON_KEY`            | Supabase public anon/publishable key              |
 | `VITE_SITE_URL`                     | Canonical URL and build-time SEO file generation |
 
-Firebase web configuration values are intentionally used in the browser. They are not treated as server-side secrets. Firestore authorization is enforced by `firestore.rules`.
+Firebase web configuration and the Supabase anon key are used in the browser; authorization is enforced by Firestore rules and Supabase RLS. Never put a Supabase service-role key in the frontend.
 
 ## Project Structure
 

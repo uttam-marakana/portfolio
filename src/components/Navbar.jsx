@@ -4,8 +4,8 @@ import { FaBars, FaSearch, FaTimes, FaMoon, FaSun } from "react-icons/fa";
 import Drawer from "./Drawer";
 import { ThemeContext } from "../context/theme-context";
 import { SearchContext } from "../context/search-context";
-import main_logo from "../assets/logo.webp";
 import { motion } from "framer-motion";
+import { useSiteContent } from "../context/siteContent-context";
 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -13,6 +13,8 @@ export default function Navbar() {
 
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { searchTerm, setSearchTerm } = useContext(SearchContext);
+  const { content } = useSiteContent();
+  const { site } = content;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -46,16 +48,16 @@ export default function Navbar() {
             <NavLink to="/" className="flex items-center gap-3 min-w-0">
               <img
                 className="h-12 w-12 rounded-2xl border border-(--line-soft) bg-white/40 p-2"
-                src={main_logo}
-                alt="U_M Logo"
+                src={site.logoImage}
+                alt={`${site.name} logo`}
                 width={48}
                 height={48}
               />
 
               <div className="min-w-0">
-                <p className="font-semibold truncate">Uttam Marakana</p>
+                <p className="font-semibold truncate">{site.name}</p>
                 <p className="text-xs uppercase tracking-[0.24em] text-(--text-2) truncate">
-                  Shopify x React
+                  {site.brandLabel}
                 </p>
               </div>
             </NavLink>

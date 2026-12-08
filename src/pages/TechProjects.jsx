@@ -1,11 +1,11 @@
 import { useContext, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { FaReact, FaShopify } from "react-icons/fa";
-import projectsData from "../data/projectsData";
 import ProjectCard from "../components/ProjectCard";
 import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
 import { SearchContext } from "../context/search-context";
+import { useSiteContent } from "../context/siteContent-context";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl, getProjectDetailsPath } from "../lib/site";
 
@@ -38,15 +38,17 @@ function matchesProject(project, searchTerm) {
 export default function TechProjects() {
   const { tech } = useParams();
   const { searchTerm } = useContext(SearchContext);
+  const { content } = useSiteContent();
+  const { projects } = content;
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
 
   const filteredProjects = useMemo(
     () =>
-      projectsData.filter(
+      projects.filter(
         (project) =>
           project.tech === tech && matchesProject(project, normalizedSearchTerm),
       ),
-    [normalizedSearchTerm, tech],
+    [normalizedSearchTerm, projects, tech],
   );
 
   const isShopify = tech === "shopify";

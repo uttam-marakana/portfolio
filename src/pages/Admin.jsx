@@ -1,0 +1,554 @@
+import { useEffect, useMemo, useState } from "react";
+import usePageSeo from "../hooks/usePageSeo";
+import {
+  getSupabaseClient,
+  isSupabaseConfigured,
+} from "../services/supabase";
+import { useSiteContent } from "../context/siteContent-context";
+import { validateSiteContent } from "../lib/siteContentValidation";
+
+const sectionLabels = {
+  projects: "Projects",
+  personal: "Resume & profile",
+  home: "Homepage",
+  services: "Services",
+  site: "Site identity, links & images",
+};
+
+function AdminNotice({ children, error = false }) {
+  return (
+    <p
+      role={error ? "alert" : "status"}
+      className={`rounded-2xl border px-4 py-3 text-sm ${
+        error
+          ? "border-red-400/40 bg-red-400/10 text-red-100"
+          : "border-(--line-soft) bg-white/6 text-(--text-2)"
+      }`}
+    >
+      {children}
+    </p>
+  );
+}
+
+export default function Admin() {
+  usePageSeo({
+    title: "Portfolio Admin",
+    description: "Private portfolio content administration.",
+    path: "/admin",
+    noIndex: true,
+  });
+
+  const {
+    content,
+    loading: contentLoading,
+    loadError,
+    remoteKeys,
+    publishContent,
+    defaultContentKeys,
+  } = useSiteContent();
+  const [session, setSession] = useState(null);
+  const [adminClient, setAdminClient] = useState(null);
+  const [authReady, setAuthReady] = useState(!isSupabaseConfigured);
+  const [isAdmin, setIsAdmin] = useState(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [selectedKey, setSelectedKey] = useState("projects");
+  const [draft, setDraft] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [contentError, setContentError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadedUrl, setUploadedUrl] = useState("");
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return undefined;
+
+    let active = true;
+    let subscription;
+
+    const initializeAuth = async () => {
+      const client = await getSupabaseClient();
+      if (!client || !active) return;
+
+      setAdminClient(client);
+      const { data } = client.auth.onAuthStateChange(
+        (_event, nextSession) => {
+          if (active) {
+            setSession(nextSession);
+            setAuthReady(true);
+            setIsAdmin(null);
+            setAuthError("");
+          }
+        },
+      );
+      subscription = data.subscription;
+
+      const { data: sessionData, error } = await client.auth.getSession();
+      if (!active) return;
+      if (error) {
+        setAuthError(error.message);
+      } else {
+        setSession(sessionData.session);
+      }
+      setAuthReady(true);
+    };
+
+    initializeAuth().catch((error) => {
+      if (!active) return;
+      console.error("Unable to initialize the admin session:", error);
+      setAuthError(error.message);
+      setAuthReady(true);
+    });
+
+    return () => {
+      active = false;
+      subscription?.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!adminClient || !session) {
+      setIsAdmin(false);
+      return undefined;
+    }
+
+    let active = true;
+    setIsAdmin(null);
+
+    const checkAdmin = async () => {
+      const { data, error } = await adminClient
+        .from("portfolio_admins")
+        .select("user_id")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
+
+      if (!active) return;
+      if (error) {
+        console.error("Unable to verify admin access:", error);
+        setAuthError(error.message);
+        setIsAdmin(false);
+        return;
+      }
+
+      setIsAdmin(Boolean(data));
+    };
+
+    checkAdmin().catch((error) => {
+      if (!active) return;
+      console.error("Unable to verify admin access:", error);
+      setAuthError(error.message);
+      setIsAdmin(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [adminClient, session]);
+
+  useEffect(() => {
+    setDraft(JSON.stringify(content[selectedKey], null, 2));
+    setContentError("");
+    setNotice("");
+  }, [content, selectedKey]);
+
+  const savedSectionCount = useMemo(
+    () => remoteKeys.filter((key) => defaultContentKeys.includes(key)).length,
+    [defaultContentKeys, remoteKeys],
+  );
+
+  const handleSignIn = async (event) => {
+    event.preventDefault();
+    setAuthError("");
+
+    if (!adminClient) {
+      setAuthError("The Supabase client is not available.");
+      return;
+    }
+
+    try {
+      const { data, error } = await adminClient.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      if (error) {
+        setAuthError(error.message);
+        return;
+      }
+
+      setSession(data.session);
+      setPassword("");
+    } catch (error) {
+      console.error("Unable to sign into the admin panel:", error);
+      setAuthError(error.message);
+    }
+  };
+
+  const handleSignOut = async () => {
+    setAuthError("");
+
+    if (!adminClient) {
+      setAuthError("The Supabase client is not available.");
+      return;
+    }
+
+    try {
+      const { error } = await adminClient.auth.signOut();
+      if (error) {
+        setAuthError(error.message);
+        return;
+      }
+      setSession(null);
+      setIsAdmin(false);
+    } catch (error) {
+      console.error("Unable to sign out of the admin panel:", error);
+      setAuthError(error.message);
+    }
+  };
+
+  const handlePublish = async () => {
+    setContentError("");
+    setNotice("");
+
+    let parsed;
+    try {
+      parsed = JSON.parse(draft);
+    } catch (error) {
+      setContentError(`Invalid JSON: ${error.message}`);
+      return;
+    }
+
+    const validationError = validateSiteContent(selectedKey, parsed);
+    if (validationError) {
+      setContentError(validationError);
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await publishContent({ [selectedKey]: parsed });
+      setNotice(`${sectionLabels[selectedKey]} saved and published.`);
+    } catch (error) {
+      console.error("Unable to publish portfolio content:", error);
+      setContentError(`Publish failed: ${error.message}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleMediaUpload = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    if (
+      !(file.type.startsWith("image/") || file.type === "application/pdf") ||
+      file.size > 15 * 1024 * 1024
+    ) {
+      setContentError("Choose an image or PDF no larger than 15 MB.");
+      return;
+    }
+
+    setContentError("");
+    setNotice("");
+    if (!adminClient) {
+      setContentError("The Supabase client is not available.");
+      return;
+    }
+
+    setUploading(true);
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+    const path = `uploads/${Date.now()}-${safeName}`;
+
+    try {
+      const { error } = await adminClient.storage
+        .from("portfolio-media")
+        .upload(path, file, {
+          cacheControl: "3600",
+          contentType: file.type,
+          upsert: false,
+        });
+
+      if (error) throw error;
+
+      const { data } = adminClient.storage
+        .from("portfolio-media")
+        .getPublicUrl(path);
+      setUploadedUrl(data.publicUrl);
+      setNotice("Upload complete. Copy the URL into the relevant content section.");
+    } catch (error) {
+      console.error("Unable to upload portfolio media:", error);
+      setContentError(`Upload failed: ${error.message}`);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(uploadedUrl);
+      setNotice("Media URL copied.");
+    } catch (error) {
+      console.error("Unable to copy the media URL:", error);
+      setContentError("Copy failed. Select and copy the URL manually.");
+    }
+  };
+
+  if (!isSupabaseConfigured) {
+    return (
+      <section className="pt-6 pb-8">
+        <div className="page-shell">
+          <div className="premium-panel mx-auto max-w-3xl p-6 md:p-10">
+            <span className="eyebrow">Admin setup</span>
+            <h1 className="section-title mt-5">Connect Supabase to continue.</h1>
+            <p className="section-copy mt-5">
+              Set <code>VITE_SUPABASE_URL</code> and{" "}
+              <code>VITE_SUPABASE_ANON_KEY</code> in the deployment
+              environment, then run the setup steps in{" "}
+              <code>docs/deployment.md</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!authReady || contentLoading) {
+    return (
+      <section className="pt-6 pb-8">
+        <div className="page-shell">
+          <div className="premium-panel p-8 text-(--text-2)">
+            Connecting to the admin service…
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!session) {
+    return (
+      <section className="pt-6 pb-8">
+        <div className="page-shell">
+          <form
+            onSubmit={handleSignIn}
+            className="premium-panel mx-auto max-w-xl space-y-6 p-6 md:p-10"
+          >
+            <div>
+              <span className="eyebrow">Private access</span>
+              <h1 className="section-title mt-5">Portfolio admin</h1>
+              <p className="section-copy mt-4">
+                Sign in with the administrator account configured in Supabase.
+              </p>
+            </div>
+
+            {authError && <AdminNotice error>{authError}</AdminNotice>}
+
+            <label className="block space-y-2 text-sm">
+              <span>Email</span>
+              <input
+                autoComplete="username"
+                className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </label>
+
+            <label className="block space-y-2 text-sm">
+              <span>Password</span>
+              <input
+                autoComplete="current-password"
+                className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
+            </label>
+
+            <button
+              className="premium-button premium-button--solid w-full"
+              type="submit"
+            >
+              Sign in
+            </button>
+          </form>
+        </div>
+      </section>
+    );
+  }
+
+  if (isAdmin === null) {
+    return (
+      <section className="pt-6 pb-8">
+        <div className="page-shell">
+          <div className="premium-panel p-8 text-(--text-2)">
+            Verifying administrator access…
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <section className="pt-6 pb-8">
+        <div className="page-shell">
+          <div className="premium-panel mx-auto max-w-2xl space-y-5 p-6 md:p-10">
+            <span className="eyebrow">Access restricted</span>
+            <h1 className="section-title">This account is not an administrator.</h1>
+            {authError && <AdminNotice error>{authError}</AdminNotice>}
+            <p className="section-copy">
+              Add this account to <code>portfolio_admins</code> using the
+              database setup instructions, then sign in again.
+            </p>
+            <button
+              className="premium-button premium-button--ghost"
+              onClick={handleSignOut}
+              type="button"
+            >
+              Sign out
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="pt-6 pb-8">
+      <div className="page-shell space-y-8">
+        <div className="premium-panel flex flex-col gap-5 p-6 md:flex-row md:items-end md:justify-between md:p-8">
+          <div>
+            <span className="eyebrow">Content management</span>
+            <h1 className="section-title mt-5">Portfolio admin</h1>
+            <p className="section-copy mt-4">
+              Changes publish to the live portfolio as soon as they are saved.
+              {` ${savedSectionCount} of ${defaultContentKeys.length} sections are managed in Supabase.`}
+            </p>
+          </div>
+          <button
+            className="premium-button premium-button--ghost"
+            onClick={handleSignOut}
+            type="button"
+          >
+            Sign out
+          </button>
+        </div>
+
+        {(loadError || authError) && (
+          <AdminNotice error>{loadError || authError}</AdminNotice>
+        )}
+        {contentError && <AdminNotice error>{contentError}</AdminNotice>}
+        {notice && <AdminNotice>{notice}</AdminNotice>}
+
+        {remoteKeys.length === 0 && (
+          <AdminNotice>
+            No saved content was found yet. The editors are prefilled with the
+            current portfolio content; save a section to publish it through
+            Supabase.
+          </AdminNotice>
+        )}
+
+        <div className="grid gap-8 xl:grid-cols-[16rem_minmax(0,1fr)]">
+          <nav
+            aria-label="Content sections"
+            className="premium-panel flex gap-2 overflow-x-auto p-3 xl:flex-col xl:gap-3 xl:p-4"
+          >
+            {defaultContentKeys.map((key) => (
+              <button
+                key={key}
+                className={`shrink-0 rounded-2xl px-4 py-3 text-left text-sm transition ${
+                  selectedKey === key
+                    ? "bg-(--brand-1) text-(--surface-0)"
+                    : "border border-(--line-soft) text-(--text-2) hover:text-(--text-1)"
+                }`}
+                onClick={() => setSelectedKey(key)}
+                type="button"
+              >
+                {sectionLabels[key]}
+              </button>
+            ))}
+          </nav>
+
+          <div className="premium-panel space-y-5 p-5 md:p-8">
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <span className="eyebrow">Immediate publishing</span>
+                <h2 className="section-title mt-4">
+                  {sectionLabels[selectedKey]}
+                </h2>
+              </div>
+              <button
+                className="premium-button premium-button--solid"
+                disabled={saving}
+                onClick={handlePublish}
+                type="button"
+              >
+                {saving ? "Publishing…" : "Save and publish"}
+              </button>
+            </div>
+
+            <p className="text-sm leading-7 text-(--text-2)">
+              Edit this section as JSON. Validate the structure before
+              publishing; changes become visible to visitors immediately.
+            </p>
+
+            <textarea
+              aria-label={`${sectionLabels[selectedKey]} JSON`}
+              className="min-h-[32rem] w-full resize-y rounded-2xl border border-(--line-soft) bg-(--surface-0) p-4 font-mono text-xs leading-6 text-(--text-1) outline-none focus:border-(--brand-1)"
+              spellCheck="false"
+              value={draft}
+              onChange={(event) => {
+                setDraft(event.target.value);
+                setContentError("");
+                setNotice("");
+              }}
+            />
+
+            {contentError && <AdminNotice error>{contentError}</AdminNotice>}
+
+            <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-5">
+              <h3 className="font-semibold">Upload an image or resume PDF</h3>
+              <p className="mt-2 text-sm leading-7 text-(--text-2)">
+                Upload media, then paste its public URL into the image or
+                resume URL field in the relevant JSON section. Maximum size:
+                15 MB.
+              </p>
+              <input
+                accept="image/*,application/pdf"
+                className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
+                disabled={uploading}
+                onChange={handleMediaUpload}
+                type="file"
+              />
+              {uploading && (
+                <p className="mt-3 text-sm text-(--text-2)">Uploading…</p>
+              )}
+              {uploadedUrl && (
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  <input
+                    aria-label="Uploaded media URL"
+                    className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-xs"
+                    readOnly
+                    value={uploadedUrl}
+                  />
+                  <button
+                    className="premium-button premium-button--ghost"
+                    onClick={handleCopyUrl}
+                    type="button"
+                  >
+                    Copy URL
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

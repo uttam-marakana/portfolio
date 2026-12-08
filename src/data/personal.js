@@ -21,6 +21,55 @@ const personal = {
     "Responsive Development",
   ],
 
+  skillTracks: [
+    {
+      title: "Core frontend",
+      items: [
+        "ReactJS",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Responsive Development",
+      ],
+    },
+    {
+      title: "Shopify and ecommerce",
+      items: [
+        "Shopify Theme Development",
+        "Liquid",
+        "Section-based Themes",
+        "Conversion-aware UI",
+        "Storefront Optimization",
+      ],
+    },
+    {
+      title: "Integrations and delivery",
+      items: [
+        "REST API Integration",
+        "Firebase",
+        "Git / GitHub",
+        "Performance Optimization",
+        "Cross-browser QA",
+      ],
+    },
+  ],
+
+  focusAreas: [
+    {
+      title: "Shopify storefront delivery",
+      body: "Theme customization, section architecture, template refinement, and responsive storefront work aimed at cleaner buying journeys.",
+    },
+    {
+      title: "React application work",
+      body: "Admin panels, service-platform interfaces, and component-based frontend systems with clearer hierarchy and maintainable structure.",
+    },
+    {
+      title: "Performance and polish",
+      body: "Responsive cleanup, asset control, and detail-level QA so the final frontend feels sharper under real content and device pressure.",
+    },
+  ],
+
   experience: [
     {
       company: "Impex Solutions",

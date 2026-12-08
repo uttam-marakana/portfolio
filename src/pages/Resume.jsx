@@ -1,68 +1,21 @@
 import { Link } from "react-router-dom";
-import personal from "../data/personal";
 import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl } from "../lib/site";
-import profileImage from "../assets/profile.png";
 import CountUp from "react-countup";
-
-const focusAreas = [
-  {
-    title: "Shopify storefront delivery",
-    body: "Theme customization, section architecture, template refinement, and responsive storefront work aimed at cleaner buying journeys.",
-  },
-  {
-    title: "React application work",
-    body: "Admin panels, service-platform interfaces, and component-based frontend systems with clearer hierarchy and maintainable structure.",
-  },
-  {
-    title: "Performance and polish",
-    body: "Responsive cleanup, asset control, and detail-level QA so the final frontend feels sharper under real content and device pressure.",
-  },
-];
-
-const skillTracks = [
-  {
-    title: "Core frontend",
-    items: [
-      "ReactJS",
-      "JavaScript (ES6+)",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Responsive Development",
-    ],
-  },
-  {
-    title: "Shopify and ecommerce",
-    items: [
-      "Shopify Theme Development",
-      "Liquid",
-      "Section-based Themes",
-      "Conversion-aware UI",
-      "Storefront Optimization",
-    ],
-  },
-  {
-    title: "Integrations and delivery",
-    items: [
-      "REST API Integration",
-      "Firebase",
-      "Git / GitHub",
-      "Performance Optimization",
-      "Cross-browser QA",
-    ],
-  },
-];
+import { useSiteContent } from "../context/siteContent-context";
 
 export default function Resume() {
+  const { content } = useSiteContent();
+  const { personal, site } = content;
+
   usePageSeo({
     title: "Resume | Uttam Marakana",
     description:
       "Resume and experience overview for Uttam Marakana, covering Shopify development, React frontend delivery, ecommerce systems, and practical UI implementation.",
     path: "/resume",
-    image: profileImage,
+    image: site.profileImage,
     keywords: [
       "Uttam Marakana resume",
       "Shopify developer resume",
@@ -175,10 +128,10 @@ export default function Resume() {
                 </div>
               </div>
 
-              <div className="premium-panel p-4 md:p-5">
+              <div className="premium-panel mx-auto w-full max-w-md p-4 md:p-5 xl:max-w-none">
                 <img
-                  src={profileImage}
-                  alt="Uttam Marakana portrait"
+                  src={site.profileImage}
+                  alt={`${site.name} portrait`}
                   width="320"
                   height="400"
                   className="aspect-4/5 w-full rounded-3xl object-cover"
@@ -228,7 +181,7 @@ export default function Resume() {
                   The work I’m most useful for.
                 </h2>
                 <div className="mt-8 space-y-4">
-                  {focusAreas.map((item) => (
+                  {personal.focusAreas.map((item) => (
                     <article
                       key={item.title}
                       className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
@@ -268,7 +221,7 @@ export default function Resume() {
               </h2>
 
               <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {skillTracks.map((group) => (
+                {personal.skillTracks.map((group) => (
                   <article
                     key={group.title}
                     className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"

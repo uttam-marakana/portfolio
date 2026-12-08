@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import projectsData from "../data/projectsData";
 import { fetchReadme } from "../services/githubReadme";
 import ReadmeTOC from "../components/ReadmeTOC";
 import PageTransition from "../components/PageTransition";
@@ -11,6 +10,7 @@ import BackButton from "../components/BackButton";
 import ProjectImage from "../components/ProjectImage";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl, getProjectDetailsPath } from "../lib/site";
+import { useSiteContent } from "../context/siteContent-context";
 
 function slugifyHeading(value) {
   return value
@@ -23,8 +23,10 @@ function slugifyHeading(value) {
 
 export default function ProjectDetails() {
   const { id } = useParams();
+  const { content } = useSiteContent();
+  const { projects } = content;
 
-  const project = projectsData.find((item) => item.id === id);
+  const project = projects.find((item) => item.id === id);
   const [readmesByRepo, setReadmesByRepo] = useState({});
 
   const readme = project?.github ? (readmesByRepo[project.github] ?? "") : "";

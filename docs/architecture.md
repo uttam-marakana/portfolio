@@ -19,11 +19,18 @@ Browser
   ├── GitHub REST API
   │     └── Public repository README / repository metadata
   │
+  ├── Supabase
+  │     ├── Published portfolio content
+  │     ├── Admin authentication and authorization
+  │     └── Public portfolio media
+  │
   └── Firebase Firestore
         └── Contact submissions
 ```
 
-The application does not contain a traditional backend server. Business logic that requires trusted authorization is delegated to Firestore Security Rules.
+The application does not contain a traditional backend server. Content access
+is protected by Supabase row-level security; contact submissions are governed
+by Firestore Security Rules.
 
 ## 2. Application Layers
 
@@ -91,6 +98,7 @@ The project uses two small shared contexts:
 
 - `ThemeContext` — current theme and toggle action
 - `SearchContext` — current project search term
+- `SiteContentContext` — local defaults plus published Supabase content
 
 No global state library is currently required.
 
@@ -98,16 +106,20 @@ No global state library is currently required.
 
 `src/data/`
 
-- `personal.js` — profile information
-- `projectsData.js` — project catalogue and case-study content
+- `personal.js` — default profile and resume information
+- `projectsData.js` — default project catalogue and case-study content
+- `siteContent.js` — default homepage, services, and site identity content
 
-This keeps portfolio content independent from page components.
+`SiteContentContext` loads published content from Supabase when configured and
+falls back to these defaults. The private `/admin` route edits the same content
+keys used by public pages.
 
 ### Service layer
 
 `src/services/`
 
 - `firebase.js` — Firebase application and Firestore initialization
+- `supabase.js` — Supabase client, created only when environment values exist
 - `githubReadme.js` — GitHub README retrieval
 
 External integration code is kept outside the page components.
@@ -134,13 +146,16 @@ React Router defines:
 │   └── /projects/:tech
 │       └── /projects/:id/details
 ├── /contact
+├── /admin
 └── *
 ```
 
 `/projects/:tech` is data-driven and currently represents the Shopify and React tracks.
 
-`/projects/:id/details` resolves a project from `projectsData.js`. The previous
-`/projects/details/:id` route redirects to the canonical project URL.
+`/projects/:id/details` resolves a project from `SiteContentContext`. The
+previous `/projects/details/:id` route redirects to the canonical project URL.
+
+`/admin` requires Supabase Auth and an allowlisted `portfolio_admins` record.
 
 Unknown project IDs render the project-not-found state and set the page to `noindex`.
 
@@ -155,7 +170,8 @@ A lightweight page loader is displayed while the route component loads.
 ## 5. Project Data Flow
 
 ```text
-projectsData.js
+SiteContentContext
+      │
       │
       ├── Home
       │     └── featured projects
@@ -175,7 +191,9 @@ projectsData.js
             └── route SEO
 ```
 
-A project should therefore be added to the data model rather than by creating another project-specific page.
+A project should therefore be added through the admin content editor rather
+than by creating another project-specific page. The local project catalogue
+remains the fallback when Supabase is not configured.
 
 ## 6. Search Flow
 
@@ -236,10 +254,11 @@ Each route that calls `usePageSeo()` can define:
 At build time, `vite.config.js` generates `sitemap.xml` and `robots.txt` from:
 
 - static routes
-- technology routes derived from project data
-- project detail routes derived from project IDs
+- technology routes derived from local default project data
+- project detail routes derived from local default project IDs
 
-This keeps the sitemap synchronized with the content model.
+New project routes published in Supabase are available immediately in the
+application; the generated sitemap includes them after the next build.
 
 ## 9. GitHub Integration
 
