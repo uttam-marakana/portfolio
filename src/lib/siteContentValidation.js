@@ -25,10 +25,27 @@ export function validateSiteContent(key, value) {
           hasStrings(project, ["id", "tech", "title", "overview"]) &&
           ["shopify", "react"].includes(project.tech) &&
           Array.isArray(project.stack) &&
-          (project.gallery === undefined || Array.isArray(project.gallery)),
+          (project.gallery === undefined ||
+            hasObjectArray(project.gallery, ["image", "alt", "caption"])) &&
+          ["services", "constraints", "process", "results", "highlights"].every(
+            (field) =>
+              project[field] === undefined ||
+              (Array.isArray(project[field]) &&
+                project[field].every((item) => typeof item === "string")),
+          ) &&
+          ["sector", "role", "timeline", "shortDescription", "problem", "solution", "impact", "preview", "github"].every(
+            (field) =>
+              project[field] === undefined ||
+              typeof project[field] === "string",
+          ) &&
+          (project.image === undefined ||
+            project.image === null ||
+            typeof project.image === "string") &&
+          (project.featured === undefined ||
+            typeof project.featured === "boolean"),
       )
     ) {
-      return "Projects must be an array with an id, tech, title, image, overview, stack, and gallery for every item.";
+      return "Projects need a unique id, supported technology, title, overview, stack, and valid gallery entries.";
     }
 
     const ids = value.map((project) => project.id);

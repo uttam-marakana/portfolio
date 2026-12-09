@@ -78,6 +78,17 @@ A project can contain:
 
 This allows one data source to drive cards, filters, case-study pages, SEO metadata, and generated sitemap routes.
 
+The admin dashboard provides project cards and a structured form for the full
+case-study content, including gallery image captions and alt text. Its
+catalogue analytics show project totals, featured work, technology split,
+gallery coverage, and projects missing a hero image; these are content metrics,
+not visitor traffic reports.
+
+For project media, use **1600 × 1000 px (16:10)** for hero images and
+**1200 × 900 px (4:3)** for gallery screenshots. WebP is preferred for smaller
+downloads. Keep important UI details near the center so images remain clear
+inside responsive frames. The admin uploader accepts image files up to 15 MB.
+
 ### Search
 
 The navbar owns the shared search input through `SearchContext`.

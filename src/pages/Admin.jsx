@@ -6,6 +6,7 @@ import {
 } from "../services/supabase";
 import { useSiteContent } from "../context/siteContent-context";
 import { validateSiteContent } from "../lib/siteContentValidation";
+import ProjectManager from "../components/ProjectManager";
 
 const sectionLabels = {
   projects: "Projects",
@@ -14,6 +15,7 @@ const sectionLabels = {
   services: "Services",
   site: "Site identity, links & images",
 };
+const emptyProjects = [];
 
 function AdminNotice({ children, error = false }) {
   return (
@@ -46,6 +48,7 @@ export default function Admin() {
     publishContent,
     defaultContentKeys,
   } = useSiteContent();
+  const projects = content.projects ?? emptyProjects;
   const [session, setSession] = useState(null);
   const [adminClient, setAdminClient] = useState(null);
   const [authReady, setAuthReady] = useState(!isSupabaseConfigured);
@@ -156,6 +159,26 @@ export default function Admin() {
     () => remoteKeys.filter((key) => defaultContentKeys.includes(key)).length,
     [defaultContentKeys, remoteKeys],
   );
+  const projectAnalytics = useMemo(() => {
+    const shopifyCount = projects.filter(
+      (project) => project.tech === "shopify",
+    ).length;
+    const reactCount = projects.filter(
+      (project) => project.tech === "react",
+    ).length;
+
+    return {
+      total: projects.length,
+      featured: projects.filter((project) => project.featured).length,
+      galleryImages: projects.reduce(
+        (total, project) => total + (project.gallery?.length ?? 0),
+        0,
+      ),
+      missingHero: projects.filter((project) => !project.image).length,
+      shopifyCount,
+      reactCount,
+    };
+  }, [projects]);
 
   const handleSignIn = async (event) => {
     event.preventDefault();
@@ -234,6 +257,39 @@ export default function Admin() {
       setContentError(`Publish failed: ${error.message}`);
     } finally {
       setSaving(false);
+    }
+  };
+
+  const uploadProjectImage = async (file) => {
+    if (!file.type.startsWith("image/") || file.size > 15 * 1024 * 1024) {
+      throw new Error("Choose an image no larger than 15 MB.");
+    }
+
+    if (!adminClient) {
+      throw new Error("The Supabase client is not available.");
+    }
+
+    setUploading(true);
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+    const path = `projects/${Date.now()}-${safeName}`;
+
+    try {
+      const { error } = await adminClient.storage
+        .from("portfolio-media")
+        .upload(path, file, {
+          cacheControl: "3600",
+          contentType: file.type,
+          upsert: false,
+        });
+
+      if (error) throw error;
+
+      const { data } = adminClient.storage
+        .from("portfolio-media")
+        .getPublicUrl(path);
+      return data.publicUrl;
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -453,6 +509,74 @@ export default function Admin() {
           </AdminNotice>
         )}
 
+        <section
+          aria-labelledby="project-analytics-heading"
+          className="premium-panel space-y-6 p-5 md:p-8"
+        >
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="eyebrow">Catalogue overview</span>
+              <h2 className="section-title mt-4" id="project-analytics-heading">
+                Project analytics
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-6 text-(--text-2)">
+              Live portfolio content metrics. These summarize project
+              coverage; visitor traffic and page views are not included.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              ["Published projects", projectAnalytics.total],
+              ["Featured projects", projectAnalytics.featured],
+              ["Gallery screenshots", projectAnalytics.galleryImages],
+              ["Projects without hero image", projectAnalytics.missingHero],
+            ].map(([label, value]) => (
+              <div className="metric-card" key={label}>
+                <p className="metric-value">{value}</p>
+                <p className="metric-label mt-3">{label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {[
+              ["Shopify", projectAnalytics.shopifyCount],
+              ["React", projectAnalytics.reactCount],
+            ].map(([label, value]) => {
+              const share =
+                projectAnalytics.total === 0
+                  ? 0
+                  : Math.round((value / projectAnalytics.total) * 100);
+
+              return (
+                <div className="space-y-2" key={label}>
+                  <div className="flex justify-between gap-4 text-sm">
+                    <span>{label} projects</span>
+                    <span className="text-(--text-2)">
+                      {value} ({share}%)
+                    </span>
+                  </div>
+                  <div
+                    aria-label={`${label} projects: ${share}%`}
+                    aria-valuemax="100"
+                    aria-valuemin="0"
+                    aria-valuenow={share}
+                    className="h-2 overflow-hidden rounded-full bg-white/10"
+                    role="progressbar"
+                  >
+                    <div
+                      className="h-full rounded-full bg-(--brand-1)"
+                      style={{ width: `${share}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         <div className="grid gap-8 xl:grid-cols-[16rem_minmax(0,1fr)]">
           <nav
             aria-label="Content sections"
@@ -475,77 +599,89 @@ export default function Admin() {
           </nav>
 
           <div className="premium-panel space-y-5 p-5 md:p-8">
-            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-              <div>
-                <span className="eyebrow">Immediate publishing</span>
-                <h2 className="section-title mt-4">
-                  {sectionLabels[selectedKey]}
-                </h2>
-              </div>
-              <button
-                className="premium-button premium-button--solid"
-                disabled={saving}
-                onClick={handlePublish}
-                type="button"
-              >
-                {saving ? "Publishing…" : "Save and publish"}
-              </button>
-            </div>
-
-            <p className="text-sm leading-7 text-(--text-2)">
-              Edit this section as JSON. Validate the structure before
-              publishing; changes become visible to visitors immediately.
-            </p>
-
-            <textarea
-              aria-label={`${sectionLabels[selectedKey]} JSON`}
-              className="min-h-[32rem] w-full resize-y rounded-2xl border border-(--line-soft) bg-(--surface-0) p-4 font-mono text-xs leading-6 text-(--text-1) outline-none focus:border-(--brand-1)"
-              spellCheck="false"
-              value={draft}
-              onChange={(event) => {
-                setDraft(event.target.value);
-                setContentError("");
-                setNotice("");
-              }}
-            />
-
-            {contentError && <AdminNotice error>{contentError}</AdminNotice>}
-
-            <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-5">
-              <h3 className="font-semibold">Upload an image or resume PDF</h3>
-              <p className="mt-2 text-sm leading-7 text-(--text-2)">
-                Upload media, then paste its public URL into the image or
-                resume URL field in the relevant JSON section. Maximum size:
-                15 MB.
-              </p>
-              <input
-                accept="image/*,application/pdf"
-                className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
-                disabled={uploading}
-                onChange={handleMediaUpload}
-                type="file"
+            {selectedKey === "projects" ? (
+              <ProjectManager
+                onPublish={(nextProjects) =>
+                  publishContent({ projects: nextProjects })
+                }
+                onUploadImage={uploadProjectImage}
+                projects={projects}
               />
-              {uploading && (
-                <p className="mt-3 text-sm text-(--text-2)">Uploading…</p>
-              )}
-              {uploadedUrl && (
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                  <input
-                    aria-label="Uploaded media URL"
-                    className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-xs"
-                    readOnly
-                    value={uploadedUrl}
-                  />
+            ) : (
+              <>
+                <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <span className="eyebrow">Immediate publishing</span>
+                    <h2 className="section-title mt-4">
+                      {sectionLabels[selectedKey]}
+                    </h2>
+                  </div>
                   <button
-                    className="premium-button premium-button--ghost"
-                    onClick={handleCopyUrl}
+                    className="premium-button premium-button--solid"
+                    disabled={saving}
+                    onClick={handlePublish}
                     type="button"
                   >
-                    Copy URL
+                    {saving ? "Publishing…" : "Save and publish"}
                   </button>
                 </div>
-              )}
-            </div>
+
+                <p className="text-sm leading-7 text-(--text-2)">
+                  Edit this section as JSON. Validate the structure before
+                  publishing; changes become visible to visitors immediately.
+                </p>
+
+                <textarea
+                  aria-label={`${sectionLabels[selectedKey]} JSON`}
+                  className="min-h-[32rem] w-full resize-y rounded-2xl border border-(--line-soft) bg-(--surface-0) p-4 font-mono text-xs leading-6 text-(--text-1) outline-none focus:border-(--brand-1)"
+                  spellCheck="false"
+                  value={draft}
+                  onChange={(event) => {
+                    setDraft(event.target.value);
+                    setContentError("");
+                    setNotice("");
+                  }}
+                />
+
+                {contentError && <AdminNotice error>{contentError}</AdminNotice>}
+
+                <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-5">
+                  <h3 className="font-semibold">Upload an image or resume PDF</h3>
+                  <p className="mt-2 text-sm leading-7 text-(--text-2)">
+                    Upload media, then paste its public URL into the image or
+                    resume URL field in the relevant JSON section. Maximum
+                    size: 15 MB.
+                  </p>
+                  <input
+                    accept="image/*,application/pdf"
+                    className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
+                    disabled={uploading}
+                    onChange={handleMediaUpload}
+                    type="file"
+                  />
+                  {uploading && (
+                    <p className="mt-3 text-sm text-(--text-2)">Uploading…</p>
+                  )}
+                  {uploadedUrl && (
+                    <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                      <input
+                        aria-label="Uploaded media URL"
+                        className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-xs"
+                        readOnly
+                        value={uploadedUrl}
+                      />
+                      <button
+                        className="premium-button premium-button--ghost"
+                        onClick={handleCopyUrl}
+                        type="button"
+                      >
+                        Copy URL
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

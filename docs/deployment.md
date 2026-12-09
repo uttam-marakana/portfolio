@@ -127,10 +127,17 @@ variable or the repository.
 5. Deploy the site, open `/admin`, and sign in. The editors start with the
    current local content; saving a section publishes it immediately.
 
-The dashboard manages projects and galleries, resume/profile data, homepage
-and services copy, site identity, social links, and uploaded images/PDFs. Public
-visitors can read portfolio content but only allowlisted administrators can
-change it.
+The dashboard manages projects and galleries through project cards and a
+structured case-study form, as well as resume/profile data, homepage and
+services copy, site identity, social links, and uploaded images/PDFs. Catalogue
+analytics summarize project counts, featured work, gallery coverage, and
+missing hero images; visitor traffic metrics are not included. Public visitors
+can read portfolio content but only allowlisted administrators can change it.
+
+For project media, use **1600 × 1000 px (16:10)** for hero images and
+**1200 × 900 px (4:3)** for gallery screenshots. WebP is preferred for
+performance. Keep important screenshot content centered and use images up to
+15 MB; the admin form previews uploaded hero images before publishing.
 
 ## 6. Local Production Verification
 
