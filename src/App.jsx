@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import {
   BrowserRouter,
   Navigate,
+  Outlet,
   Routes,
   Route,
   useParams,
@@ -29,8 +30,8 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function PageLoader() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-2 border-(--brand-2) border-t-transparent animate-spin"></div>
+    <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-(--brand-2) border-t-transparent"></div>
     </div>
   );
 }
@@ -46,55 +47,70 @@ function LegacyProjectDetailsRedirect() {
   );
 }
 
+function PublicLayout() {
+  return (
+    <div
+      className="
+        app-shell
+        min-h-screen
+        flex flex-col
+        bg-(--surface-0)
+        text-(--text-1)
+        transition-colors duration-300
+      "
+    >
+      <Suspense fallback={null}>
+        <Navbar />
+      </Suspense>
+
+      <main className="flex-1">
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </main>
+
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <SiteContentProvider>
         <ScrollToTop />
-        <div
-          className="
-            app-shell
-            min-h-screen
-            flex flex-col
-            bg-(--surface-0)
-            text-(--text-1)
-            transition-colors duration-300
-          "
-        >
-          <Suspense fallback={null}>
-            <Navbar />
-          </Suspense>
+        <Routes>
+          <Route
+            path="/admin/*"
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Admin />
+              </Suspense>
+            }
+          />
 
-          <main className="flex-1">
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/resume" element={<Resume />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route
-                  path="/projects/details/:id"
-                  element={<LegacyProjectDetailsRedirect />}
-                />
-                <Route
-                  path="/projects/:id/details"
-                  element={<ProjectDetails />}
-                />
-                <Route path="/projects/:tech" element={<TechProjects />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/admin/*" element={<Admin />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </main>
-
-          <Suspense fallback={null}>
-            <Footer />
-          </Suspense>
-
-          <Analytics />
-        </div>
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/resume" element={<Resume />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route
+              path="/projects/details/:id"
+              element={<LegacyProjectDetailsRedirect />}
+            />
+            <Route
+              path="/projects/:id/details"
+              element={<ProjectDetails />}
+            />
+            <Route path="/projects/:tech" element={<TechProjects />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+        <Analytics />
       </SiteContentProvider>
     </BrowserRouter>
   );

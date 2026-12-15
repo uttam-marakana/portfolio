@@ -120,11 +120,18 @@ html {
   color: var(--text-1);
   font-family: var(--font-body);
   scroll-padding-top: 7rem;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 /* Global body styles */
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(
       circle at top left,
@@ -166,6 +173,7 @@ textarea {
 /* React root container */
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Main application shell */
@@ -184,6 +192,7 @@ textarea {
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(circle at center, black, transparent 82%);
   mask-image: radial-gradient(circle at center, black, transparent 82%);
   opacity: 0.3;
   z-index: -1;
@@ -206,6 +215,7 @@ main {
   border: 1px solid var(--line-soft);
   background: var(--surface-1);
   box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
@@ -305,16 +315,19 @@ main {
 /* Two-line text clamp */
 .clamp-2 {
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 /* Three-line text clamp */
 .clamp-3 {
   -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 /* Five-line text clamp */
 .clamp-5 {
   -webkit-line-clamp: 5;
+  line-clamp: 5;
 }
 
 /* Metric card */

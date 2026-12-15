@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  Link,
   NavLink,
   Navigate,
   Route,
@@ -38,6 +39,59 @@ function AdminNotice({ children, error = false }) {
     >
       {children}
     </p>
+  );
+}
+
+function AdminShell({ children, authenticated = false, onSignOut, subtitle }) {
+  return (
+    <div className="app-shell flex min-h-screen min-h-dvh flex-col bg-(--surface-0) text-(--text-1) transition-colors duration-300">
+      <header className="sticky top-0 z-30 border-b border-(--line-soft) bg-(--surface-0)/90 backdrop-blur-md">
+        <div className="page-shell flex flex-wrap items-center justify-between gap-3 py-3 sm:py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <Link
+              className="inline-flex items-center gap-2 rounded-full border border-(--line-soft) bg-white/6 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-(--text-1)"
+              to="/admin/projects"
+            >
+              <span className="h-2 w-2 rounded-full bg-(--brand-1)" />
+              <span>Admin</span>
+            </Link>
+            {subtitle && (
+              <span className="hidden truncate text-xs text-(--text-2) sm:inline">
+                {subtitle}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-(--line-soft) bg-white/4 px-3.5 py-1.5 text-xs font-medium text-(--text-1) hover:border-(--brand-1)"
+              href="/"
+              rel="noreferrer"
+              target="_blank"
+            >
+              View site ↗
+            </a>
+            {authenticated && onSignOut && (
+              <button
+                className="inline-flex min-h-9 items-center justify-center rounded-full border border-(--line-soft) bg-white/6 px-3.5 py-1.5 text-xs font-medium text-(--text-1) hover:border-(--brand-1)"
+                onClick={onSignOut}
+                type="button"
+              >
+                Sign out
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1 py-6 sm:py-8">
+        <div className="page-shell min-w-0">{children}</div>
+      </main>
+
+      <footer className="border-t border-(--line-soft) py-4 text-center text-xs text-(--text-2)">
+        <div className="page-shell">Portfolio Administration Console</div>
+      </footer>
+    </div>
   );
 }
 
@@ -388,145 +442,138 @@ export default function Admin() {
 
   if (!isSupabaseConfigured) {
     return (
-      <section className="pt-6 pb-8">
-        <div className="page-shell">
-          <div className="premium-panel mx-auto max-w-3xl p-6 md:p-10">
-            <span className="eyebrow">Admin setup</span>
-            <h1 className="section-title mt-5">Connect Supabase to continue.</h1>
-            <p className="section-copy mt-5">
-              Set <code>VITE_SUPABASE_URL</code> and{" "}
-              <code>VITE_SUPABASE_ANON_KEY</code> in the deployment
-              environment, then run the setup steps in{" "}
-              <code>docs/deployment.md</code>.
-            </p>
-          </div>
+      <AdminShell subtitle="Configuration required">
+        <div className="premium-panel mx-auto max-w-3xl p-5 sm:p-6 md:p-10">
+          <span className="eyebrow">Admin setup</span>
+          <h1 className="section-title mt-5">Connect Supabase to continue.</h1>
+          <p className="section-copy mt-5">
+            Set <code>VITE_SUPABASE_URL</code> and{" "}
+            <code>VITE_SUPABASE_ANON_KEY</code> in the deployment
+            environment, then run the setup steps in{" "}
+            <code>docs/deployment.md</code>.
+          </p>
         </div>
-      </section>
+      </AdminShell>
     );
   }
 
   if (!authReady || contentLoading) {
     return (
-      <section className="pt-6 pb-8">
-        <div className="page-shell">
-          <div className="premium-panel p-8 text-(--text-2)">
-            Connecting to the admin service…
-          </div>
+      <AdminShell subtitle="Connecting…">
+        <div className="premium-panel p-6 text-(--text-2) sm:p-8">
+          Connecting to the admin service…
         </div>
-      </section>
+      </AdminShell>
     );
   }
 
   if (!session) {
     return (
-      <section className="pt-6 pb-8">
-        <div className="page-shell">
-          <form
-            onSubmit={handleSignIn}
-            className="premium-panel mx-auto max-w-xl space-y-6 p-6 md:p-10"
+      <AdminShell subtitle="Sign in">
+        <form
+          onSubmit={handleSignIn}
+          className="premium-panel mx-auto max-w-xl space-y-6 p-5 sm:p-6 md:p-10"
+        >
+          <div>
+            <span className="eyebrow">Private access</span>
+            <h1 className="section-title mt-5">Portfolio admin</h1>
+            <p className="section-copy mt-4">
+              Sign in with the administrator account configured in Supabase.
+            </p>
+          </div>
+
+          {authError && <AdminNotice error>{authError}</AdminNotice>}
+
+          <label className="block space-y-2 text-sm">
+            <span>Email</span>
+            <input
+              autoComplete="username"
+              className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3 text-base sm:text-sm"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </label>
+
+          <label className="block space-y-2 text-sm">
+            <span>Password</span>
+            <input
+              autoComplete="current-password"
+              className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3 text-base sm:text-sm"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+          </label>
+
+          <button
+            className="premium-button premium-button--solid w-full"
+            type="submit"
           >
-            <div>
-              <span className="eyebrow">Private access</span>
-              <h1 className="section-title mt-5">Portfolio admin</h1>
-              <p className="section-copy mt-4">
-                Sign in with the administrator account configured in Supabase.
-              </p>
-            </div>
-
-            {authError && <AdminNotice error>{authError}</AdminNotice>}
-
-            <label className="block space-y-2 text-sm">
-              <span>Email</span>
-              <input
-                autoComplete="username"
-                className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3"
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-              />
-            </label>
-
-            <label className="block space-y-2 text-sm">
-              <span>Password</span>
-              <input
-                autoComplete="current-password"
-                className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3"
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-              />
-            </label>
-
-            <button
-              className="premium-button premium-button--solid w-full"
-              type="submit"
-            >
-              Sign in
-            </button>
-          </form>
-        </div>
-      </section>
+            Sign in
+          </button>
+        </form>
+      </AdminShell>
     );
   }
 
   if (isAdmin === null) {
     return (
-      <section className="pt-6 pb-8">
-        <div className="page-shell">
-          <div className="premium-panel p-8 text-(--text-2)">
-            Verifying administrator access…
-          </div>
+      <AdminShell authenticated onSignOut={handleSignOut} subtitle="Verifying access…">
+        <div className="premium-panel p-6 text-(--text-2) sm:p-8">
+          Verifying administrator access…
         </div>
-      </section>
+      </AdminShell>
     );
   }
 
   if (!isAdmin) {
     return (
-      <section className="pt-6 pb-8">
-        <div className="page-shell">
-          <div className="premium-panel mx-auto max-w-2xl space-y-5 p-6 md:p-10">
-            <span className="eyebrow">Access restricted</span>
-            <h1 className="section-title">This account is not an administrator.</h1>
-            {authError && <AdminNotice error>{authError}</AdminNotice>}
-            <p className="section-copy">
-              Add this account to <code>portfolio_admins</code> using the
-              database setup instructions, then sign in again.
-            </p>
-            <button
-              className="premium-button premium-button--ghost"
-              onClick={handleSignOut}
-              type="button"
-            >
-              Sign out
-            </button>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className="pt-6 pb-8">
-      <div className="page-shell space-y-6 md:space-y-8">
-        <div className="premium-panel flex flex-col gap-5 p-5 sm:p-6 md:flex-row md:items-end md:justify-between md:p-8">
-          <div className="min-w-0">
-            <span className="eyebrow">Content management</span>
-            <h1 className="section-title mt-4 sm:mt-5">Portfolio admin</h1>
-            <p className="section-copy mt-3 sm:mt-4">
-              Changes publish to the live portfolio as soon as they are saved.
-              {` ${savedSectionCount} of ${defaultContentKeys.length} sections are managed in Supabase.`}
-            </p>
-          </div>
+      <AdminShell authenticated onSignOut={handleSignOut} subtitle="Access restricted">
+        <div className="premium-panel mx-auto max-w-2xl space-y-5 p-5 sm:p-6 md:p-10">
+          <span className="eyebrow">Access restricted</span>
+          <h1 className="section-title">This account is not an administrator.</h1>
+          {authError && <AdminNotice error>{authError}</AdminNotice>}
+          <p className="section-copy">
+            Add this account to <code>portfolio_admins</code> using the
+            database setup instructions, then sign in again.
+          </p>
           <button
-            className="premium-button premium-button--ghost w-full justify-center md:w-auto"
+            className="premium-button premium-button--ghost"
             onClick={handleSignOut}
             type="button"
           >
             Sign out
           </button>
+        </div>
+      </AdminShell>
+    );
+  }
+
+  return (
+    <AdminShell
+      authenticated
+      onSignOut={handleSignOut}
+      subtitle={`${savedSectionCount} of ${defaultContentKeys.length} sections in Supabase`}
+    >
+      <div className="space-y-6 md:space-y-8">
+        <div className="premium-panel flex flex-col gap-4 p-5 sm:p-6 md:flex-row md:items-end md:justify-between md:p-8">
+          <div className="min-w-0">
+            <span className="eyebrow">Content management</span>
+            <h1 className="section-title mt-4">Portfolio admin</h1>
+            <p className="section-copy mt-3">
+              Changes publish to the live portfolio as soon as they are saved.
+              {` ${savedSectionCount} of ${defaultContentKeys.length} sections are managed in Supabase.`}
+            </p>
+          </div>
+          <Link
+            className="premium-button premium-button--solid w-full justify-center md:w-auto"
+            to="/admin/projects/new"
+          >
+            + Add new project
+          </Link>
         </div>
 
         {(loadError || authError) && (
@@ -724,46 +771,6 @@ export default function Admin() {
                         {contentError && (
                           <AdminNotice error>{contentError}</AdminNotice>
                         )}
-
-                        <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-4 sm:p-5">
-                          <h3 className="font-semibold">
-                            Upload an image or resume PDF
-                          </h3>
-                          <p className="mt-2 text-sm leading-7 text-(--text-2)">
-                            Upload media, then paste its public URL into the
-                            image or resume URL field in the relevant JSON
-                            section. Maximum size: 15 MB.
-                          </p>
-                          <input
-                            accept="image/*,application/pdf"
-                            className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
-                            disabled={uploading}
-                            onChange={handleMediaUpload}
-                            type="file"
-                          />
-                          {uploading && (
-                            <p className="mt-3 text-sm text-(--text-2)">
-                              Uploading…
-                            </p>
-                          )}
-                          {uploadedUrl && (
-                            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                              <input
-                                aria-label="Uploaded media URL"
-                                className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-xs"
-                                readOnly
-                                value={uploadedUrl}
-                              />
-                              <button
-                                className="premium-button premium-button--ghost w-full justify-center sm:w-auto"
-                                onClick={handleCopyUrl}
-                                type="button"
-                              >
-                                Copy URL
-                              </button>
-                            </div>
-                          )}
-                        </div>
                       </div>
                     }
                     path={key}
@@ -771,9 +778,45 @@ export default function Admin() {
                 ))}
               <Route element={<Navigate replace to="projects" />} path="*" />
             </Routes>
+
+            <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-4 sm:p-5">
+              <h3 className="font-semibold">Upload an image or resume PDF</h3>
+              <p className="mt-2 text-sm leading-7 text-(--text-2)">
+                Upload media or your resume PDF from any admin page, then copy
+                its public URL into the relevant field or JSON section. Maximum
+                size: 15 MB.
+              </p>
+              <input
+                accept="image/*,application/pdf"
+                className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
+                disabled={uploading}
+                onChange={handleMediaUpload}
+                type="file"
+              />
+              {uploading && (
+                <p className="mt-3 text-sm text-(--text-2)">Uploading…</p>
+              )}
+              {uploadedUrl && (
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  <input
+                    aria-label="Uploaded media URL"
+                    className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-base sm:text-xs"
+                    readOnly
+                    value={uploadedUrl}
+                  />
+                  <button
+                    className="premium-button premium-button--ghost w-full justify-center sm:w-auto"
+                    onClick={handleCopyUrl}
+                    type="button"
+                  >
+                    Copy URL
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </AdminShell>
   );
 }

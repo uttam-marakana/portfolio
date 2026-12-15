@@ -84,7 +84,7 @@ function parseListValue(raw) {
 
 function Field({ label, value, onChange, multiline = false, ...props }) {
   const className =
-    "w-full min-w-0 rounded-2xl border border-(--line-soft) bg-(--surface-0) px-4 py-3 text-sm text-(--text-1) outline-none focus:border-(--brand-1)";
+    "w-full min-w-0 rounded-2xl border border-(--line-soft) bg-(--surface-0) px-4 py-3 text-base text-(--text-1) outline-none focus:border-(--brand-1) sm:text-sm";
   const controlProps = {
     className,
     onChange: (event) => onChange(event.target.value),
@@ -598,10 +598,10 @@ export default function ProjectManager({
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 border-t border-(--line-soft) pt-3">
+                      <div className="grid grid-cols-3 gap-2 border-t border-(--line-soft) pt-3">
                         <button
                           aria-label={`Edit ${project.title}`}
-                          className="premium-button premium-button--solid flex-1 justify-center px-3 py-2 text-xs"
+                          className="inline-flex min-h-9 items-center justify-center rounded-full bg-linear-to-br from-(--brand-1) to-(--brand-button-end) px-3 py-1.5 text-xs font-semibold text-(--button-text) transition hover:-translate-y-0.5 disabled:opacity-50"
                           disabled={Boolean(uploading) || saving}
                           onClick={() => editProject(project)}
                           type="button"
@@ -609,7 +609,7 @@ export default function ProjectManager({
                           Edit
                         </button>
                         <a
-                          className="premium-button premium-button--ghost justify-center px-3 py-2 text-xs"
+                          className="inline-flex min-h-9 items-center justify-center rounded-full border border-(--line-soft) bg-white/4 px-3 py-1.5 text-xs font-medium text-(--text-1) transition hover:border-(--brand-1)"
                           href={getProjectDetailsPath(project.id)}
                           rel="noreferrer"
                           target="_blank"
@@ -618,7 +618,7 @@ export default function ProjectManager({
                         </a>
                         <button
                           aria-label={`Delete ${project.title}`}
-                          className="rounded-full border border-red-400/30 px-3 py-2 text-xs text-red-200 transition hover:bg-red-400/15 disabled:opacity-50"
+                          className="inline-flex min-h-9 items-center justify-center rounded-full border border-red-400/30 px-3 py-1.5 text-xs font-medium text-red-200 transition hover:bg-red-400/15 disabled:opacity-50"
                           disabled={Boolean(uploading) || saving}
                           onClick={() => handleDeleteProject(project)}
                           type="button"
