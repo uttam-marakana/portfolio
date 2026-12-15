@@ -3,6 +3,7 @@ import {
   Link,
   NavLink,
   Navigate,
+  Outlet,
   Route,
   Routes,
   useLocation,
@@ -93,6 +94,16 @@ function AdminShell({ children, authenticated = false, onSignOut, subtitle }) {
       </footer>
     </div>
   );
+}
+
+function ProtectedAdminRoute({ isAllowed, redirectTo = "/admin/login" }) {
+  const location = useLocation();
+
+  if (!isAllowed) {
+    return <Navigate replace state={{ from: location }} to={redirectTo} />;
+  }
+
+  return <Outlet />;
 }
 
 function EditProjectRoute({ projects, onPublish, onUploadImage, onNavigate }) {
@@ -312,6 +323,7 @@ export default function Admin() {
       }
       setSession(null);
       setIsAdmin(false);
+      navigate("/admin/login", { replace: true });
     } catch (error) {
       console.error("Unable to sign out of the admin panel:", error);
       setAuthError(error.message);
@@ -467,59 +479,7 @@ export default function Admin() {
     );
   }
 
-  if (!session) {
-    return (
-      <AdminShell subtitle="Sign in">
-        <form
-          onSubmit={handleSignIn}
-          className="premium-panel mx-auto max-w-xl space-y-6 p-5 sm:p-6 md:p-10"
-        >
-          <div>
-            <span className="eyebrow">Private access</span>
-            <h1 className="section-title mt-5">Portfolio admin</h1>
-            <p className="section-copy mt-4">
-              Sign in with the administrator account configured in Supabase.
-            </p>
-          </div>
-
-          {authError && <AdminNotice error>{authError}</AdminNotice>}
-
-          <label className="block space-y-2 text-sm">
-            <span>Email</span>
-            <input
-              autoComplete="username"
-              className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3 text-base sm:text-sm"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-            />
-          </label>
-
-          <label className="block space-y-2 text-sm">
-            <span>Password</span>
-            <input
-              autoComplete="current-password"
-              className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3 text-base sm:text-sm"
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-            />
-          </label>
-
-          <button
-            className="premium-button premium-button--solid w-full"
-            type="submit"
-          >
-            Sign in
-          </button>
-        </form>
-      </AdminShell>
-    );
-  }
-
-  if (isAdmin === null) {
+  if (session && isAdmin === null) {
     return (
       <AdminShell authenticated onSignOut={handleSignOut} subtitle="Verifying access…">
         <div className="premium-panel p-6 text-(--text-2) sm:p-8">
@@ -529,30 +489,79 @@ export default function Admin() {
     );
   }
 
-  if (!isAdmin) {
-    return (
-      <AdminShell authenticated onSignOut={handleSignOut} subtitle="Access restricted">
-        <div className="premium-panel mx-auto max-w-2xl space-y-5 p-5 sm:p-6 md:p-10">
-          <span className="eyebrow">Access restricted</span>
-          <h1 className="section-title">This account is not an administrator.</h1>
-          {authError && <AdminNotice error>{authError}</AdminNotice>}
-          <p className="section-copy">
-            Add this account to <code>portfolio_admins</code> using the
-            database setup instructions, then sign in again.
-          </p>
-          <button
-            className="premium-button premium-button--ghost"
-            onClick={handleSignOut}
-            type="button"
-          >
-            Sign out
-          </button>
-        </div>
-      </AdminShell>
-    );
-  }
+  const isAuthenticatedAdmin = Boolean(session && isAdmin);
+  const loginRedirectTarget = location.state?.from?.pathname || "/admin/projects";
 
-  return (
+  const loginView = !session ? (
+    <AdminShell subtitle="Sign in">
+      <form
+        onSubmit={handleSignIn}
+        className="premium-panel mx-auto max-w-xl space-y-6 p-5 sm:p-6 md:p-10"
+      >
+        <div>
+          <span className="eyebrow">Private access</span>
+          <h1 className="section-title mt-5">Portfolio admin</h1>
+          <p className="section-copy mt-4">
+            Sign in with the administrator account configured in Supabase.
+          </p>
+        </div>
+
+        {authError && <AdminNotice error>{authError}</AdminNotice>}
+
+        <label className="block space-y-2 text-sm">
+          <span>Email</span>
+          <input
+            autoComplete="username"
+            className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3 text-base sm:text-sm"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+          />
+        </label>
+
+        <label className="block space-y-2 text-sm">
+          <span>Password</span>
+          <input
+            autoComplete="current-password"
+            className="w-full rounded-2xl border border-(--line-soft) bg-white/6 px-4 py-3 text-base sm:text-sm"
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+          />
+        </label>
+
+        <button
+          className="premium-button premium-button--solid w-full"
+          type="submit"
+        >
+          Sign in
+        </button>
+      </form>
+    </AdminShell>
+  ) : (
+    <AdminShell authenticated onSignOut={handleSignOut} subtitle="Access restricted">
+      <div className="premium-panel mx-auto max-w-2xl space-y-5 p-5 sm:p-6 md:p-10">
+        <span className="eyebrow">Access restricted</span>
+        <h1 className="section-title">This account is not an administrator.</h1>
+        {authError && <AdminNotice error>{authError}</AdminNotice>}
+        <p className="section-copy">
+          Add this account to <code>portfolio_admins</code> using the
+          database setup instructions, then sign in again.
+        </p>
+        <button
+          className="premium-button premium-button--ghost"
+          onClick={handleSignOut}
+          type="button"
+        >
+          Sign out
+        </button>
+      </div>
+    </AdminShell>
+  );
+
+  const adminDashboard = (
     <AdminShell
       authenticated
       onSignOut={handleSignOut}
@@ -683,101 +692,7 @@ export default function Admin() {
           </nav>
 
           <div className="premium-panel min-w-0 space-y-5 p-4 sm:p-6 md:p-8">
-            <Routes>
-              <Route index element={<Navigate replace to="projects" />} />
-              <Route
-                element={
-                  <ProjectManager
-                    mode="list"
-                    onNavigate={(path) => navigate(path)}
-                    onPublish={(nextProjects) =>
-                      publishContent({ projects: nextProjects })
-                    }
-                    onUploadImage={uploadProjectImage}
-                    projects={projects}
-                  />
-                }
-                path="projects"
-              />
-              <Route
-                element={
-                  <ProjectManager
-                    mode="new"
-                    onNavigate={(path) => navigate(path)}
-                    onPublish={(nextProjects) =>
-                      publishContent({ projects: nextProjects })
-                    }
-                    onUploadImage={uploadProjectImage}
-                    projects={projects}
-                  />
-                }
-                path="projects/new"
-              />
-              <Route
-                element={
-                  <EditProjectRoute
-                    onNavigate={(path) => navigate(path)}
-                    onPublish={(nextProjects) =>
-                      publishContent({ projects: nextProjects })
-                    }
-                    onUploadImage={uploadProjectImage}
-                    projects={projects}
-                  />
-                }
-                path="projects/:id/edit"
-              />
-              {defaultContentKeys
-                .filter((key) => key !== "projects")
-                .map((key) => (
-                  <Route
-                    key={key}
-                    element={
-                      <div className="min-w-0 space-y-5">
-                        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-                          <div className="min-w-0">
-                            <span className="eyebrow">Immediate publishing</span>
-                            <h2 className="section-title mt-4">
-                              {sectionLabels[key]}
-                            </h2>
-                          </div>
-                          <button
-                            className="premium-button premium-button--solid w-full justify-center md:w-auto"
-                            disabled={saving}
-                            onClick={handlePublish}
-                            type="button"
-                          >
-                            {saving ? "Publishing…" : "Save and publish"}
-                          </button>
-                        </div>
-
-                        <p className="text-sm leading-7 text-(--text-2)">
-                          Edit this section as JSON. Validate the structure
-                          before publishing; changes become visible to visitors
-                          immediately.
-                        </p>
-
-                        <textarea
-                          aria-label={`${sectionLabels[key]} JSON`}
-                          className="min-h-[20rem] w-full resize-y rounded-2xl border border-(--line-soft) bg-(--surface-0) p-4 font-mono text-xs leading-6 text-(--text-1) outline-none focus:border-(--brand-1) sm:min-h-[28rem] lg:min-h-[32rem]"
-                          spellCheck="false"
-                          value={draft}
-                          onChange={(event) => {
-                            setDraft(event.target.value);
-                            setContentError("");
-                            setNotice("");
-                          }}
-                        />
-
-                        {contentError && (
-                          <AdminNotice error>{contentError}</AdminNotice>
-                        )}
-                      </div>
-                    }
-                    path={key}
-                  />
-                ))}
-              <Route element={<Navigate replace to="projects" />} path="*" />
-            </Routes>
+            <Outlet />
 
             <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-4 sm:p-5">
               <h3 className="font-semibold">Upload an image or resume PDF</h3>
@@ -818,5 +733,118 @@ export default function Admin() {
         </div>
       </div>
     </AdminShell>
+  );
+
+  return (
+    <Routes>
+      <Route
+        element={
+          isAuthenticatedAdmin ? (
+            <Navigate replace to={loginRedirectTarget} />
+          ) : (
+            loginView
+          )
+        }
+        path="login"
+      />
+
+      <Route element={<ProtectedAdminRoute isAllowed={isAuthenticatedAdmin} />}>
+        <Route element={adminDashboard}>
+          <Route index element={<Navigate replace to="projects" />} />
+          <Route
+            element={
+              <ProjectManager
+                mode="list"
+                onNavigate={(path) => navigate(path)}
+                onPublish={(nextProjects) =>
+                  publishContent({ projects: nextProjects })
+                }
+                onUploadImage={uploadProjectImage}
+                projects={projects}
+              />
+            }
+            path="projects"
+          />
+          <Route
+            element={
+              <ProjectManager
+                mode="new"
+                onNavigate={(path) => navigate(path)}
+                onPublish={(nextProjects) =>
+                  publishContent({ projects: nextProjects })
+                }
+                onUploadImage={uploadProjectImage}
+                projects={projects}
+              />
+            }
+            path="projects/new"
+          />
+          <Route
+            element={
+              <EditProjectRoute
+                onNavigate={(path) => navigate(path)}
+                onPublish={(nextProjects) =>
+                  publishContent({ projects: nextProjects })
+                }
+                onUploadImage={uploadProjectImage}
+                projects={projects}
+              />
+            }
+            path="projects/:id/edit"
+          />
+          {defaultContentKeys
+            .filter((key) => key !== "projects")
+            .map((key) => (
+              <Route
+                key={key}
+                element={
+                  <div className="min-w-0 space-y-5">
+                    <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                      <div className="min-w-0">
+                        <span className="eyebrow">Immediate publishing</span>
+                        <h2 className="section-title mt-4">
+                          {sectionLabels[key]}
+                        </h2>
+                      </div>
+                      <button
+                        className="premium-button premium-button--solid w-full justify-center md:w-auto"
+                        disabled={saving}
+                        onClick={handlePublish}
+                        type="button"
+                      >
+                        {saving ? "Publishing…" : "Save and publish"}
+                      </button>
+                    </div>
+
+                    <p className="text-sm leading-7 text-(--text-2)">
+                      Edit this section as JSON. Validate the structure
+                      before publishing; changes become visible to visitors
+                      immediately.
+                    </p>
+
+                    <textarea
+                      aria-label={`${sectionLabels[key]} JSON`}
+                      className="min-h-[20rem] w-full resize-y rounded-2xl border border-(--line-soft) bg-(--surface-0) p-4 font-mono text-xs leading-6 text-(--text-1) outline-none focus:border-(--brand-1) sm:min-h-[28rem] lg:min-h-[32rem]"
+                      spellCheck="false"
+                      value={draft}
+                      onChange={(event) => {
+                        setDraft(event.target.value);
+                        setContentError("");
+                        setNotice("");
+                      }}
+                    />
+
+                    {contentError && (
+                      <AdminNotice error>{contentError}</AdminNotice>
+                    )}
+                  </div>
+                }
+                path={key}
+              />
+            ))}
+          <Route element={<Navigate replace to="projects" />} path="*" />
+        </Route>
+      </Route>
+    </Routes>
   );
 }

@@ -47,7 +47,7 @@ function LegacyProjectDetailsRedirect() {
   );
 }
 
-function PublicLayout() {
+function PublicRoute() {
   return (
     <div
       className="
@@ -82,6 +82,7 @@ export default function App() {
       <SiteContentProvider>
         <ScrollToTop />
         <Routes>
+          {/* Protected Admin Routes (isolated layout & auth guard) */}
           <Route
             path="/admin/*"
             element={
@@ -91,7 +92,8 @@ export default function App() {
             }
           />
 
-          <Route element={<PublicLayout />}>
+          {/* Public Frontend Routes */}
+          <Route element={<PublicRoute />}>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
             <Route path="/resume" element={<Resume />} />
