@@ -693,42 +693,6 @@ export default function Admin() {
 
           <div className="premium-panel min-w-0 space-y-5 p-4 sm:p-6 md:p-8">
             <Outlet />
-
-            <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-4 sm:p-5">
-              <h3 className="font-semibold">Upload an image or resume PDF</h3>
-              <p className="mt-2 text-sm leading-7 text-(--text-2)">
-                Upload media or your resume PDF from any admin page, then copy
-                its public URL into the relevant field or JSON section. Maximum
-                size: 15 MB.
-              </p>
-              <input
-                accept="image/*,application/pdf"
-                className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
-                disabled={uploading}
-                onChange={handleMediaUpload}
-                type="file"
-              />
-              {uploading && (
-                <p className="mt-3 text-sm text-(--text-2)">Uploading…</p>
-              )}
-              {uploadedUrl && (
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                  <input
-                    aria-label="Uploaded media URL"
-                    className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-base sm:text-xs"
-                    readOnly
-                    value={uploadedUrl}
-                  />
-                  <button
-                    className="premium-button premium-button--ghost w-full justify-center sm:w-auto"
-                    onClick={handleCopyUrl}
-                    type="button"
-                  >
-                    Copy URL
-                  </button>
-                </div>
-              )}
-            </div>
           </div>
         </div>
       </div>
@@ -836,6 +800,48 @@ export default function Admin() {
 
                     {contentError && (
                       <AdminNotice error>{contentError}</AdminNotice>
+                    )}
+
+                    {key === "personal" && (
+                      <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-4 sm:p-5">
+                        <h3 className="font-semibold">
+                          Upload an image or resume PDF
+                        </h3>
+                        <p className="mt-2 text-sm leading-7 text-(--text-2)">
+                          Upload your resume PDF or profile image, then copy its
+                          public URL into the <code>resumeUrl</code> field
+                          above. Maximum size: 15 MB.
+                        </p>
+                        <input
+                          accept="image/*,application/pdf"
+                          className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
+                          disabled={uploading}
+                          onChange={handleMediaUpload}
+                          type="file"
+                        />
+                        {uploading && (
+                          <p className="mt-3 text-sm text-(--text-2)">
+                            Uploading…
+                          </p>
+                        )}
+                        {uploadedUrl && (
+                          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                            <input
+                              aria-label="Uploaded media URL"
+                              className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-base sm:text-xs"
+                              readOnly
+                              value={uploadedUrl}
+                            />
+                            <button
+                              className="premium-button premium-button--ghost w-full justify-center sm:w-auto"
+                              onClick={handleCopyUrl}
+                              type="button"
+                            >
+                              Copy URL
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
                 }
