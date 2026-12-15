@@ -1,4 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
+import {
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import usePageSeo from "../hooks/usePageSeo";
 import {
   getSupabaseClient,
@@ -32,11 +41,28 @@ function AdminNotice({ children, error = false }) {
   );
 }
 
+function EditProjectRoute({ projects, onPublish, onUploadImage, onNavigate }) {
+  const { id } = useParams();
+  return (
+    <ProjectManager
+      mode="edit"
+      onNavigate={onNavigate}
+      onPublish={onPublish}
+      onUploadImage={onUploadImage}
+      projectId={id ?? ""}
+      projects={projects}
+    />
+  );
+}
+
 export default function Admin() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
   usePageSeo({
     title: "Portfolio Admin",
     description: "Private portfolio content administration.",
-    path: "/admin",
+    path: location.pathname || "/admin",
     noIndex: true,
   });
 
@@ -55,7 +81,6 @@ export default function Admin() {
   const [isAdmin, setIsAdmin] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [selectedKey, setSelectedKey] = useState("projects");
   const [draft, setDraft] = useState("");
   const [authError, setAuthError] = useState("");
   const [contentError, setContentError] = useState("");
@@ -63,6 +88,15 @@ export default function Admin() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadedUrl, setUploadedUrl] = useState("");
+
+  const activeSectionKey = useMemo(() => {
+    const segment = location.pathname.replace(/^\/admin\/?/, "").split("/")[0];
+    return defaultContentKeys.includes(segment) ? segment : "projects";
+  }, [defaultContentKeys, location.pathname]);
+
+  const isProjectSubRoute =
+    location.pathname.startsWith("/admin/projects/new") ||
+    /^\/admin\/projects\/[^/]+\/edit/.test(location.pathname);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return undefined;
@@ -150,10 +184,10 @@ export default function Admin() {
   }, [adminClient, session]);
 
   useEffect(() => {
-    setDraft(JSON.stringify(content[selectedKey], null, 2));
+    setDraft(JSON.stringify(content[activeSectionKey], null, 2));
     setContentError("");
     setNotice("");
-  }, [content, selectedKey]);
+  }, [content, activeSectionKey]);
 
   const savedSectionCount = useMemo(
     () => remoteKeys.filter((key) => defaultContentKeys.includes(key)).length,
@@ -242,7 +276,7 @@ export default function Admin() {
       return;
     }
 
-    const validationError = validateSiteContent(selectedKey, parsed);
+    const validationError = validateSiteContent(activeSectionKey, parsed);
     if (validationError) {
       setContentError(validationError);
       return;
@@ -250,8 +284,8 @@ export default function Admin() {
 
     setSaving(true);
     try {
-      await publishContent({ [selectedKey]: parsed });
-      setNotice(`${sectionLabels[selectedKey]} saved and published.`);
+      await publishContent({ [activeSectionKey]: parsed });
+      setNotice(`${sectionLabels[activeSectionKey]} saved and published.`);
     } catch (error) {
       console.error("Unable to publish portfolio content:", error);
       setContentError(`Publish failed: ${error.message}`);
@@ -476,18 +510,18 @@ export default function Admin() {
 
   return (
     <section className="pt-6 pb-8">
-      <div className="page-shell space-y-8">
-        <div className="premium-panel flex flex-col gap-5 p-6 md:flex-row md:items-end md:justify-between md:p-8">
-          <div>
+      <div className="page-shell space-y-6 md:space-y-8">
+        <div className="premium-panel flex flex-col gap-5 p-5 sm:p-6 md:flex-row md:items-end md:justify-between md:p-8">
+          <div className="min-w-0">
             <span className="eyebrow">Content management</span>
-            <h1 className="section-title mt-5">Portfolio admin</h1>
-            <p className="section-copy mt-4">
+            <h1 className="section-title mt-4 sm:mt-5">Portfolio admin</h1>
+            <p className="section-copy mt-3 sm:mt-4">
               Changes publish to the live portfolio as soon as they are saved.
               {` ${savedSectionCount} of ${defaultContentKeys.length} sections are managed in Supabase.`}
             </p>
           </div>
           <button
-            className="premium-button premium-button--ghost"
+            className="premium-button premium-button--ghost w-full justify-center md:w-auto"
             onClick={handleSignOut}
             type="button"
           >
@@ -509,179 +543,234 @@ export default function Admin() {
           </AdminNotice>
         )}
 
-        <section
-          aria-labelledby="project-analytics-heading"
-          className="premium-panel space-y-6 p-5 md:p-8"
-        >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="eyebrow">Catalogue overview</span>
-              <h2 className="section-title mt-4" id="project-analytics-heading">
-                Project analytics
-              </h2>
-            </div>
-            <p className="max-w-xl text-sm leading-6 text-(--text-2)">
-              Live portfolio content metrics. These summarize project
-              coverage; visitor traffic and page views are not included.
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {[
-              ["Published projects", projectAnalytics.total],
-              ["Featured projects", projectAnalytics.featured],
-              ["Gallery screenshots", projectAnalytics.galleryImages],
-              ["Projects without hero image", projectAnalytics.missingHero],
-            ].map(([label, value]) => (
-              <div className="metric-card" key={label}>
-                <p className="metric-value">{value}</p>
-                <p className="metric-label mt-3">{label}</p>
+        {!isProjectSubRoute && (
+          <section
+            aria-labelledby="project-analytics-heading"
+            className="premium-panel space-y-6 p-5 md:p-8"
+          >
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="eyebrow">Catalogue overview</span>
+                <h2 className="section-title mt-4" id="project-analytics-heading">
+                  Project analytics
+                </h2>
               </div>
-            ))}
-          </div>
+              <p className="max-w-xl text-sm leading-6 text-(--text-2)">
+                Live portfolio content metrics. These summarize project
+                coverage; visitor traffic and page views are not included.
+              </p>
+            </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {[
-              ["Shopify", projectAnalytics.shopifyCount],
-              ["React", projectAnalytics.reactCount],
-            ].map(([label, value]) => {
-              const share =
-                projectAnalytics.total === 0
-                  ? 0
-                  : Math.round((value / projectAnalytics.total) * 100);
-
-              return (
-                <div className="space-y-2" key={label}>
-                  <div className="flex justify-between gap-4 text-sm">
-                    <span>{label} projects</span>
-                    <span className="text-(--text-2)">
-                      {value} ({share}%)
-                    </span>
-                  </div>
-                  <div
-                    aria-label={`${label} projects: ${share}%`}
-                    aria-valuemax="100"
-                    aria-valuemin="0"
-                    aria-valuenow={share}
-                    className="h-2 overflow-hidden rounded-full bg-white/10"
-                    role="progressbar"
-                  >
-                    <div
-                      className="h-full rounded-full bg-(--brand-1)"
-                      style={{ width: `${share}%` }}
-                    />
-                  </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                ["Published projects", projectAnalytics.total],
+                ["Featured projects", projectAnalytics.featured],
+                ["Gallery screenshots", projectAnalytics.galleryImages],
+                ["Projects without hero image", projectAnalytics.missingHero],
+              ].map(([label, value]) => (
+                <div className="metric-card" key={label}>
+                  <p className="metric-value">{value}</p>
+                  <p className="metric-label mt-3">{label}</p>
                 </div>
-              );
-            })}
-          </div>
-        </section>
+              ))}
+            </div>
 
-        <div className="grid gap-8 xl:grid-cols-[16rem_minmax(0,1fr)]">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {[
+                ["Shopify", projectAnalytics.shopifyCount],
+                ["React", projectAnalytics.reactCount],
+              ].map(([label, value]) => {
+                const share =
+                  projectAnalytics.total === 0
+                    ? 0
+                    : Math.round((value / projectAnalytics.total) * 100);
+
+                return (
+                  <div className="space-y-2" key={label}>
+                    <div className="flex justify-between gap-4 text-sm">
+                      <span>{label} projects</span>
+                      <span className="text-(--text-2)">
+                        {value} ({share}%)
+                      </span>
+                    </div>
+                    <div
+                      aria-label={`${label} projects: ${share}%`}
+                      aria-valuemax="100"
+                      aria-valuemin="0"
+                      aria-valuenow={share}
+                      className="h-2 overflow-hidden rounded-full bg-white/10"
+                      role="progressbar"
+                    >
+                      <div
+                        className="h-full rounded-full bg-(--brand-1)"
+                        style={{ width: `${share}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
           <nav
             aria-label="Content sections"
-            className="premium-panel flex gap-2 overflow-x-auto p-3 xl:flex-col xl:gap-3 xl:p-4"
+            className="premium-panel flex gap-2 overflow-x-auto p-3 xl:flex-col xl:gap-2.5 xl:self-start xl:p-4"
           >
             {defaultContentKeys.map((key) => (
-              <button
+              <NavLink
                 key={key}
-                className={`shrink-0 rounded-2xl px-4 py-3 text-left text-sm transition ${
-                  selectedKey === key
-                    ? "bg-(--brand-1) text-(--surface-0)"
-                    : "border border-(--line-soft) text-(--text-2) hover:text-(--text-1)"
-                }`}
-                onClick={() => setSelectedKey(key)}
-                type="button"
+                className={({ isActive }) =>
+                  `shrink-0 rounded-2xl px-4 py-3 text-left text-sm transition ${
+                    isActive
+                      ? "bg-(--brand-1) text-(--surface-0)"
+                      : "border border-(--line-soft) text-(--text-2) hover:text-(--text-1)"
+                  }`
+                }
+                to={`/admin/${key}`}
               >
                 {sectionLabels[key]}
-              </button>
+              </NavLink>
             ))}
           </nav>
 
-          <div className="premium-panel space-y-5 p-5 md:p-8">
-            {selectedKey === "projects" ? (
-              <ProjectManager
-                onPublish={(nextProjects) =>
-                  publishContent({ projects: nextProjects })
-                }
-                onUploadImage={uploadProjectImage}
-                projects={projects}
-              />
-            ) : (
-              <>
-                <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-                  <div>
-                    <span className="eyebrow">Immediate publishing</span>
-                    <h2 className="section-title mt-4">
-                      {sectionLabels[selectedKey]}
-                    </h2>
-                  </div>
-                  <button
-                    className="premium-button premium-button--solid"
-                    disabled={saving}
-                    onClick={handlePublish}
-                    type="button"
-                  >
-                    {saving ? "Publishing…" : "Save and publish"}
-                  </button>
-                </div>
-
-                <p className="text-sm leading-7 text-(--text-2)">
-                  Edit this section as JSON. Validate the structure before
-                  publishing; changes become visible to visitors immediately.
-                </p>
-
-                <textarea
-                  aria-label={`${sectionLabels[selectedKey]} JSON`}
-                  className="min-h-[32rem] w-full resize-y rounded-2xl border border-(--line-soft) bg-(--surface-0) p-4 font-mono text-xs leading-6 text-(--text-1) outline-none focus:border-(--brand-1)"
-                  spellCheck="false"
-                  value={draft}
-                  onChange={(event) => {
-                    setDraft(event.target.value);
-                    setContentError("");
-                    setNotice("");
-                  }}
-                />
-
-                {contentError && <AdminNotice error>{contentError}</AdminNotice>}
-
-                <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-5">
-                  <h3 className="font-semibold">Upload an image or resume PDF</h3>
-                  <p className="mt-2 text-sm leading-7 text-(--text-2)">
-                    Upload media, then paste its public URL into the image or
-                    resume URL field in the relevant JSON section. Maximum
-                    size: 15 MB.
-                  </p>
-                  <input
-                    accept="image/*,application/pdf"
-                    className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
-                    disabled={uploading}
-                    onChange={handleMediaUpload}
-                    type="file"
+          <div className="premium-panel min-w-0 space-y-5 p-4 sm:p-6 md:p-8">
+            <Routes>
+              <Route index element={<Navigate replace to="projects" />} />
+              <Route
+                element={
+                  <ProjectManager
+                    mode="list"
+                    onNavigate={(path) => navigate(path)}
+                    onPublish={(nextProjects) =>
+                      publishContent({ projects: nextProjects })
+                    }
+                    onUploadImage={uploadProjectImage}
+                    projects={projects}
                   />
-                  {uploading && (
-                    <p className="mt-3 text-sm text-(--text-2)">Uploading…</p>
-                  )}
-                  {uploadedUrl && (
-                    <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                      <input
-                        aria-label="Uploaded media URL"
-                        className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-xs"
-                        readOnly
-                        value={uploadedUrl}
-                      />
-                      <button
-                        className="premium-button premium-button--ghost"
-                        onClick={handleCopyUrl}
-                        type="button"
-                      >
-                        Copy URL
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
+                }
+                path="projects"
+              />
+              <Route
+                element={
+                  <ProjectManager
+                    mode="new"
+                    onNavigate={(path) => navigate(path)}
+                    onPublish={(nextProjects) =>
+                      publishContent({ projects: nextProjects })
+                    }
+                    onUploadImage={uploadProjectImage}
+                    projects={projects}
+                  />
+                }
+                path="projects/new"
+              />
+              <Route
+                element={
+                  <EditProjectRoute
+                    onNavigate={(path) => navigate(path)}
+                    onPublish={(nextProjects) =>
+                      publishContent({ projects: nextProjects })
+                    }
+                    onUploadImage={uploadProjectImage}
+                    projects={projects}
+                  />
+                }
+                path="projects/:id/edit"
+              />
+              {defaultContentKeys
+                .filter((key) => key !== "projects")
+                .map((key) => (
+                  <Route
+                    key={key}
+                    element={
+                      <div className="min-w-0 space-y-5">
+                        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                          <div className="min-w-0">
+                            <span className="eyebrow">Immediate publishing</span>
+                            <h2 className="section-title mt-4">
+                              {sectionLabels[key]}
+                            </h2>
+                          </div>
+                          <button
+                            className="premium-button premium-button--solid w-full justify-center md:w-auto"
+                            disabled={saving}
+                            onClick={handlePublish}
+                            type="button"
+                          >
+                            {saving ? "Publishing…" : "Save and publish"}
+                          </button>
+                        </div>
+
+                        <p className="text-sm leading-7 text-(--text-2)">
+                          Edit this section as JSON. Validate the structure
+                          before publishing; changes become visible to visitors
+                          immediately.
+                        </p>
+
+                        <textarea
+                          aria-label={`${sectionLabels[key]} JSON`}
+                          className="min-h-[20rem] w-full resize-y rounded-2xl border border-(--line-soft) bg-(--surface-0) p-4 font-mono text-xs leading-6 text-(--text-1) outline-none focus:border-(--brand-1) sm:min-h-[28rem] lg:min-h-[32rem]"
+                          spellCheck="false"
+                          value={draft}
+                          onChange={(event) => {
+                            setDraft(event.target.value);
+                            setContentError("");
+                            setNotice("");
+                          }}
+                        />
+
+                        {contentError && (
+                          <AdminNotice error>{contentError}</AdminNotice>
+                        )}
+
+                        <div className="rounded-3xl border border-(--line-soft) bg-white/6 p-4 sm:p-5">
+                          <h3 className="font-semibold">
+                            Upload an image or resume PDF
+                          </h3>
+                          <p className="mt-2 text-sm leading-7 text-(--text-2)">
+                            Upload media, then paste its public URL into the
+                            image or resume URL field in the relevant JSON
+                            section. Maximum size: 15 MB.
+                          </p>
+                          <input
+                            accept="image/*,application/pdf"
+                            className="mt-4 block w-full text-sm text-(--text-2) file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-(--text-1)"
+                            disabled={uploading}
+                            onChange={handleMediaUpload}
+                            type="file"
+                          />
+                          {uploading && (
+                            <p className="mt-3 text-sm text-(--text-2)">
+                              Uploading…
+                            </p>
+                          )}
+                          {uploadedUrl && (
+                            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                              <input
+                                aria-label="Uploaded media URL"
+                                className="min-w-0 flex-1 rounded-xl border border-(--line-soft) bg-(--surface-0) px-3 py-2 text-xs"
+                                readOnly
+                                value={uploadedUrl}
+                              />
+                              <button
+                                className="premium-button premium-button--ghost w-full justify-center sm:w-auto"
+                                onClick={handleCopyUrl}
+                                type="button"
+                              >
+                                Copy URL
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    }
+                    path={key}
+                  />
+                ))}
+              <Route element={<Navigate replace to="projects" />} path="*" />
+            </Routes>
           </div>
         </div>
       </div>
