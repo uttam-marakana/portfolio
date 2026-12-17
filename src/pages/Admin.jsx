@@ -58,6 +58,24 @@ function AdminMarketPanel({ projectAnalytics }) {
   );
 }
 
+function AdminReport({ projectAnalytics }) {
+  const rows = [
+    ["Shopify catalogue", projectAnalytics.shopifyCount, "--brand-1"],
+    ["React applications", projectAnalytics.reactCount, "--brand-2"],
+    ["Featured coverage", projectAnalytics.featured, "--brand-1"],
+    ["Gallery coverage", projectAnalytics.galleryImages, "--brand-2"],
+  ];
+  const max = Math.max(...rows.map(([, value]) => value), 1);
+  return (
+    <section className="premium-panel p-5 md:p-8" aria-labelledby="admin-report-heading">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"><div><span className="eyebrow">Editorial report</span><h2 id="admin-report-heading" className="section-title mt-4">Portfolio mix</h2></div><span className="text-sm text-(--text-2)">Updated from published content</span></div>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        {rows.map(([label, value, color]) => <div key={label} className="rounded-2xl border border-(--line-soft) p-4"><div className="flex justify-between gap-3 text-sm"><span>{label}</span><span className="tabular-nums text-(--text-2)">{value}</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full" style={{ backgroundColor: `var(${color})` }} initial={{ width: 0 }} animate={{ width: `${Math.max((value / max) * 100, value ? 8 : 0)}%` }} transition={{ duration: .7 }} /></div></div>)}
+      </div>
+    </section>
+  );
+}
+
 function AdminNotice({ children, error = false }) {
   return (
     <p
@@ -700,6 +718,7 @@ export default function Admin() {
         )}
 
         {!isProjectSubRoute && <AdminMarketPanel projectAnalytics={projectAnalytics} />}
+        {!isProjectSubRoute && <AdminReport projectAnalytics={projectAnalytics} />}
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
           <nav

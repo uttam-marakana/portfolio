@@ -6,6 +6,7 @@ import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl } from "../lib/site";
 import { motion } from "framer-motion";
 import { useSiteContent } from "../context/siteContent-context";
+import ThreeOrbit from "../components/ThreeOrbit";
 
 export default function Home() {
   const { content } = useSiteContent();
@@ -117,6 +118,9 @@ export default function Home() {
             </div>
 
             <div className="premium-panel mx-auto max-w-md p-5 md:p-7">
+              <div className="mb-5 overflow-hidden rounded-[1.75rem] border border-(--line-soft) bg-[radial-gradient(circle_at_center,rgba(142,231,198,.12),transparent_65%)]">
+                <ThreeOrbit />
+              </div>
               <div className="rounded-[1.75rem] border border-(--line-soft) bg-[rgba(255,255,255,0.04)] p-4">
                 <img
                   src={site.profileImage}
