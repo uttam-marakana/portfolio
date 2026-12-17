@@ -122,7 +122,7 @@ export default function Home() {
             <motion.div className="premium-panel relative mx-auto max-w-md p-5 md:p-7" initial={{ opacity: 0, scale: 0.96, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.12 }}>
               <motion.div className="absolute right-4 top-4 z-10 rounded-full border border-(--line-soft) bg-(--surface-2)/80 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-(--brand-2) backdrop-blur" animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>Available for select work</motion.div>
               <div className="mb-5 overflow-hidden rounded-[1.75rem] border border-(--line-soft) bg-[radial-gradient(circle_at_center,rgba(142,231,198,.12),transparent_65%)]">
-                <ThreeOrbit />
+                <ThreeOrbit projects={featuredProjects} />
               </div>
               <div className="rounded-[1.75rem] border border-(--line-soft) bg-[rgba(255,255,255,0.04)] p-4">
                 <img
