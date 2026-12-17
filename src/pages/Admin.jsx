@@ -208,6 +208,7 @@ export default function Admin() {
   }, [defaultContentKeys, location.pathname]);
 
   const isDashboard = location.pathname === "/admin" || location.pathname === "/admin/dashboard";
+  const isProjectArea = location.pathname.startsWith("/admin/projects");
 
   useEffect(() => {
     if (!isSupabaseConfigured) return undefined;
@@ -616,7 +617,7 @@ export default function Admin() {
       <div className="grid items-start gap-6 md:gap-8 xl:grid-cols-[13rem_minmax(0,1fr)]">
         <nav
           aria-label="Admin content sections"
-          className="premium-panel sticky top-24 hidden w-full space-y-2 p-3 shadow-2xl xl:block"
+          className="premium-panel sticky top-24 hidden min-h-[calc(100vh-8rem)] w-full flex-col space-y-2 p-3 shadow-2xl xl:flex"
         >
           <p className="px-3 pb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-(--text-2)">Workspace</p>
           <NavLink
@@ -640,24 +641,36 @@ export default function Admin() {
               {sectionLabels[key]}
             </NavLink>
           ))}
+          <motion.div
+            className="mt-auto overflow-hidden rounded-2xl border border-(--line-soft) bg-white/4 p-3"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+          >
+            <div className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-(--text-2)">
+              <motion.span className="h-2 w-2 rounded-full bg-(--brand-2)" animate={{ scale: [1, 1.35, 1], opacity: [0.65, 1, 0.65] }} transition={{ duration: 1.8, repeat: Infinity }} />
+              Workspace live
+            </div>
+            <p className="mt-2 text-xs leading-5 text-(--text-2)">Content changes are ready to publish.</p>
+          </motion.div>
         </nav>
 
         <div className="min-w-0 space-y-6 md:space-y-8">
         <div className="premium-panel flex flex-col gap-4 p-5 sm:p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div className="min-w-0">
-            <span className="eyebrow">Content management</span>
-            <h1 className="section-title mt-4">Portfolio admin</h1>
+            <span className="eyebrow">{isProjectArea ? "Content management" : isDashboard ? "Workspace overview" : sectionLabels[activeSectionKey]}</span>
+            <h1 className="section-title mt-4">{isProjectArea ? "Portfolio admin" : isDashboard ? "Dashboard" : sectionLabels[activeSectionKey]}</h1>
             <p className="section-copy mt-3">
               Changes publish to the live portfolio as soon as they are saved.
               {` ${savedSectionCount} of ${defaultContentKeys.length} sections are managed in Supabase.`}
             </p>
           </div>
-          <Link
+          {isProjectArea && <Link
             className="premium-button premium-button--solid w-full justify-center md:w-auto"
             to="/admin/projects/new"
           >
             + Add new project
-          </Link>
+          </Link>}
         </div>
 
         {(loadError || authError) && (
