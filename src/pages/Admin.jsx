@@ -616,6 +616,29 @@ export default function Admin() {
       subtitle={`${savedSectionCount} of ${defaultContentKeys.length} sections in Supabase`}
     >
       <div className="space-y-6 md:space-y-8">
+        <nav
+          aria-label="Admin content sections"
+          className="premium-panel fixed left-5 top-24 z-20 hidden w-52 space-y-2 p-3 shadow-2xl xl:block"
+        >
+          <p className="px-3 pb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-(--text-2)">Workspace</p>
+          {defaultContentKeys.map((key) => (
+            <NavLink
+              key={key}
+              className={({ isActive }) =>
+                `block rounded-2xl px-3 py-3 text-sm transition ${
+                  isActive
+                    ? "bg-(--brand-1) text-(--surface-0)"
+                    : "text-(--text-2) hover:bg-white/6 hover:text-(--text-1)"
+                }`
+              }
+              to={`/admin/${key}`}
+            >
+              {sectionLabels[key]}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="space-y-6 md:space-y-8 xl:pl-60">
         <div className="premium-panel flex flex-col gap-4 p-5 sm:p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div className="min-w-0">
             <span className="eyebrow">Content management</span>
@@ -741,10 +764,10 @@ export default function Admin() {
           </section>
         )}
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
+        <div className="grid grid-cols-1 gap-6">
           <nav
             aria-label="Content sections"
-            className="premium-panel flex gap-2 overflow-x-auto p-3 xl:sticky xl:top-24 xl:flex-col xl:gap-2.5 xl:self-start xl:p-4"
+            className="premium-panel flex gap-2 overflow-x-auto p-3 xl:hidden"
           >
             {defaultContentKeys.map((key) => (
               <NavLink
@@ -766,6 +789,7 @@ export default function Admin() {
           <div className="premium-panel min-w-0 space-y-5 p-4 sm:p-6 md:p-8">
             <Outlet />
           </div>
+        </div>
         </div>
       </div>
     </AdminShell>
