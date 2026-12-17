@@ -1,4 +1,5 @@
 import { useContext, useMemo } from "react";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaShopify, FaReact } from "react-icons/fa";
 import PageTransition from "../components/PageTransition";
@@ -147,7 +148,7 @@ export default function Projects() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <motion.div className="grid grid-cols-1 gap-6 lg:grid-cols-2" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}>
             {categoryCards.map((category) => {
               const Icon = category.icon;
               const projectCount = projects.filter(
@@ -155,7 +156,7 @@ export default function Projects() {
               ).length;
 
               return (
-                <Link
+                <motion.div key={category.tech} variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.45 }}><Link
                   key={category.tech}
                   to={`/projects/${category.tech}`}
                   className="block"
@@ -198,10 +199,10 @@ export default function Projects() {
                       </div>
                     </div>
                   </article>
-                </Link>
+                </Link></motion.div>
               );
             })}
-          </div>
+          </motion.div>
 
           <div className="premium-panel px-6 py-8 md:px-10">
             <div className="mb-8 flex items-end justify-between gap-4">
@@ -219,11 +220,11 @@ export default function Projects() {
                 No projects match the current search.
               </div>
             ) : (
-              <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+              <motion.div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}>
                 {filteredProjects.map((project) => (
-                  <ProjectCard key={project.id} project={project} />
+                  <motion.div key={project.id} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.4 }}><ProjectCard project={project} /></motion.div>
                 ))}
-              </div>
+              </motion.div>
             )}
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -204,7 +205,7 @@ export default function ProjectDetails() {
                 </div>
               </div>
 
-              <div id="gallery" className="scroll-mt-32 space-y-6">
+              <motion.div id="gallery" className="scroll-mt-32 space-y-6" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.5 }}>
                 <div className="premium-panel p-6 md:p-8">
                   <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                     <div>
@@ -258,9 +259,9 @@ export default function ProjectDetails() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
-              <div id="summary" className="scroll-mt-32">
+              <motion.div id="summary" className="scroll-mt-32" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.5 }}>
                 <div className="premium-panel p-6 md:p-8">
                   <span className="eyebrow">Overview</span>
                   <h2 className="section-title mt-5">The project in one minute</h2>
@@ -289,11 +290,11 @@ export default function ProjectDetails() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               <div
                 id="challenge"
-                className="grid scroll-mt-32 gap-6 lg:grid-cols-[1.02fr_0.98fr]"
+                className="scroll-mt-32"
               >
                 <div className="premium-panel p-6 md:p-8">
                   <span className="eyebrow">Challenge</span>
@@ -307,7 +308,7 @@ export default function ProjectDetails() {
 
               <div
                 id="delivery"
-                className="grid scroll-mt-32 gap-6 lg:grid-cols-[0.9fr_1.1fr]"
+                className="scroll-mt-32"
               >
                 <div className="space-y-6">
                   <div className="premium-panel p-6 md:p-8">
@@ -323,7 +324,7 @@ export default function ProjectDetails() {
 
               <div
                 id="results"
-                className="grid scroll-mt-32 gap-6 lg:grid-cols-[1.02fr_0.98fr]"
+                className="scroll-mt-32"
               >
                 <div className="premium-panel p-6 md:p-8">
                   <span className="eyebrow">Outcome</span>
