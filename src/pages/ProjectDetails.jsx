@@ -49,11 +49,11 @@ export default function ProjectDetails() {
 
   const pageSections = useMemo(() => {
     const baseSections = [
-      { id: "summary", label: "Summary" },
+      { id: "summary", label: "Overview" },
       { id: "gallery", label: "Gallery" },
       { id: "challenge", label: "Challenge" },
-      { id: "delivery", label: "Delivery" },
-      { id: "results", label: "Results" },
+      { id: "delivery", label: "What I did" },
+      { id: "results", label: "Outcome" },
     ];
 
     if (project?.github) {
@@ -260,13 +260,10 @@ export default function ProjectDetails() {
                 </div>
               </div>
 
-              <div
-                id="summary"
-                className="grid scroll-mt-32 gap-6 lg:grid-cols-[0.96fr_1.04fr]"
-              >
+              <div id="summary" className="scroll-mt-32">
                 <div className="premium-panel p-6 md:p-8">
-                  <span className="eyebrow">Project summary</span>
-                  <h2 className="section-title mt-5">Context and scope</h2>
+                  <span className="eyebrow">Overview</span>
+                  <h2 className="section-title mt-5">The project in one minute</h2>
                   <p className="mt-5 text-sm leading-8 text-(--text-2) md:text-base">
                     {project.impact}
                   </p>
@@ -290,27 +287,6 @@ export default function ProjectDetails() {
                         {project.timeline}
                       </p>
                     </div>
-                    <div className="metric-card">
-                      <p className="metric-label">Tech surface</p>
-                      <p className="mt-3 text-base font-medium">
-                        {project.stack.length} primary tools
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="premium-panel p-6 md:p-8">
-                  <span className="eyebrow">Services</span>
-                  <h2 className="section-title mt-5">What the work covered</h2>
-                  <div className="mt-8 grid gap-4 md:grid-cols-2">
-                    {project.services.map((item) => (
-                      <article
-                        key={item}
-                        className="rounded-3xl border border-(--line-soft) bg-white/6 px-5 py-5 text-sm leading-7 text-(--text-2)"
-                      >
-                        {item}
-                      </article>
-                    ))}
                   </div>
                 </div>
               </div>
@@ -327,20 +303,6 @@ export default function ProjectDetails() {
                   </p>
                 </div>
 
-                <div className="premium-panel p-6 md:p-8">
-                  <span className="eyebrow">Constraints</span>
-                  <h2 className="section-title mt-5">What shaped the build</h2>
-                  <div className="mt-8 space-y-4">
-                    {project.constraints.map((item) => (
-                      <article
-                        key={item}
-                        className="rounded-3xl border border-(--line-soft) bg-white/6 px-5 py-5 text-sm leading-7 text-(--text-2)"
-                      >
-                        {item}
-                      </article>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               <div
@@ -356,44 +318,6 @@ export default function ProjectDetails() {
                     </p>
                   </div>
 
-                  <div className="premium-panel p-6 md:p-8">
-                    <span className="eyebrow">Stack</span>
-                    <h2 className="section-title mt-5">
-                      Implementation surface
-                    </h2>
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      {project.stack.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-(--line-soft) px-4 py-2 text-sm text-(--text-2)"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="premium-panel p-6 md:p-8">
-                  <span className="eyebrow">Process</span>
-                  <h2 className="section-title mt-5">How the work moved</h2>
-                  <div className="mt-8 grid gap-4">
-                    {project.process.map((item, index) => (
-                      <article
-                        key={item}
-                        className="rounded-3xl border border-(--line-soft) bg-white/6 px-5 py-5"
-                      >
-                        <div className="flex gap-4">
-                          <p className="font-(--font-display) text-3xl text-(--brand-1)">
-                            {String(index + 1).padStart(2, "0")}
-                          </p>
-                          <p className="pt-1 text-sm leading-7 text-(--text-2) md:text-base">
-                            {item}
-                          </p>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
                 </div>
               </div>
 
@@ -418,20 +342,6 @@ export default function ProjectDetails() {
                   </div>
                 </div>
 
-                <div className="premium-panel p-6 md:p-8">
-                  <span className="eyebrow">Key highlights</span>
-                  <h2 className="section-title mt-5">Signals worth noticing</h2>
-                  <div className="mt-8 grid gap-4">
-                    {project.highlights.map((highlight) => (
-                      <article
-                        key={highlight}
-                        className="rounded-3xl border border-(--line-soft) bg-white/6 px-5 py-5 text-sm leading-7 text-(--text-2) md:text-base"
-                      >
-                        {highlight}
-                      </article>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               {project.github && (
