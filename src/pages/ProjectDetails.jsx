@@ -28,6 +28,11 @@ export default function ProjectDetails() {
   const { projects } = content;
 
   const project = projects.find((item) => item.id === id);
+  const githubUrl = project?.github
+    ? project.github.startsWith("http")
+      ? project.github
+      : `https://github.com/${project.github}`
+    : "";
   const [readmesByRepo, setReadmesByRepo] = useState({});
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 
@@ -92,7 +97,7 @@ export default function ProjectDetails() {
           url: getAbsoluteUrl(getProjectDetailsPath(project.id)),
           about: [...project.highlights, ...(project.results ?? [])],
           sameAs: project.github
-            ? [`https://github.com/${project.github}`]
+            ? [githubUrl]
             : undefined,
         }
       : undefined,
@@ -157,7 +162,7 @@ export default function ProjectDetails() {
                     <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                       {project.github && (
                         <a
-                          href={`https://github.com/${project.github}`}
+                          href={githubUrl}
                           target="_blank"
                           rel="noreferrer"
                           className="premium-button premium-button--solid"

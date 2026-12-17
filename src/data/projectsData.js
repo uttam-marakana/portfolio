@@ -328,7 +328,7 @@ const projectsData = [
   {
     id: "arnik-jewellers",
     tech: "shopify",
-    featured: true,
+    featured: false,
     title: "Arnik Jewellers",
     sector: "Luxury Watches & Jewellery / Ecommerce",
     role: "Shopify Storefront Customization",
@@ -472,7 +472,7 @@ const projectsData = [
   {
     id: "chtools",
     tech: "shopify",
-    featured: true,
+    featured: false,
     title: "CH TOOLS",
     sector: "Hardware & Tools / Ecommerce",
     role: "Shopify Storefront Development & Customization",
@@ -759,7 +759,7 @@ const projectsData = [
   {
     id: "faqflow",
     tech: "shopify",
-    featured: true,
+    featured: false,
     title: "FAQFlow",
     sector: "Shopify App / SaaS Product",
     role: "Shopify App Developer",
@@ -782,7 +782,7 @@ const projectsData = [
 
     image: "/assets/images/projects/faqFlow.png",
 
-    github: "https://github.com/uttam-marakana/faq-flow",
+    github: "uttam-marakana/faq-flow",
 
     preview: "",
 
@@ -944,7 +944,7 @@ const projectsData = [
   {
     id: "multi-notes-app",
     tech: "react",
-    featured: true,
+    featured: false,
     title: "Multi Notes App",
     sector: "Productivity / SaaS-style UI",
     role: "React application build",
@@ -1132,7 +1132,7 @@ const projectsData = [
   {
     id: "dhatru-care",
     tech: "react",
-    featured: true,
+    featured: false,
     title: "Dhatru Care Platform",
     sector: "Healthcare / Admin Platform",
     role: "React + Firebase platform build",
@@ -1243,7 +1243,7 @@ const projectsData = [
   {
     id: "tradeos-dashboard",
     tech: "react",
-    featured: true,
+    featured: false,
     title: "TradeOS Dashboard",
     sector: "Trading / Analytics Platform",
     role: "React execution intelligence dashboard",
@@ -1317,7 +1317,7 @@ const projectsData = [
   {
     id: "portfolio",
     tech: "react",
-    featured: true,
+    featured: false,
     title: "Developer Portfolio",
     sector: "Personal Brand / Frontend Showcase",
     role: "Design and frontend implementation",
