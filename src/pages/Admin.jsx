@@ -207,9 +207,7 @@ export default function Admin() {
     return defaultContentKeys.includes(segment) ? segment : "projects";
   }, [defaultContentKeys, location.pathname]);
 
-  const isProjectSubRoute =
-    location.pathname.startsWith("/admin/projects/new") ||
-    /^\/admin\/projects\/[^/]+\/edit/.test(location.pathname);
+  const isDashboard = location.pathname === "/admin" || location.pathname === "/admin/dashboard";
 
   useEffect(() => {
     if (!isSupabaseConfigured) return undefined;
@@ -615,12 +613,18 @@ export default function Admin() {
       onSignOut={handleSignOut}
       subtitle={`${savedSectionCount} of ${defaultContentKeys.length} sections in Supabase`}
     >
-      <div className="space-y-6 md:space-y-8">
+      <div className="grid items-start gap-6 md:gap-8 xl:grid-cols-[13rem_minmax(0,1fr)]">
         <nav
           aria-label="Admin content sections"
-          className="premium-panel fixed left-5 top-24 z-20 hidden w-52 space-y-2 p-3 shadow-2xl xl:block"
+          className="premium-panel sticky top-24 hidden w-full space-y-2 p-3 shadow-2xl xl:block"
         >
           <p className="px-3 pb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-(--text-2)">Workspace</p>
+          <NavLink
+            className={({ isActive }) => `block rounded-2xl px-3 py-3 text-sm transition ${isActive ? "bg-(--brand-1) text-(--surface-0)" : "text-(--text-2) hover:bg-white/6 hover:text-(--text-1)"}`}
+            to="/admin/dashboard"
+          >
+            Dashboard
+          </NavLink>
           {defaultContentKeys.map((key) => (
             <NavLink
               key={key}
@@ -638,7 +642,7 @@ export default function Admin() {
           ))}
         </nav>
 
-        <div className="space-y-6 md:space-y-8 xl:pl-60">
+        <div className="min-w-0 space-y-6 md:space-y-8">
         <div className="premium-panel flex flex-col gap-4 p-5 sm:p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div className="min-w-0">
             <span className="eyebrow">Content management</span>
@@ -670,7 +674,7 @@ export default function Admin() {
           </AdminNotice>
         )}
 
-        {!isProjectSubRoute && (
+        {isDashboard && (
           <section
             aria-labelledby="project-analytics-heading"
             className="premium-panel space-y-6 p-5 md:p-8"
@@ -740,10 +744,10 @@ export default function Admin() {
           </section>
         )}
 
-        {!isProjectSubRoute && <AdminMarketPanel projectAnalytics={projectAnalytics} />}
-        {!isProjectSubRoute && <AdminReport projectAnalytics={projectAnalytics} />}
+        {isDashboard && <AdminMarketPanel projectAnalytics={projectAnalytics} />}
+        {isDashboard && <AdminReport projectAnalytics={projectAnalytics} />}
 
-        {!isProjectSubRoute && (
+        {isDashboard && (
           <section className="premium-panel space-y-5 p-5 md:p-8" aria-labelledby="admin-project-preview-heading">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -769,6 +773,12 @@ export default function Admin() {
             aria-label="Content sections"
             className="premium-panel flex gap-2 overflow-x-auto p-3 xl:hidden"
           >
+            <NavLink
+              className={({ isActive }) => `shrink-0 rounded-2xl px-4 py-3 text-left text-sm transition ${isActive ? "bg-(--brand-1) text-(--surface-0)" : "border border-(--line-soft) text-(--text-2) hover:text-(--text-1)"}`}
+              to="/admin/dashboard"
+            >
+              Dashboard
+            </NavLink>
             {defaultContentKeys.map((key) => (
               <NavLink
                 key={key}
@@ -810,7 +820,8 @@ export default function Admin() {
 
       <Route element={<ProtectedAdminRoute isAllowed={isAuthenticatedAdmin} />}>
         <Route element={adminDashboard}>
-          <Route index element={<Navigate replace to="projects" />} />
+          <Route index element={<Navigate replace to="dashboard" />} />
+          <Route path="dashboard" element={null} />
           <Route
             element={
               <ProjectManager
