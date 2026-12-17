@@ -621,7 +621,7 @@ const projectsData = [
     impact:
       "The storefront provides a more guided way to find printer supplies through the Brand → Series → Model hierarchy. Guest visitors can review product information without seeing purchasing controls, while authenticated customers can access the buying experience. This separates product research from purchase access and creates a clearer catalogue-browsing workflow.",
 
-    image: "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/01_Macnicom_Tech_Homepage_Storefront.webp",
+    image: "/assets/images/projects/macnicom-tech.webp",
 
     preview: "",
 
