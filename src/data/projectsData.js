@@ -621,7 +621,7 @@ const projectsData = [
     impact:
       "The storefront provides a more guided way to find printer supplies through the Brand → Series → Model hierarchy. Guest visitors can review product information without seeing purchasing controls, while authenticated customers can access the buying experience. This separates product research from purchase access and creates a clearer catalogue-browsing workflow.",
 
-    image: "/assets/images/projects/macnicom-tech.png",
+    image: "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/01_Macnicom_Tech_Homepage_Storefront.webp",
 
     preview: "",
 
@@ -681,63 +681,63 @@ const projectsData = [
     gallery: [
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-home.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/01_Macnicom_Tech_Homepage_Storefront.webp",
         alt: "Macnicom Tech Shopify homepage",
         caption:
           "Homepage storefront featuring the hero-section Part Finder and product discovery content.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-collection.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/02_Macnicom_Tech_Collection_Page.webp",
         alt: "Macnicom Tech collection page",
         caption:
           "Collection page showing the product catalogue and hierarchy-based browsing experience.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-product.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/03_Macnicom_Tech_Product_Page.webp",
         alt: "Macnicom Tech product detail page",
         caption:
           "Product detail page presenting product information and the customer purchasing interface.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-comparison.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/04_Macnicom_Tech_Product_Comparison.webp",
         alt: "Macnicom Tech product comparison page",
         caption:
           "Product comparison experience for reviewing selected printing supplies side by side.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-refurbished-toner.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/05_Macnicom_Tech_Refurbished_Toner_Landing_Page.webp",
         alt: "Macnicom Tech refurbished toner information page",
         caption:
           "Informational content explaining the store's refurbished toner products and benefits.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-about.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/06_Macnicom_Tech_About_Us.webp",
         alt: "Macnicom Tech about page",
         caption:
           "About page presenting the company's toner industry experience and product offering.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-why-choose-us.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/09_Macnicom_Tech_Why_Choose_Us.webp",
         alt: "Macnicom Tech why choose us page",
         caption:
           "Customer service, product quality, and shipping information presented on the storefront.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-contact.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/07_Macnicom_Tech_Contact_Page.webp",
         alt: "Macnicom Tech contact page",
         caption:
           "Contact page with business details and a customer enquiry form.",
       },
       {
         image:
-          "/assets/images/projectGalleries/Shopify/Shopify-Themes/MacnicomTech/macnicom-faq.png",
+          "/assets/images/projectGalleries/Shopify/Shopify-Themes/Macnicom/08_Macnicom_Tech_FAQ_Page.webp",
         alt: "Macnicom Tech FAQ page",
         caption:
           "FAQ page organizing common questions about cartridges, refilling, compatibility, and support.",

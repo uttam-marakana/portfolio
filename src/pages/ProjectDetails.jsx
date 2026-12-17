@@ -28,6 +28,7 @@ export default function ProjectDetails() {
 
   const project = projects.find((item) => item.id === id);
   const [readmesByRepo, setReadmesByRepo] = useState({});
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 
   const readme = project?.github ? (readmesByRepo[project.github] ?? "") : "";
   const loading =
@@ -219,13 +220,31 @@ export default function ProjectDetails() {
                     </p>
                   </div>
 
-                  <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="mt-8">
+                    <div className="relative overflow-hidden rounded-3xl border border-(--line-soft) bg-white/4">
+                      <div className="project-media-stage aspect-video p-4 md:p-6">
+                        <ProjectImage src={galleryItems[activeGalleryIndex]?.image} alt={galleryItems[activeGalleryIndex]?.alt} loading="lazy" decoding="async" className="project-media-image" />
+                      </div>
+                      <div className="flex flex-col gap-4 border-t border-(--line-soft) p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-sm leading-6 text-(--text-2)">{galleryItems[activeGalleryIndex]?.caption}</p>
+                        <div className="flex shrink-0 gap-2">
+                          <button type="button" aria-label="Previous gallery image" className="premium-button premium-button--ghost px-4" onClick={() => setActiveGalleryIndex((activeGalleryIndex - 1 + galleryItems.length) % galleryItems.length)}>←</button>
+                          <span className="self-center text-xs text-(--text-2)">{activeGalleryIndex + 1} / {galleryItems.length}</span>
+                          <button type="button" aria-label="Next gallery image" className="premium-button premium-button--solid px-4" onClick={() => setActiveGalleryIndex((activeGalleryIndex + 1) % galleryItems.length)}>→</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-6">
                     {galleryItems.map((item) => (
-                      <article
+                      <button
                         key={`${project.id}-${item.image}-${item.caption}`}
-                        className="premium-panel overflow-hidden"
+                        type="button"
+                        aria-label={`Show ${item.alt}`}
+                        className="overflow-hidden rounded-2xl border border-(--line-soft) opacity-70 transition hover:opacity-100 data-[active=true]:border-(--brand-1) data-[active=true]:opacity-100"
+                        data-active={galleryItems.indexOf(item) === activeGalleryIndex}
+                        onClick={() => setActiveGalleryIndex(galleryItems.indexOf(item))}
                       >
-                        <div className="project-media-stage aspect-4/3 border-b border-(--line-soft) px-4 py-4 md:px-5 md:py-5">
+                        <div className="project-media-stage aspect-video p-2">
                           <ProjectImage
                             src={item.image}
                             alt={item.alt}
@@ -234,11 +253,9 @@ export default function ProjectDetails() {
                             className="project-media-image"
                           />
                         </div>
-                        <p className="px-5 pb-5 pt-4 text-sm leading-7 text-(--text-2)">
-                          {item.caption}
-                        </p>
-                      </article>
+                      </button>
                     ))}
+                    </div>
                   </div>
                 </div>
               </div>

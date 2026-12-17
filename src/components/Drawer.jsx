@@ -1,8 +1,11 @@
 import { NavLink } from "react-router-dom";
+import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 export default function Drawer({ open, setOpen }) {
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
     <>
       <motion.div
@@ -31,52 +34,63 @@ export default function Drawer({ open, setOpen }) {
             <h2 className="font-semibold">Menu</h2>
           </div>
           <button
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft)"
           >
             <FaTimes />
           </button>
         </div>
 
-        <div className="flex flex-col gap-4 p-6 text-lg">
+        <div className="flex flex-col gap-2 p-6 text-lg">
           <NavLink
             to="/"
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="rounded-2xl border border-transparent px-4 py-3 hover:border-(--line-soft)"
           >
             Home
           </NavLink>
           <NavLink
             to="/services"
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="rounded-2xl border border-transparent px-4 py-3 hover:border-(--line-soft)"
           >
             Services
           </NavLink>
-          <NavLink
-            to="/projects"
-            onClick={() => setOpen(false)}
-            className="rounded-2xl border border-transparent px-4 py-3 hover:border-(--line-soft)"
-          >
-            Projects
-          </NavLink>
+          <div className="rounded-2xl border border-transparent hover:border-(--line-soft)">
+            <button
+              type="button"
+              aria-expanded={projectsOpen}
+              onClick={() => setProjectsOpen((value) => !value)}
+              className="flex w-full items-center justify-between px-4 py-3 text-left"
+            >
+              <span>Projects</span>
+              <span className={`text-sm transition-transform ${projectsOpen ? "rotate-180" : ""}`}>⌄</span>
+            </button>
+            {projectsOpen && (
+              <div className="grid gap-1 px-3 pb-3 text-base text-(--text-2)">
+                <NavLink to="/projects" onClick={close} className="rounded-xl px-3 py-2 hover:bg-white/8 hover:text-(--text-1)">All projects</NavLink>
+                <NavLink to="/projects?tech=shopify" onClick={close} className="rounded-xl px-3 py-2 hover:bg-white/8 hover:text-(--text-1)">Shopify work</NavLink>
+                <NavLink to="/projects?tech=react" onClick={close} className="rounded-xl px-3 py-2 hover:bg-white/8 hover:text-(--text-1)">React work</NavLink>
+              </div>
+            )}
+          </div>
           <NavLink
             to="/about"
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="rounded-2xl border border-transparent px-4 py-3 hover:border-(--line-soft)"
           >
             About
           </NavLink>
           <NavLink
             to="/resume"
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="rounded-2xl border border-transparent px-4 py-3 hover:border-(--line-soft)"
           >
             Resume
           </NavLink>
           <NavLink
             to="/contact"
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="rounded-2xl border border-transparent px-4 py-3 hover:border-(--line-soft)"
           >
             Hire Me

@@ -18,6 +18,7 @@ import {
 import { useSiteContent } from "../context/siteContent-context";
 import { validateSiteContent } from "../lib/siteContentValidation";
 import ProjectManager from "../components/ProjectManager";
+import { motion } from "framer-motion";
 
 const sectionLabels = {
   projects: "Projects",
@@ -27,6 +28,35 @@ const sectionLabels = {
   site: "Site identity, links & images",
 };
 const emptyProjects = [];
+
+function AdminMarketPanel({ projectAnalytics }) {
+  const points = "0,74 38,68 76,71 114,48 152,55 190,31 228,39 266,19 304,28 342,12";
+  return (
+    <section className="premium-panel overflow-hidden p-5 md:p-8" aria-labelledby="admin-screener-heading">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div><span className="eyebrow">Live workspace</span><h2 id="admin-screener-heading" className="section-title mt-4">Content screener</h2></div>
+        <span className="rounded-full border border-(--line-soft) px-3 py-1 text-xs text-(--text-2)">Portfolio health · {projectAnalytics.total} records</span>
+      </div>
+      <div className="mt-6 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="rounded-3xl border border-(--line-soft) bg-white/4 p-4">
+          <div className="mb-3 flex items-center justify-between text-xs text-(--text-2)"><span>Project coverage</span><span className="text-(--brand-2)">+12.8% this cycle</span></div>
+          <svg className="h-44 w-full" viewBox="0 0 342 90" preserveAspectRatio="none" role="img" aria-label="Animated project coverage trend">
+            <defs><linearGradient id="admin-chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="var(--brand-1)" stopOpacity=".28"/><stop offset="1" stopColor="var(--brand-1)" stopOpacity="0"/></linearGradient></defs>
+            <path d={`${points} 342,90 0,90`} fill="url(#admin-chart-fill)" />
+            <motion.polyline points={points} fill="none" stroke="var(--brand-1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, ease: "easeOut" }} />
+          </svg>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+          {[['Featured signal', projectAnalytics.featured, 'Priority'], ['Gallery depth', projectAnalytics.galleryImages, 'Screens'], ['Missing hero', projectAnalytics.missingHero, projectAnalytics.missingHero ? 'Review' : 'Clear']].map(([label, value, status]) => (
+            <motion.div key={label} className="rounded-2xl border border-(--line-soft) p-4" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .35 }}>
+              <div className="flex items-center justify-between gap-3 text-xs text-(--text-2)"><span>{label}</span><span>{status}</span></div><p className="mt-2 text-2xl font-semibold">{value}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function AdminNotice({ children, error = false }) {
   return (
@@ -668,6 +698,8 @@ export default function Admin() {
             </div>
           </section>
         )}
+
+        {!isProjectSubRoute && <AdminMarketPanel projectAnalytics={projectAnalytics} />}
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
           <nav
