@@ -720,10 +720,31 @@ export default function Admin() {
         {!isProjectSubRoute && <AdminMarketPanel projectAnalytics={projectAnalytics} />}
         {!isProjectSubRoute && <AdminReport projectAnalytics={projectAnalytics} />}
 
+        {!isProjectSubRoute && (
+          <section className="premium-panel space-y-5 p-5 md:p-8" aria-labelledby="admin-project-preview-heading">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="eyebrow">Quick access</span>
+                <h2 id="admin-project-preview-heading" className="section-title mt-4">Recent project entries</h2>
+              </div>
+              <Link to="/admin/projects" className="premium-button premium-button--ghost w-full justify-center sm:w-auto">Manage all projects ↗</Link>
+            </div>
+            <div className="grid gap-3 md:grid-cols-3">
+              {projects.slice(0, 3).map((project) => (
+                <Link key={project.id} to={`/admin/projects/${project.id}/edit`} className="group rounded-2xl border border-(--line-soft) bg-white/4 p-4 transition hover:-translate-y-1 hover:border-(--brand-1)">
+                  <div className="flex items-start justify-between gap-3"><span className="text-[0.65rem] uppercase tracking-[0.16em] text-(--text-2)">{project.tech}</span><span className="text-(--brand-1) transition-transform group-hover:translate-x-1">↗</span></div>
+                  <h3 className="mt-3 font-semibold">{project.title}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-(--text-2)">{project.shortDescription}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
           <nav
             aria-label="Content sections"
-            className="premium-panel flex gap-2 overflow-x-auto p-3 xl:flex-col xl:gap-2.5 xl:self-start xl:p-4"
+            className="premium-panel flex gap-2 overflow-x-auto p-3 xl:sticky xl:top-24 xl:flex-col xl:gap-2.5 xl:self-start xl:p-4"
           >
             {defaultContentKeys.map((key) => (
               <NavLink

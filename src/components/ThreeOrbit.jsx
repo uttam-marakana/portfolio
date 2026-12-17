@@ -53,20 +53,20 @@ export default function ThreeOrbit({ projects = [] }) {
             key={project.id}
             type="button"
             aria-label={`Show ${project.title}`}
-            className="pointer-events-auto absolute flex h-8 w-8 items-center justify-center rounded-full border-2 border-(--surface-0) bg-(--brand-2) text-xs font-bold text-(--surface-0) shadow-[0_0_22px_rgba(142,231,198,.95)]"
+            className="pointer-events-auto absolute h-4 w-4 rounded-full border-2 border-(--surface-0) bg-(--brand-2) shadow-[0_0_16px_rgba(142,231,198,.95)] transition-transform hover:scale-150 focus-visible:scale-150"
             style={{ left: `${14 + index * 23}%`, top: `${18 + (index % 2) * 48}%` }}
             animate={{ scale: [1, 1.18, 1] }}
             transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.25 }}
             onClick={() => setSelectedProject(project)}
-          >{index + 1}</motion.button>
+          />
         ))}
         </div>
-        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-(--line-soft) bg-(--surface-2)/70 px-3 py-1 text-[0.6rem] uppercase tracking-[0.18em] text-(--text-2) backdrop-blur">Select a project</div>
       </div>
       <AnimatePresence mode="wait">
         {selectedProject && (
-          <motion.div key={selectedProject.id} className="relative grid w-full gap-3 rounded-2xl border border-(--line-soft) bg-(--surface-2)/90 p-3 pr-11 shadow-2xl backdrop-blur-md sm:grid-cols-[1fr_0.8fr] sm:p-4 sm:pr-12" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-            <button type="button" aria-label="Close project card" onClick={() => setSelectedProject(null)} className="absolute right-3 top-3 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-(--line-soft) text-sm text-(--text-2) transition hover:border-(--brand-1) hover:text-(--text-1)">×</button>
+          <motion.div key={selectedProject.id} className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`${selectedProject.title} project preview`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}>
+            <motion.div className="relative grid w-full max-w-2xl gap-5 rounded-3xl border border-(--line-soft) bg-(--surface-2) p-5 pr-12 shadow-2xl sm:grid-cols-[1fr_0.9fr] sm:p-6 sm:pr-14" initial={{ opacity: 0, scale: 0.94, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 18 }} onClick={(event) => event.stopPropagation()}>
+            <button type="button" aria-label="Close project card" onClick={() => setSelectedProject(null)} className="absolute right-4 top-4 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-(--line-soft) text-lg text-(--text-2) transition hover:border-(--brand-1) hover:text-(--text-1)">×</button>
             <div className="min-w-0">
               <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-(--brand-2)">{selectedProject.tech} project</p>
               <h3 className="mt-1 truncate text-base font-semibold">{selectedProject.title}</h3>
@@ -76,6 +76,7 @@ export default function ThreeOrbit({ projects = [] }) {
             <div className="project-media-stage aspect-video min-h-20 overflow-hidden rounded-xl p-1.5">
               {selectedProject.image ? <img src={selectedProject.image} alt={`${selectedProject.title} banner`} className="h-full w-full rounded-lg object-cover" /> : <span className="flex h-full items-center justify-center text-center text-[0.65rem] text-(--text-2)">Project preview</span>}
             </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
