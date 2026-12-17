@@ -83,11 +83,13 @@ export default function Home() {
   return (
     <PageTransition>
       <section className="pt-6">
-        <div className="page-shell premium-panel overflow-hidden px-6 py-8 md:px-10 md:py-12">
+        <div className="page-shell premium-panel relative overflow-hidden px-6 py-8 md:px-10 md:py-12">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-(--brand-1)/10 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-(--brand-2)/8 blur-3xl" />
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
+            <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65 }}>
               <span className="eyebrow">{home.hero.eyebrow}</span>
-              <h1 className="display-title mt-6">{home.hero.title}</h1>
+              <h1 className="display-title mt-6 max-w-4xl bg-linear-to-r from-(--text-1) via-(--text-1) to-(--brand-2) bg-clip-text text-transparent">{home.hero.title}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-(--text-2)">
                 {personal.summary} {home.hero.description}
               </p>
@@ -107,17 +109,18 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="mt-10 premium-grid md:grid-cols-3">
+              <div className="mt-10 grid gap-3 sm:grid-cols-3">
                 {home.metrics.map((metric) => (
-                  <div key={metric.label} className="metric-card">
+                  <motion.div key={metric.label} className="metric-card border-(--line-soft) bg-white/4" whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
                     <p className="metric-value">{metric.value}</p>
                     <p className="metric-label mt-3">{metric.label}</p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
-            <div className="premium-panel mx-auto max-w-md p-5 md:p-7">
+            <motion.div className="premium-panel relative mx-auto max-w-md p-5 md:p-7" initial={{ opacity: 0, scale: 0.96, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.12 }}>
+              <motion.div className="absolute right-4 top-4 z-10 rounded-full border border-(--line-soft) bg-(--surface-2)/80 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-(--brand-2) backdrop-blur" animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>Available for select work</motion.div>
               <div className="mb-5 overflow-hidden rounded-[1.75rem] border border-(--line-soft) bg-[radial-gradient(circle_at_center,rgba(142,231,198,.12),transparent_65%)]">
                 <ThreeOrbit />
               </div>
@@ -165,7 +168,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
