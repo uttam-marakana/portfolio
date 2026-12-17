@@ -96,7 +96,10 @@ function Field({ label, value, onChange, multiline = false, ...props }) {
     <label className="block min-w-0 space-y-2 text-sm">
       <span className="block font-medium text-(--text-1)">{label}</span>
       {multiline ? (
-        <textarea {...controlProps} className={`${className} min-h-28 resize-y`} />
+        <textarea
+          {...controlProps}
+          className={`${className} min-h-28 resize-y`}
+        />
       ) : (
         <input {...controlProps} />
       )}
@@ -229,11 +232,7 @@ export default function ProjectManager({
   };
 
   const editProject = (project) => {
-    if (
-      mode === "standalone" &&
-      selectedId === project.id &&
-      !isCreating
-    ) {
+    if (mode === "standalone" && selectedId === project.id && !isCreating) {
       return;
     }
     if (
@@ -360,7 +359,11 @@ export default function ProjectManager({
       setNotice(`${nextProject.title} saved and published.`);
 
       if (isRouteMode && isCreating) {
-        navigateTo(`/admin/projects/${nextProject.id}/edit`, "edit", nextProject.id);
+        navigateTo(
+          `/admin/projects/${nextProject.id}/edit`,
+          "edit",
+          nextProject.id,
+        );
       } else if (!isRouteMode) {
         setSelectedId(nextProject.id);
         setStandaloneView("edit");
@@ -425,7 +428,9 @@ export default function ProjectManager({
           </p>
           <button
             className="premium-button premium-button--solid mt-6"
-            onClick={() => navigateTo("/admin/projects", "list", projects[0]?.id ?? "")}
+            onClick={() =>
+              navigateTo("/admin/projects", "list", projects[0]?.id ?? "")
+            }
             type="button"
           >
             Back to project catalogue
@@ -538,9 +543,7 @@ export default function ProjectManager({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProjects.map((project) => {
                 const isSelected =
-                  !isRouteMode &&
-                  selectedId === project.id &&
-                  !isCreating;
+                  !isRouteMode && selectedId === project.id && !isCreating;
 
                 return (
                   <article
@@ -576,7 +579,7 @@ export default function ProjectManager({
                             {project.sector}
                           </p>
                         )}
-                        <h3 className="text-lg font-semibold leading-snug break-words">
+                        <h3 className="text-lg font-semibold leading-snug wrap-break-word">
                           {project.title}
                         </h3>
                         {project.shortDescription && (
@@ -655,7 +658,7 @@ export default function ProjectManager({
                 <span className="eyebrow">
                   {isCreating ? "New project" : "Project editor"}
                 </span>
-                <h3 className="mt-3 text-xl font-semibold break-words sm:text-2xl">
+                <h3 className="mt-3 text-xl font-semibold wrap-break-word sm:text-2xl">
                   {formProject.title || "Project details"}
                 </h3>
               </div>
@@ -692,10 +695,7 @@ export default function ProjectManager({
                   return {
                     ...base,
                     title: value,
-                    id:
-                      isCreating && !slugTouched
-                        ? slugify(value)
-                        : base.id,
+                    id: isCreating && !slugTouched ? slugify(value) : base.id,
                   };
                 });
                 setError("");
@@ -741,7 +741,9 @@ export default function ProjectManager({
             <input
               checked={Boolean(formProject.featured)}
               className="size-4 accent-(--brand-1)"
-              onChange={(event) => updateField("featured", event.target.checked)}
+              onChange={(event) =>
+                updateField("featured", event.target.checked)
+              }
               type="checkbox"
             />
             <span>Feature this project in the portfolio</span>
@@ -750,9 +752,9 @@ export default function ProjectManager({
           <div className="space-y-5">
             <h4 className="font-semibold">Project images</h4>
             <p className="text-sm leading-6 text-(--text-2)">
-              Hero: 1600 × 1000 px (16:10). Gallery: 1200 × 900 px (4:3).
-              WebP is preferred; use clear product screenshots with important
-              content centered and avoid stretching.
+              Hero: 1600 × 1000 px (16:10). Gallery: 1200 × 900 px (4:3). WebP
+              is preferred; use clear product screenshots with important content
+              centered and avoid stretching.
             </p>
             <Field
               label="Hero image URL"
@@ -824,7 +826,9 @@ export default function ProjectManager({
                   </div>
                   <Field
                     label="Image URL"
-                    onChange={(value) => updateGalleryItem(index, "image", value)}
+                    onChange={(value) =>
+                      updateGalleryItem(index, "image", value)
+                    }
                     required
                     value={item.image ?? ""}
                   />

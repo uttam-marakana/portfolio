@@ -44,25 +44,28 @@ export default function ThreeOrbit({ projects = [] }) {
   }, []);
 
   return (
-    <div className="relative min-h-64">
-      <div ref={mountRef} aria-label="Animated three dimensional interface visualization" role="img" className="h-64 w-full" />
-      <div className="pointer-events-none absolute inset-0">
+    <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3">
+      <div className="relative h-64 w-full overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_center,rgba(142,231,198,.13),transparent_65%)] sm:h-72">
+        <div ref={mountRef} aria-label="Animated three dimensional interface visualization" role="img" className="absolute inset-0 h-full w-full" />
+        <div className="pointer-events-none absolute inset-0 z-10">
         {projects.slice(0, 4).map((project, index) => (
           <motion.button
             key={project.id}
             type="button"
             aria-label={`Show ${project.title}`}
-            className="pointer-events-auto absolute h-5 w-5 rounded-full border-2 border-(--surface-0) bg-(--brand-2) shadow-[0_0_18px_rgba(142,231,198,.9)]"
-            style={{ left: `${18 + index * 21}%`, top: `${24 + (index % 2) * 38}%` }}
+            className="pointer-events-auto absolute flex h-8 w-8 items-center justify-center rounded-full border-2 border-(--surface-0) bg-(--brand-2) text-xs font-bold text-(--surface-0) shadow-[0_0_22px_rgba(142,231,198,.95)]"
+            style={{ left: `${14 + index * 23}%`, top: `${18 + (index % 2) * 48}%` }}
             animate={{ scale: [1, 1.18, 1] }}
             transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.25 }}
             onClick={() => setSelectedProject(project)}
-          />
+          >{index + 1}</motion.button>
         ))}
+        </div>
+        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-(--line-soft) bg-(--surface-2)/70 px-3 py-1 text-[0.6rem] uppercase tracking-[0.18em] text-(--text-2) backdrop-blur">Select a project</div>
       </div>
       <AnimatePresence mode="wait">
         {selectedProject && (
-          <motion.div key={selectedProject.id} className="absolute inset-x-3 bottom-3 z-10 grid gap-3 rounded-2xl border border-(--line-soft) bg-(--surface-2)/90 p-3 shadow-2xl backdrop-blur-md sm:grid-cols-[1fr_0.8fr] sm:p-4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+          <motion.div key={selectedProject.id} className="grid w-full gap-3 rounded-2xl border border-(--line-soft) bg-(--surface-2)/90 p-3 shadow-2xl backdrop-blur-md sm:grid-cols-[1fr_0.8fr] sm:p-4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
             <div className="min-w-0">
               <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-(--brand-2)">{selectedProject.tech} project</p>
               <h3 className="mt-1 truncate text-base font-semibold">{selectedProject.title}</h3>
