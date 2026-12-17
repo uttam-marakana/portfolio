@@ -6,7 +6,7 @@ import { getProjectDetailsPath } from "../lib/site";
 
 export default function ThreeOrbit({ projects = [] }) {
   const mountRef = useRef(null);
-  const [selectedProject, setSelectedProject] = useState(projects[0] ?? null);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -65,7 +65,8 @@ export default function ThreeOrbit({ projects = [] }) {
       </div>
       <AnimatePresence mode="wait">
         {selectedProject && (
-          <motion.div key={selectedProject.id} className="grid w-full gap-3 rounded-2xl border border-(--line-soft) bg-(--surface-2)/90 p-3 shadow-2xl backdrop-blur-md sm:grid-cols-[1fr_0.8fr] sm:p-4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+          <motion.div key={selectedProject.id} className="relative grid w-full gap-3 rounded-2xl border border-(--line-soft) bg-(--surface-2)/90 p-3 pr-11 shadow-2xl backdrop-blur-md sm:grid-cols-[1fr_0.8fr] sm:p-4 sm:pr-12" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+            <button type="button" aria-label="Close project card" onClick={() => setSelectedProject(null)} className="absolute right-3 top-3 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-(--line-soft) text-sm text-(--text-2) transition hover:border-(--brand-1) hover:text-(--text-1)">×</button>
             <div className="min-w-0">
               <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-(--brand-2)">{selectedProject.tech} project</p>
               <h3 className="mt-1 truncate text-base font-semibold">{selectedProject.title}</h3>
