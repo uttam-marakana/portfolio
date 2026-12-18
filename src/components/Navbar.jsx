@@ -45,6 +45,7 @@ export default function Navbar() {
       >
         <div className="page-shell">
           <div className="section-frame rounded-[1.75rem] px-4 py-3 md:px-6 md:py-4 flex items-center justify-between gap-4">
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <NavLink to="/" className="flex items-center gap-3 min-w-0">
               <img
                 className="h-12 w-12 rounded-2xl border border-(--line-soft) bg-white/40 p-2"
@@ -61,6 +62,7 @@ export default function Navbar() {
                 </p>
               </div>
             </NavLink>
+            </motion.div>
 
             <div className="hidden xl:flex items-center gap-5">
               <NavLink
@@ -118,40 +120,48 @@ export default function Navbar() {
                   />
                 </label>
 
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.08, rotate: 8 }}
+                  whileTap={{ scale: 0.92 }}
                   onClick={toggleTheme}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
                   aria-label="Toggle theme"
                 >
                   {theme === "dark" ? <FaSun /> : <FaMoon />}
-                </button>
+                </motion.button>
               </div>
             </div>
 
             <div className="flex items-center gap-3 xl:hidden">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={toggleTheme}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
                 aria-label="Toggle theme"
               >
                 {theme === "dark" ? <FaSun /> : <FaMoon />}
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={() => setSearchOpen(true)}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
                 aria-label="Open search"
               >
                 <FaSearch />
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={() => setDrawerOpen(true)}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
                 aria-label="Open menu"
               >
                 <FaBars />
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>

@@ -303,6 +303,36 @@ main {
   transform: translateY(-2px);
 }
 
+/* Shared interaction polish for buttons and cards */
+.premium-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.premium-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24), transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 500ms ease;
+}
+
+.premium-button:hover::after,
+.premium-button:focus-visible::after {
+  transform: translateX(120%);
+}
+
+.footer-link {
+  display: inline-block;
+}
+
+.footer-link:hover {
+  transform: translateX(4px);
+}
+
 /* Shared text clamping */
 .clamp-2,
 .clamp-3,

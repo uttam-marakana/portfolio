@@ -7,10 +7,17 @@ import { getProjectDetailsPath } from "../lib/site";
 export default function ThreeOrbit({ projects = [] }) {
   const mountRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
+  const reducedMotionRef = useRef(false);
+  const pointer = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return undefined;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    reducedMotionRef.current = Boolean(reduceMotion?.matches);
+    const handleMotionPreference = (event) => { reducedMotionRef.current = event.matches; };
+    reduceMotion?.addEventListener?.("change", handleMotionPreference);
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.z = 5;
@@ -33,20 +40,68 @@ export default function ThreeOrbit({ projects = [] }) {
     group.add(ring);
     scene.add(group);
 
+    const particleCount = 90;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let index = 0; index < particlePositions.length; index += 1) {
+      particlePositions[index] = (Math.random() - 0.5) * 8;
+    }
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+    const particleMaterial = new THREE.PointsMaterial({
+      color: 0x78d6d0,
+      size: 0.025,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+    });
+    const particles = new THREE.Points(particleGeometry, particleMaterial);
+    scene.add(particles);
+
     const resize = () => { const { width, height } = mount.getBoundingClientRect(); renderer.setSize(width, height, false); camera.aspect = width / Math.max(height, 1); camera.updateProjectionMatrix(); };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(mount);
     let frame;
-    const animate = () => { group.rotation.y += 0.004; group.rotation.x = Math.sin(Date.now() * 0.0005) * 0.12; renderer.render(scene, camera); frame = requestAnimationFrame(animate); };
+    const handlePointerMove = (event) => {
+      const bounds = mount.getBoundingClientRect();
+      pointer.current = {
+        x: ((event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5) * 0.35,
+        y: ((event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5) * 0.25,
+      };
+    };
+    const handlePointerLeave = () => { pointer.current = { x: 0, y: 0 }; };
+    mount.addEventListener("pointermove", handlePointerMove);
+    mount.addEventListener("pointerleave", handlePointerLeave);
+    const animate = () => {
+      if (!reducedMotionRef.current) {
+        group.rotation.y += 0.004;
+        group.rotation.x = Math.sin(Date.now() * 0.0005) * 0.12;
+        group.rotation.y += (pointer.current.x - group.rotation.y * 0.02) * 0.01;
+        camera.position.x += (pointer.current.x - camera.position.x) * 0.03;
+        camera.position.y += (-pointer.current.y - camera.position.y) * 0.03;
+        camera.lookAt(0, 0, 0);
+        particles.rotation.y -= 0.0005;
+      }
+      renderer.render(scene, camera);
+      frame = requestAnimationFrame(animate);
+    };
     animate();
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); geometry.dispose(); material.dispose(); ring.geometry.dispose(); ring.material.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      reduceMotion?.removeEventListener?.("change", handleMotionPreference);
+      mount.removeEventListener("pointermove", handlePointerMove);
+      mount.removeEventListener("pointerleave", handlePointerLeave);
+      geometry.dispose(); material.dispose(); ring.geometry.dispose(); ring.material.dispose();
+      particleGeometry.dispose(); particleMaterial.dispose();
+      renderer.dispose(); renderer.domElement.remove();
+    };
   }, []);
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3">
       <div className="relative h-64 w-full overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_center,rgba(142,231,198,.13),transparent_65%)] sm:h-72">
-        <div ref={mountRef} aria-label="Animated three dimensional interface visualization" role="img" className="absolute inset-0 h-full w-full" />
+        <div ref={mountRef} aria-label="Interactive three dimensional interface visualization" role="img" className="absolute inset-0 h-full w-full cursor-crosshair" />
         <div className="pointer-events-none absolute inset-0 z-10">
         {projects.slice(0, 4).map((project, index) => (
           <motion.button

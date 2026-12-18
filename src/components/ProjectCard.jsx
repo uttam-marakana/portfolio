@@ -13,7 +13,10 @@ export default function ProjectCard({ project }) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -8 }}
+      whileTap={{ scale: 0.985 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
+      className="h-full"
     >
       <Link to={getProjectDetailsPath(project.id)} className="block h-full">
         <article className="premium-panel group flex h-full flex-col overflow-hidden">

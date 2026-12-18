@@ -90,14 +90,14 @@ export default function Footer() {
             <FooterAccordion title="Quick Links">
               <ul className="space-y-3 text-sm text-(--text-2)">
                 <li>
-                  <Link to="/" className="hover:text-(--text-1) transition">
+                <Link to="/" className="footer-link hover:text-(--text-1) transition">
                     Home
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/services"
-                    className="hover:text-(--text-1) transition"
+                    className="footer-link hover:text-(--text-1) transition"
                   >
                     Services
                   </Link>
@@ -105,7 +105,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/projects"
-                    className="hover:text-(--text-1) transition"
+                    className="footer-link hover:text-(--text-1) transition"
                   >
                     Projects
                   </Link>
@@ -113,7 +113,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/contact"
-                    className="hover:text-(--text-1) transition"
+                    className="footer-link hover:text-(--text-1) transition"
                   >
                     Contact
                   </Link>
@@ -121,7 +121,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/resume"
-                    className="hover:text-(--text-1) transition"
+                    className="footer-link hover:text-(--text-1) transition"
                   >
                     Resume
                   </Link>

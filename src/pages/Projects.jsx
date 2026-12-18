@@ -1,7 +1,7 @@
-import { useContext, useMemo } from "react";
+import { useContext, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FaShopify, FaReact } from "react-icons/fa";
+import { FaCubes, FaReact, FaShopify } from "react-icons/fa";
 import PageTransition from "../components/PageTransition";
 import ProjectCard from "../components/ProjectCard";
 import BackButton from "../components/BackButton";
@@ -45,6 +45,33 @@ const categoryCards = [
   },
 ];
 
+const platformBlocks = [
+  {
+    eyebrow: "Shopify systems",
+    title: "Storefronts built around the buying journey.",
+    body: "Theme sections, merchandising layouts, product discovery, and responsive storefront details designed to help commerce experiences feel clearer and easier to use.",
+    icon: FaShopify,
+  },
+  {
+    eyebrow: "React applications",
+    title: "Interfaces that stay flexible as products grow.",
+    body: "Component-driven frontends, dashboards, and admin experiences with structured state, practical API integration, and a consistent visual system.",
+    icon: FaReact,
+  },
+  {
+    eyebrow: "Shared approach",
+    title: "Useful motion, careful structure, better delivery.",
+    body: "Both tracks focus on strong hierarchy, responsive behavior, accessible interactions, and implementation quality that is easy to maintain after launch.",
+    icon: FaCubes,
+  },
+];
+
+const projectTabs = [
+  { id: "all", label: "All" },
+  { id: "shopify", label: "Shopify" },
+  { id: "react", label: "ReactJs" },
+];
+
 function matchesProject(project, searchTerm) {
   if (!searchTerm) return true;
 
@@ -76,12 +103,16 @@ export default function Projects() {
   const { searchTerm } = useContext(SearchContext);
   const { content } = useSiteContent();
   const { projects } = content;
+  const [activeTab, setActiveTab] = useState("all");
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
   const totalProjects = projects.length;
 
   const filteredProjects = useMemo(
-    () => projects.filter((project) => matchesProject(project, normalizedSearchTerm)),
-    [normalizedSearchTerm, projects],
+    () => projects
+      .filter((project) => activeTab === "all" || project.tech === activeTab)
+      .filter((project) => matchesProject(project, normalizedSearchTerm))
+      .sort((firstProject, secondProject) => firstProject.title.localeCompare(secondProject.title)),
+    [activeTab, normalizedSearchTerm, projects],
   );
 
   usePageSeo({
@@ -204,23 +235,76 @@ export default function Projects() {
             })}
           </motion.div>
 
+          <section aria-labelledby="platform-overview-title">
+            <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <span className="eyebrow">Technology platforms</span>
+                <h2 id="platform-overview-title" className="section-title mt-5">Two tracks, one practical frontend standard.</h2>
+              </div>
+              <p className="section-copy md:max-w-md">A quick view of the systems and product interfaces behind the project catalogue.</p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {platformBlocks.map((block, index) => {
+                const Icon = block.icon;
+                return (
+                  <motion.article
+                    key={block.eyebrow}
+                    className="premium-panel p-6 md:p-7"
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                    whileHover={{ y: -6 }}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-(--brand-2)">{block.eyebrow}</span>
+                      <Icon className="text-2xl text-(--brand-1)" aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-6 font-(--font-display) text-2xl leading-tight">{block.title}</h3>
+                    <p className="mt-4 text-sm leading-7 text-(--text-2)">{block.body}</p>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </section>
+
           <div className="premium-panel px-6 py-8 md:px-10">
-            <div className="mb-8 flex items-end justify-between gap-4">
+            <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <span className="eyebrow">Catalogue</span>
-                <h2 className="section-title mt-5">All projects</h2>
+                <h2 className="section-title mt-5">{projectTabs.find((tab) => tab.id === activeTab)?.label} projects</h2>
                 <p className="mt-3 text-sm text-(--text-2)">
                   Search works across project titles, summaries, and highlight details.
                 </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by technology">
+                {projectTabs.map((tab) => {
+                  const selected = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-controls="project-results"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${selected ? "border-(--brand-1) bg-(--brand-1) text-(--button-text) shadow-[0_10px_24px_rgba(167,70,37,.2)]" : "border-(--line-soft) bg-white/5 text-(--text-2) hover:-translate-y-0.5 hover:border-(--brand-2) hover:text-(--text-1)"}`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {filteredProjects.length === 0 ? (
               <div className="rounded-[1.75rem] border border-(--line-soft) bg-white/5 p-8 text-(--text-2)">
-                No projects match the current search.
+                No {activeTab === "all" ? "projects" : `${activeTab} projects`} match the current search.
               </div>
             ) : (
-              <motion.div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}>
+              <motion.div id="project-results" role="tabpanel" aria-label={`${projectTabs.find((tab) => tab.id === activeTab)?.label} project results`} className="grid gap-8 md:grid-cols-2 xl:grid-cols-3" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}>
                 {filteredProjects.map((project) => (
                   <motion.div key={project.id} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.4 }}><ProjectCard project={project} /></motion.div>
                 ))}
