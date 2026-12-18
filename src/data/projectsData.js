@@ -876,7 +876,7 @@ const projectsData = [
       "I developed a multi-page React application with product listing and detail pages, size and price filters, a custom-size calculator, WhatsApp enquiry links, dealer enquiry forms, and an administrative area for managing products, enquiries, FAQs, and Instagram content.",
     impact:
       "The implementation provides a structured product showcase and enquiry workflow, with a dedicated administrative interface and SEO support. Measured sales growth, traffic improvements, and conversion results have not been established from the available source code.",
-    image: null,
+    image: "/assets/images/projects/swashine_glowbox.png",
     github: "uttam-marakana/swashine-glowbox",
     preview: "https://swashine.com/",
     stack: [
@@ -938,6 +938,81 @@ const projectsData = [
       "Protected admin dashboard with product and content management interfaces",
       "Firebase Authentication and Firestore integration support",
       "Route-specific SEO metadata and structured data",
+    ],
+
+    gallery: [
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/01_Swashine_Glowbox_Homepage.webp",
+        alt: "Swashine Glowbox homepage",
+        caption:
+          "Homepage introducing the LED glowbox range and primary customer actions.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/02_Swashine_Glowbox_Collection.webp",
+        alt: "Swashine Glowbox collection page",
+        caption:
+          "Collection page for browsing available LED glowbox products.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/03_Swashine_Glowbox_PDP.webp",
+        alt: "Swashine Glowbox product details page",
+        caption:
+          "Product detail page with product information, options, and enquiry actions.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/04_Swashine_Glowbox_How_It_Works.webp",
+        alt: "Swashine Glowbox how it works page",
+        caption:
+          "How-it-works page explaining the glowbox experience and process.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/05_Swashine_Glowbox_Dealers.webp",
+        alt: "Swashine Glowbox dealers page",
+        caption:
+          "Dealer-focused page supporting distributor and partnership enquiries.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/06_Swashine_Glowbox_FAQs.webp",
+        alt: "Swashine Glowbox FAQs page",
+        caption: "FAQ page addressing common product and ordering questions.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/07_Swashine_Glowbox_Contact_Us.webp",
+        alt: "Swashine Glowbox contact page",
+        caption: "Contact page for customer questions and business enquiries.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/08_Swashine_Glowbox_About_Us.webp",
+        alt: "Swashine Glowbox about us page",
+        caption: "About page presenting the brand and Swastik Industries context.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/09_Swashine_Glowbox_Product_Gallery.webp",
+        alt: "Swashine Glowbox product gallery",
+        caption: "Product gallery showcasing the glowbox range and applications.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/10_Swashine_Glowbox_Reviews.webp",
+        alt: "Swashine Glowbox reviews page",
+        caption: "Reviews section presenting customer feedback and trust signals.",
+      },
+      {
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/11_Swashine_Glowbox_Custom_Size.webp",
+        alt: "Swashine Glowbox custom size page",
+        caption:
+          "Custom-size flow supporting tailored dimensions and price estimation.",
+      },
     ],
   },
 
