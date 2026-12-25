@@ -2,7 +2,14 @@ import { useState } from "react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
-import { Container } from "../components/ui";
+import {
+  Container,
+  Magnetic,
+  MaskReveal,
+  Reveal,
+  Section,
+  SectionHeading,
+} from "../components/ui";
 import { db, isFirebaseConfigured } from "../services/firebase";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl } from "../lib/site";
@@ -14,6 +21,24 @@ const engagementNotes = [
   "Storefront redesigns and Shopify theme customization",
   "React interface implementation and component refactors",
   "Performance cleanup on existing frontend systems",
+];
+
+const nextSteps = [
+  {
+    step: "01",
+    title: "Brief Review",
+    body: "I review your current site, repository, or project goals within 24–48 hours.",
+  },
+  {
+    step: "02",
+    title: "Scope & Timeline",
+    body: "We align on practical deliverables, milestones, and technical constraints.",
+  },
+  {
+    step: "03",
+    title: "Focused Execution",
+    body: "Implementation begins with regular progress checkpoints and responsive QA.",
+  },
 ];
 
 const initialFormData = {
@@ -36,10 +61,11 @@ export default function Contact() {
     path: "/contact",
     image: "/portfolio.webp",
     keywords: [
-      "contact Shopify developer",
-      "contact React developer",
+      "contact Uttam Marakana",
+      "hire Shopify developer",
+      "hire React developer",
       "freelance frontend developer",
-      "hire ecommerce developer",
+      "Shopify storefront consultation",
     ],
     schema: {
       "@context": "https://schema.org",
@@ -162,48 +188,54 @@ export default function Contact() {
 
   return (
     <PageTransition>
-      <section className="pt-8 pb-16 md:pt-12 md:pb-24">
+      <section className="pt-5 pb-8 md:pt-7 md:pb-10">
         <Container>
           <BackButton fallback="/" />
 
-          <div className="mt-8 grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="space-y-10">
+          <div className="mt-5 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="space-y-8">
               <div>
-                <span className="eyebrow">Contact</span>
-                <h1 className="display-title mt-4 text-[clamp(2.1rem,4vw+0.5rem,3.6rem)]">
-                  Let’s discuss your storefront or React build.
-                </h1>
-                <p className="section-copy mt-5">
-                  I take on Shopify development, React frontend builds, and
-                  technical UI improvements for store owners, agencies, and
-                  product teams.
-                </p>
+                <Reveal y={10}>
+                  <span className="eyebrow">Contact</span>
+                </Reveal>
+                <MaskReveal delay={0.05}>
+                  <h1 className="display-title mt-3 text-[clamp(2.1rem,4vw+0.5rem,3.5rem)]">
+                    Let’s discuss your storefront or React build.
+                  </h1>
+                </MaskReveal>
+                <Reveal delay={0.12} y={14}>
+                  <p className="section-copy mt-4">
+                    I take on Shopify development, React frontend builds, and
+                    technical UI improvements for store owners, agencies, and
+                    product teams.
+                  </p>
+                </Reveal>
               </div>
 
-              <div className="grid gap-6 border-t border-(--line-soft) pt-6 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="grid gap-5 border-t border-(--line-soft) pt-5 sm:grid-cols-2 lg:grid-cols-1">
                 <div>
                   <p className="metric-label">Direct email</p>
                   <a
                     href={`mailto:${personal.email}`}
-                    className="mt-2 block text-lg font-medium text-(--text-1) hover:text-(--brand-1)"
+                    className="mt-1.5 block text-lg font-medium text-(--text-1) hover:text-(--brand-1)"
                   >
                     {personal.email}
                   </a>
                 </div>
                 <div>
                   <p className="metric-label">Location & availability</p>
-                  <p className="mt-2 text-base text-(--text-1)">
+                  <p className="mt-1.5 text-sm text-(--text-1)">
                     {personal.location} · Available for freelance & full-time
                     roles
                   </p>
                 </div>
               </div>
 
-              <div className="border-t border-(--line-soft) pt-6">
+              <div className="border-t border-(--line-soft) pt-5">
                 <p className="metric-label">Typical engagements</p>
-                <ul className="mt-4 space-y-2.5 text-sm leading-7 text-(--text-2)">
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-(--text-2)">
                   {engagementNotes.map((note) => (
-                    <li key={note} className="flex gap-3">
+                    <li key={note} className="flex gap-2.5">
                       <span className="text-(--brand-1)">—</span>
                       <span>{note}</span>
                     </li>
@@ -211,14 +243,14 @@ export default function Contact() {
                 </ul>
 
                 {!isFirebaseConfigured && (
-                  <div className="mt-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
+                  <div className="mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
                     The contact form is disabled until Firebase environment
                     values are configured.
                   </div>
                 )}
 
                 {detectedService && (
-                  <div className="mt-6 rounded-xl border border-(--line-soft) bg-(--surface-1) p-4 text-sm text-(--text-2)">
+                  <div className="mt-5 rounded-xl border border-(--line-soft) bg-(--surface-1) p-4 text-sm text-(--text-2)">
                     Request categorized as{" "}
                     <strong className="text-(--text-1)">
                       {detectedService}
@@ -229,141 +261,172 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-(--line-soft) bg-(--surface-2) p-6 md:p-10">
-              <span className="eyebrow">Project brief</span>
-              <h2 className="section-title mt-3">Send the details</h2>
-              <p className="mt-3 text-sm leading-7 text-(--text-2)">
-                Share your current site or app, what needs to improve, and your
-                target timeline.
-              </p>
+            <Reveal delay={0.08} y={16}>
+              <div className="rounded-2xl border border-(--line-soft) bg-(--surface-2) p-6 md:p-8">
+                <span className="eyebrow">Project brief</span>
+                <h2 className="section-title mt-3">Send the details</h2>
+                <p className="mt-2.5 text-sm leading-6 text-(--text-2)">
+                  Share your current site or app, what needs to improve, and your
+                  target timeline.
+                </p>
 
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="mt-8 space-y-6"
-              >
-                <div className="grid gap-6 md:grid-cols-2">
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                      Your name
-                    </span>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-3 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
-                    />
-                  </label>
-
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                      Email
-                    </span>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="you@company.com"
-                      className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-3 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
-                    />
-                  </label>
-                </div>
-
-                <div className="grid gap-6 md:grid-cols-2">
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                      Project type
-                    </span>
-                    <select
-                      name="projectType"
-                      value={formData.projectType}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-3 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
-                    >
-                      <option value="">Select track (optional)</option>
-                      {serviceOptions.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                      Budget (optional)
-                    </span>
-                    <input
-                      type="text"
-                      name="budget"
-                      value={formData.budget}
-                      onChange={handleChange}
-                      placeholder="e.g. $500–$1,500 or Hourly"
-                      className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-3 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
-                    />
-                  </label>
-                </div>
-
-                {/* Honeypot */}
-                <div className="hidden" aria-hidden="true">
-                  <label>
-                    Website
-                    <input
-                      type="text"
-                      name="website"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={formData.website}
-                      onChange={handleChange}
-                    />
-                  </label>
-                </div>
-
-                <label className="block">
-                  <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                    Project details
-                  </span>
-                  <textarea
-                    name="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Describe the project, current challenges, and timeline (minimum 20 characters)..."
-                    className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-3 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
-                  />
-                </label>
-
-                {toast.show && (
-                  <div
-                    role="status"
-                    className={`rounded-xl border px-4 py-3 text-sm ${
-                      toast.type === "error"
-                        ? "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300"
-                        : "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                    }`}
-                  >
-                    {toast.message}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="premium-button premium-button--solid w-full sm:w-auto disabled:opacity-60"
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="mt-6 space-y-5"
                 >
-                  {loading ? "Sending..." : "Send message"}
-                </button>
-              </form>
-            </div>
+                  <div className="grid gap-5 md:grid-cols-2">
+                    <label className="block">
+                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+                        Your name
+                      </span>
+                      <input
+                        type="text"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your name"
+                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                      />
+                    </label>
+
+                    <label className="block">
+                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+                        Email
+                      </span>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="you@company.com"
+                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid gap-5 md:grid-cols-2">
+                    <label className="block">
+                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+                        Project type
+                      </span>
+                      <select
+                        name="projectType"
+                        value={formData.projectType}
+                        onChange={handleChange}
+                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                      >
+                        <option value="">Select track (optional)</option>
+                        {serviceOptions.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+
+                    <label className="block">
+                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+                        Budget (optional)
+                      </span>
+                      <input
+                        type="text"
+                        name="budget"
+                        value={formData.budget}
+                        onChange={handleChange}
+                        placeholder="e.g. $500–$1,500 or Hourly"
+                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                      />
+                    </label>
+                  </div>
+
+                  {/* Honeypot */}
+                  <div className="hidden" aria-hidden="true">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={handleChange}
+                      />
+                    </label>
+                  </div>
+
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+                      Project details
+                    </span>
+                    <textarea
+                      name="message"
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Describe the project, current challenges, and timeline (minimum 20 characters)..."
+                      className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                    />
+                  </label>
+
+                  {toast.show && (
+                    <div
+                      role="status"
+                      className={`rounded-xl border px-4 py-3 text-sm ${
+                        toast.type === "error"
+                          ? "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300"
+                          : "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                      }`}
+                    >
+                      {toast.message}
+                    </div>
+                  )}
+
+                  <Magnetic>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="premium-button premium-button--solid w-full sm:w-auto disabled:opacity-60"
+                    >
+                      {loading ? "Sending..." : "Send message"}
+                    </button>
+                  </Magnetic>
+                </form>
+              </div>
+            </Reveal>
           </div>
         </Container>
       </section>
+
+      {/* New Response Process Section */}
+      <Section borderTop surface="muted">
+        <Container>
+          <SectionHeading
+            eyebrow="Response process"
+            title="What happens after you send a message."
+          />
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {nextSteps.map((item, idx) => (
+              <Reveal key={item.step} delay={idx * 0.06} y={14}>
+                <div className="border-t border-(--line-soft) pt-4">
+                  <span className="font-(--font-display) text-xl text-(--brand-1)">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-2 font-semibold text-(--text-1)">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-(--text-2)">
+                    {item.body}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
     </PageTransition>
   );
 }

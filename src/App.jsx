@@ -14,6 +14,7 @@ import { getProjectDetailsPath } from "./lib/site";
 
 const Navbar = lazy(() => import("./components/Navbar"));
 const Footer = lazy(() => import("./components/Footer"));
+const CustomCursor = lazy(() => import("./components/CustomCursor"));
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -59,6 +60,10 @@ function PublicRoute() {
         transition-colors duration-300
       "
     >
+      <Suspense fallback={null}>
+        <CustomCursor />
+      </Suspense>
+
       <Suspense fallback={null}>
         <Navbar />
       </Suspense>

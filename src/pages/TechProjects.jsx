@@ -4,11 +4,41 @@ import { FaReact, FaShopify } from "react-icons/fa";
 import ProjectCard from "../components/ProjectCard";
 import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
-import { Container, Section, SectionHeading, TextLink } from "../components/ui";
+import { Container, Reveal, Section, SectionHeading, TextLink } from "../components/ui";
 import { SearchContext } from "../context/search-context";
 import { useSiteContent } from "../context/siteContent-context";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl, getProjectDetailsPath } from "../lib/site";
+
+const shopifyFocus = [
+  {
+    title: "Liquid & Theme Architecture",
+    body: "Modular sections, reusable snippets, and schema-driven settings built for merchant flexibility.",
+  },
+  {
+    title: "Metafields & Collection UX",
+    body: "Structured product discovery, custom filtering, and clean PDP layouts.",
+  },
+  {
+    title: "Storefront Performance",
+    body: "Responsive image handling and lean DOM structure across mobile and desktop.",
+  },
+];
+
+const reactFocus = [
+  {
+    title: "Component Systems",
+    body: "Reusable UI primitives, predictable state flow, and accessible keyboard/focus behavior.",
+  },
+  {
+    title: "Routing & Data Integration",
+    body: "Lazy-loaded routes, REST/Firebase/Supabase integration, and clean validation states.",
+  },
+  {
+    title: "Maintainable Delivery",
+    body: "Unit-tested workflows, responsive breakpoints, and clean separation of concerns.",
+  },
+];
 
 function matchesProject(project, searchTerm) {
   if (!searchTerm) return true;
@@ -57,18 +87,28 @@ export default function TechProjects() {
   const pageDescription = isShopify
     ? "Storefront implementations, Liquid and theme customization, custom sections and blocks, metafields, and conversion-aware Shopify UX."
     : "Frontend applications built with React, focused on component architecture, routing, API integration, and maintainable UI delivery.";
+  const trackFocus = isShopify ? shopifyFocus : reactFocus;
 
   usePageSeo({
     title: pageTitle,
     description: pageDescription,
     path: `/projects/${tech}`,
     image: isShopify ? "/shopify-banner.webp" : "/reactjs-banner.webp",
-    keywords: [
-      `${tech} projects`,
-      "portfolio work",
-      "frontend development",
-      "ecommerce development",
-    ],
+    keywords: isShopify
+      ? [
+          "Shopify projects",
+          "Shopify Liquid theme development",
+          "Shopify storefront customization",
+          "custom Shopify sections",
+          "ecommerce frontend developer",
+        ]
+      : [
+          "React projects",
+          "ReactJS web applications",
+          "frontend component architecture",
+          "React dashboard development",
+          "Uttam Marakana React",
+        ],
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -84,11 +124,11 @@ export default function TechProjects() {
 
   return (
     <PageTransition>
-      <section className="pt-8 pb-12 md:pt-12 md:pb-16">
+      <section className="pt-5 pb-7 md:pt-7 md:pb-9">
         <Container>
           <BackButton fallback="/projects" />
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
               <div className="flex items-center gap-3">
                 {isShopify ? (
@@ -102,13 +142,13 @@ export default function TechProjects() {
                 as="h1"
                 title={pageTitle}
                 description={pageDescription}
-                titleClassName="display-title text-[clamp(2.1rem,4vw+0.5rem,4rem)]"
+                titleClassName="display-title text-[clamp(2.1rem,4vw+0.5rem,3.8rem)]"
               />
             </div>
 
-            <div className="metric-card lg:justify-self-end lg:w-56">
+            <div className="metric-card lg:justify-self-end lg:w-52">
               <p className="metric-value">{filteredProjects.length}</p>
-              <p className="metric-label mt-2">
+              <p className="metric-label mt-1.5">
                 {isShopify ? "Shopify builds" : "React builds"}
               </p>
             </div>
@@ -118,8 +158,9 @@ export default function TechProjects() {
 
       <Section borderTop>
         <Container>
+          <h2 className="sr-only">{pageTitle} list</h2>
           {filteredProjects.length === 0 ? (
-            <div className="rounded-xl border border-(--line-soft) bg-(--surface-1) p-10 text-center">
+            <div className="rounded-xl border border-(--line-soft) bg-(--surface-1) p-8 text-center">
               <p className="text-(--text-2)">
                 No {tech} projects match the current filter.
               </p>
@@ -128,14 +169,38 @@ export default function TechProjects() {
               </div>
             </div>
           ) : (
-            <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
-              {filteredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
+            <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
+              {filteredProjects.map((project, idx) => (
+                <Reveal key={project.id} delay={(idx % 2) * 0.06} y={16}>
+                  <ProjectCard project={project} />
+                </Reveal>
               ))}
             </div>
           )}
+        </Container>
+      </Section>
 
-          <div className="mt-16 flex flex-col gap-4 border-t border-(--line-soft) pt-10 sm:flex-row sm:items-center sm:justify-between">
+      {/* New Track Standards Section */}
+      <Section borderTop surface="muted">
+        <Container>
+          <SectionHeading
+            eyebrow="Track standards"
+            title={`What I prioritize in ${isShopify ? "Shopify" : "React"} builds.`}
+          />
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {trackFocus.map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 0.06} y={14}>
+                <div className="border-t border-(--line-soft) pt-4">
+                  <h3 className="font-semibold text-(--text-1)">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-(--text-2)">
+                    {item.body}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-col gap-4 border-t border-(--line-soft) pt-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-(--font-display) text-2xl font-semibold">
                 Looking for {isShopify ? "Shopify" : "React"} development help?

@@ -14,11 +14,11 @@ export default function NotFound() {
 
   return (
     <PageTransition>
-      <section className="py-12 md:py-20">
+      <section className="py-8 md:py-12">
         <Container>
           <BackButton fallback="/" />
 
-          <div className="mt-10 flex min-h-[55vh] flex-col items-start justify-center border-t border-(--line-soft) py-12">
+          <div className="mt-8 flex min-h-[45vh] flex-col items-start justify-center border-t border-(--line-soft) py-8">
             <span className="eyebrow">404</span>
             <h1 className="display-title mt-4">Page not found</h1>
             <p className="section-copy mt-5">

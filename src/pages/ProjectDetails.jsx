@@ -7,8 +7,16 @@ import { fetchReadme } from "../services/githubReadme";
 import ReadmeTOC from "../components/ReadmeTOC";
 import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
+import ProjectCard from "../components/ProjectCard";
 import ProjectImage from "../components/ProjectImage";
-import { Container, Section, SectionHeading, TextLink } from "../components/ui";
+import {
+  Container,
+  Magnetic,
+  MaskReveal,
+  Reveal,
+  SectionHeading,
+  TextLink,
+} from "../components/ui";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl, getProjectDetailsPath } from "../lib/site";
 import { useSiteContent } from "../context/siteContent-context";
@@ -35,6 +43,13 @@ export default function ProjectDetails() {
     projectIndex >= 0 && projectIndex < projects.length - 1
       ? projects[projectIndex + 1]
       : undefined;
+
+  const relatedProjects = useMemo(() => {
+    if (!project) return [];
+    return projects
+      .filter((item) => item.id !== project.id && item.tech === project.tech)
+      .slice(0, 2);
+  }, [project, projects]);
 
   const githubUrl = project?.github
     ? project.github.startsWith("http")
@@ -94,8 +109,10 @@ export default function ProjectDetails() {
           project.tech,
           project.title,
           project.sector,
-          "project details",
-          "portfolio case study",
+          project.role,
+          ...(project.stack ?? []).slice(0, 5),
+          "case study",
+          "Uttam Marakana",
         ]
       : ["portfolio", "project not found"],
     schema: project
@@ -135,12 +152,12 @@ export default function ProjectDetails() {
 
   if (!project) {
     return (
-      <Container className="py-24 text-center">
+      <Container className="py-20 text-center">
         <h1 className="section-title">Project not found</h1>
         <p className="mt-4 text-(--text-2)">
           The requested case study could not be located.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <Link to="/projects" className="premium-button premium-button--solid">
             Browse all projects
           </Link>
@@ -152,77 +169,89 @@ export default function ProjectDetails() {
   return (
     <PageTransition>
       {/* 01. Project Hero & 02. Overview Strip */}
-      <section className="pt-8 pb-12 md:pt-12 md:pb-16">
+      <section className="pt-5 pb-7 md:pt-7 md:pb-9">
         <Container>
           <BackButton fallback="/projects" />
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="mt-5 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <span className="eyebrow">{project.tech} case study</span>
-              <h1 className="display-title mt-4 text-[clamp(2.1rem,4vw+0.5rem,4.2rem)]">
-                {project.title}
-              </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-(--text-2)">
-                {project.overview}
-              </p>
+              <Reveal y={10}>
+                <span className="eyebrow">{project.tech} case study</span>
+              </Reveal>
+              <MaskReveal delay={0.05}>
+                <h1 className="display-title mt-3 text-[clamp(2.1rem,4vw+0.5rem,4rem)]">
+                  {project.title}
+                </h1>
+              </MaskReveal>
+              <Reveal delay={0.12} y={12}>
+                <p className="mt-4 max-w-2xl text-base leading-7 text-(--text-2) md:text-lg">
+                  {project.overview}
+                </p>
+              </Reveal>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 {project.github && (
-                  <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="premium-button premium-button--solid"
-                  >
-                    View GitHub
-                  </a>
+                  <Magnetic>
+                    <a
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="premium-button premium-button--solid"
+                    >
+                      View GitHub
+                    </a>
+                  </Magnetic>
                 )}
                 {hasPreview && (
-                  <a
-                    href={project.preview}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="premium-button premium-button--ghost"
-                  >
-                    Open Live Preview
-                  </a>
+                  <Magnetic>
+                    <a
+                      href={project.preview}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="premium-button premium-button--ghost"
+                    >
+                      Open Live Preview
+                    </a>
+                  </Magnetic>
                 )}
               </div>
             </div>
 
-            <div className="project-media-stage aspect-16/10 bg-(--surface-1)">
-              <ProjectImage
-                src={project.image}
-                loading="eager"
-                decoding="async"
-                className="project-media-image"
-                alt={project.title}
-              />
-            </div>
+            <Reveal delay={0.1} y={16}>
+              <div className="project-media-stage aspect-16/10 bg-(--surface-1)">
+                <ProjectImage
+                  src={project.image}
+                  loading="eager"
+                  decoding="async"
+                  className="project-media-image"
+                  alt={project.title}
+                />
+              </div>
+            </Reveal>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="metric-card">
               <p className="metric-label">Role</p>
-              <p className="mt-2 text-base font-medium text-(--text-1)">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1)">
                 {project.role}
               </p>
             </div>
             <div className="metric-card">
               <p className="metric-label">Sector</p>
-              <p className="mt-2 text-base font-medium text-(--text-1)">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1)">
                 {project.sector}
               </p>
             </div>
             <div className="metric-card">
               <p className="metric-label">Timeline</p>
-              <p className="mt-2 text-base font-medium text-(--text-1)">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1)">
                 {project.timeline}
               </p>
             </div>
             <div className="metric-card">
               <p className="metric-label">Stack</p>
-              <p className="mt-2 text-sm text-(--text-1)">
+              <p className="mt-1.5 text-sm text-(--text-1)">
                 {(project.stack ?? []).slice(0, 4).join(" · ")}
               </p>
             </div>
@@ -230,13 +259,13 @@ export default function ProjectDetails() {
 
           <nav
             aria-label="Case study sections"
-            className="mt-10 flex gap-3 overflow-x-auto border-y border-(--line-soft) py-4"
+            className="mt-8 flex gap-2.5 overflow-x-auto border-y border-(--line-soft) py-3"
           >
             {pageSections.map((section) => (
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="shrink-0 rounded-full border border-(--line-soft) px-4 py-1.5 text-sm text-(--text-2) hover:border-(--brand-1) hover:text-(--text-1)"
+                className="shrink-0 rounded-full border border-(--line-soft) px-3.5 py-1.5 text-xs font-medium text-(--text-2) hover:border-(--brand-1) hover:text-(--text-1)"
               >
                 {section.label}
               </a>
@@ -246,18 +275,18 @@ export default function ProjectDetails() {
       </section>
 
       {/* Main Content + Optional TOC */}
-      <Container className="pb-16">
-        <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="space-y-16">
+      <Container className="pb-10">
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="space-y-8">
             {/* Gallery */}
             {galleryItems.length > 0 && (
-              <section id="gallery" className="scroll-mt-28">
+              <section id="gallery" className="scroll-mt-24">
                 <SectionHeading
                   eyebrow="Gallery"
                   title="Screens and supporting visuals"
                 />
 
-                <div className="mt-8 overflow-hidden rounded-xl border border-(--line-soft) bg-(--surface-1)">
+                <div className="mt-6 overflow-hidden rounded-xl border border-(--line-soft) bg-(--surface-1)">
                   <div className="project-media-stage aspect-video border-0 rounded-none">
                     <ProjectImage
                       src={galleryItems[activeGalleryIndex]?.image}
@@ -267,7 +296,7 @@ export default function ProjectDetails() {
                       className="project-media-image"
                     />
                   </div>
-                  <div className="flex flex-col gap-4 border-t border-(--line-soft) p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-3 border-t border-(--line-soft) p-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm leading-6 text-(--text-2)">
                       {galleryItems[activeGalleryIndex]?.caption}
                     </p>
@@ -276,7 +305,7 @@ export default function ProjectDetails() {
                         <button
                           type="button"
                           aria-label="Previous gallery image"
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) hover:border-(--line-strong)"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--line-soft) hover:border-(--line-strong)"
                           onClick={() =>
                             setActiveGalleryIndex(
                               (activeGalleryIndex - 1 + galleryItems.length) %
@@ -292,7 +321,7 @@ export default function ProjectDetails() {
                         <button
                           type="button"
                           aria-label="Next gallery image"
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) hover:border-(--line-strong)"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--line-soft) hover:border-(--line-strong)"
                           onClick={() =>
                             setActiveGalleryIndex(
                               (activeGalleryIndex + 1) % galleryItems.length,
@@ -307,7 +336,7 @@ export default function ProjectDetails() {
                 </div>
 
                 {galleryItems.length > 1 && (
-                  <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-6">
+                  <div className="mt-3 grid grid-cols-4 gap-2.5 sm:grid-cols-6">
                     {galleryItems.map((item, idx) => (
                       <button
                         key={`${project.id}-${item.image}-${idx}`}
@@ -336,7 +365,7 @@ export default function ProjectDetails() {
             {/* Overview & Impact */}
             <section
               id="summary"
-              className="scroll-mt-28 border-t border-(--line-soft) pt-12"
+              className="scroll-mt-24 border-t border-(--line-soft) pt-8"
             >
               <SectionHeading
                 eyebrow="Overview"
@@ -348,13 +377,13 @@ export default function ProjectDetails() {
             {/* Problem & Objectives */}
             <section
               id="challenge"
-              className="scroll-mt-28 border-t border-(--line-soft) pt-12"
+              className="scroll-mt-24 border-t border-(--line-soft) pt-8"
             >
-              <div className="grid gap-10 md:grid-cols-2">
+              <div className="grid gap-8 md:grid-cols-2">
                 <div>
                   <span className="eyebrow">Problem</span>
-                  <h2 className="section-title mt-4">What needed to improve</h2>
-                  <p className="mt-4 text-base leading-7 text-(--text-2)">
+                  <h2 className="section-title mt-3">What needed to improve</h2>
+                  <p className="mt-3 text-sm leading-7 text-(--text-2) md:text-base">
                     {project.problem}
                   </p>
                 </div>
@@ -362,9 +391,9 @@ export default function ProjectDetails() {
                 {project.constraints?.length > 0 && (
                   <div>
                     <span className="eyebrow">Constraints & Objectives</span>
-                    <ul className="mt-6 space-y-3 border-t border-(--line-soft) pt-4 text-sm leading-7 text-(--text-2)">
+                    <ul className="mt-4 space-y-2.5 border-t border-(--line-soft) pt-3 text-sm leading-6 text-(--text-2)">
                       {project.constraints.map((item) => (
-                        <li key={item} className="flex gap-3">
+                        <li key={item} className="flex gap-2.5">
                           <span className="text-(--brand-1)">—</span>
                           <span>{item}</span>
                         </li>
@@ -378,13 +407,13 @@ export default function ProjectDetails() {
             {/* Contribution & Implementation */}
             <section
               id="delivery"
-              className="scroll-mt-28 border-t border-(--line-soft) pt-12"
+              className="scroll-mt-24 border-t border-(--line-soft) pt-8"
             >
-              <div className="grid gap-10 md:grid-cols-2">
+              <div className="grid gap-8 md:grid-cols-2">
                 <div>
                   <span className="eyebrow">Implementation</span>
-                  <h2 className="section-title mt-4">What I implemented</h2>
-                  <p className="mt-4 text-base leading-7 text-(--text-2)">
+                  <h2 className="section-title mt-3">What I implemented</h2>
+                  <p className="mt-3 text-sm leading-7 text-(--text-2) md:text-base">
                     {project.solution}
                   </p>
                 </div>
@@ -392,9 +421,9 @@ export default function ProjectDetails() {
                 {project.services?.length > 0 && (
                   <div>
                     <span className="eyebrow">Individual Contribution</span>
-                    <ul className="mt-6 space-y-3 border-t border-(--line-soft) pt-4 text-sm leading-7 text-(--text-2)">
+                    <ul className="mt-4 space-y-2.5 border-t border-(--line-soft) pt-3 text-sm leading-6 text-(--text-2)">
                       {project.services.map((item) => (
-                        <li key={item} className="flex gap-3">
+                        <li key={item} className="flex gap-2.5">
                           <span className="text-(--brand-1)">•</span>
                           <span>{item}</span>
                         </li>
@@ -405,13 +434,13 @@ export default function ProjectDetails() {
               </div>
 
               {project.process?.length > 0 && (
-                <div className="mt-10 grid gap-6 border-t border-(--line-soft) pt-8 sm:grid-cols-2">
+                <div className="mt-8 grid gap-5 border-t border-(--line-soft) pt-6 sm:grid-cols-2">
                   {project.process.map((step, index) => (
-                    <div key={step} className="flex gap-4">
-                      <span className="font-(--font-display) text-xl text-(--brand-1)">
+                    <div key={step} className="flex gap-3">
+                      <span className="font-(--font-display) text-lg text-(--brand-1)">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <p className="text-sm leading-7 text-(--text-2)">{step}</p>
+                      <p className="text-sm leading-6 text-(--text-2)">{step}</p>
                     </div>
                   ))}
                 </div>
@@ -421,17 +450,17 @@ export default function ProjectDetails() {
             {/* Verifiable Results & Highlights */}
             <section
               id="results"
-              className="scroll-mt-28 border-t border-(--line-soft) pt-12"
+              className="scroll-mt-24 border-t border-(--line-soft) pt-8"
             >
               <SectionHeading
                 eyebrow="Results"
                 title="Delivered outcomes"
               />
-              <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <div className="mt-6 grid gap-3.5 md:grid-cols-2">
                 {(project.results ?? []).map((item) => (
                   <div
                     key={item}
-                    className="rounded-xl border border-(--line-soft) bg-(--surface-1) p-5 text-sm leading-7 text-(--text-1)"
+                    className="rounded-xl border border-(--line-soft) bg-(--surface-1) p-4 text-sm leading-6 text-(--text-1)"
                   >
                     {item}
                   </div>
@@ -439,11 +468,11 @@ export default function ProjectDetails() {
               </div>
 
               {project.highlights?.length > 0 && (
-                <div className="mt-8 border-t border-(--line-soft) pt-6">
+                <div className="mt-6 border-t border-(--line-soft) pt-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
                     Key takeaways & attribution
                   </p>
-                  <ul className="mt-3 space-y-2 text-sm text-(--text-2)">
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-(--text-2)">
                     {project.highlights.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -456,14 +485,14 @@ export default function ProjectDetails() {
             {project.github && (
               <section
                 id="readme"
-                className="scroll-mt-28 border-t border-(--line-soft) pt-12"
+                className="scroll-mt-24 border-t border-(--line-soft) pt-8"
               >
                 <SectionHeading
                   eyebrow="Technical notes"
                   title="Repository README"
                   description="Supporting technical documentation fetched directly from GitHub."
                 />
-                <article className="premium-prose prose mt-8 max-w-none prose-headings:scroll-mt-28 prose-p:text-(--text-2) prose-li:text-(--text-2) prose-strong:text-(--text-1) prose-code:text-(--brand-1)">
+                <article className="premium-prose prose mt-6 max-w-none prose-headings:scroll-mt-24 prose-p:text-(--text-2) prose-li:text-(--text-2) prose-strong:text-(--text-1) prose-code:text-(--brand-1)">
                   {loading ? (
                     <p className="text-(--text-2)">Loading README...</p>
                   ) : readme ? (
@@ -497,8 +526,23 @@ export default function ProjectDetails() {
               </section>
             )}
 
+            {/* New Related Work Section */}
+            {relatedProjects.length > 0 && (
+              <section className="border-t border-(--line-soft) pt-8">
+                <SectionHeading
+                  eyebrow="Related work"
+                  title={`More ${project.tech} case studies`}
+                />
+                <div className="mt-6 grid gap-8 md:grid-cols-2">
+                  {relatedProjects.map((item) => (
+                    <ProjectCard key={item.id} project={item} />
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Previous / Next Project Navigation */}
-            <section className="flex flex-col gap-6 border-t border-(--line-soft) pt-10 sm:flex-row sm:items-center sm:justify-between">
+            <section className="flex flex-col gap-5 border-t border-(--line-soft) pt-8 sm:flex-row sm:items-center sm:justify-between">
               {previousProject ? (
                 <Link
                   to={getProjectDetailsPath(previousProject.id)}

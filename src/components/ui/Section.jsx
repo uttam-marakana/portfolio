@@ -15,7 +15,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`py-14 md:py-20 lg:py-24 ${borderTop ? "border-t border-(--line-soft)" : ""} ${surfaceClass} ${className}`.trim()}
+      className={`py-7 md:py-10 ${borderTop ? "border-t border-(--line-soft)" : ""} ${surfaceClass} ${className}`.trim()}
     >
       {children}
     </section>

@@ -7,9 +7,9 @@ export default function Footer() {
   const { personal, site } = content;
 
   return (
-    <footer className="border-t border-(--line-soft) bg-(--surface-0) pt-14 pb-10 md:pt-20">
+    <footer className="border-t border-(--line-soft) bg-(--surface-0) pt-8 pb-6 md:pt-10">
       <div className="page-shell">
-        <div className="grid gap-10 pb-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+        <div className="grid gap-6 pb-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
             <span className="eyebrow">Available for freelance & product roles</span>
             <h2 className="section-title mt-4 max-w-2xl">
@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 border-t border-(--line-soft) py-12 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr]">
+        <div className="grid gap-6 border-t border-(--line-soft) py-6 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <img
