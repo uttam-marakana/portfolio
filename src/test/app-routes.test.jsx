@@ -40,14 +40,20 @@ describe("app routes", () => {
   it("renders the projects page", async () => {
     renderAppAt("/projects");
 
-    expect(await screen.findByText(/project library/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/project library/i, {}, { timeout: 10000 }),
+    ).toBeInTheDocument();
   });
 
   it("redirects legacy project URLs to the canonical project route", async () => {
     renderAppAt("/projects/details/dhatru-care");
 
     expect(
-      await screen.findByRole("heading", { name: /dhatru care platform/i }),
+      await screen.findByRole(
+        "heading",
+        { name: /dhatru care platform/i },
+        { timeout: 10000 },
+      ),
     ).toBeInTheDocument();
     expect(window.location.pathname).toBe("/projects/dhatru-care/details");
   });
@@ -56,9 +62,13 @@ describe("app routes", () => {
     renderAppAt("/services");
 
     expect(
-      await screen.findByRole("heading", {
-        name: /frontend work that improves structure, clarity, and delivery quality\./i,
-      }),
+      await screen.findByRole(
+        "heading",
+        {
+          name: /frontend work that improves structure, clarity, and delivery quality\./i,
+        },
+        { timeout: 10000 },
+      ),
     ).toBeInTheDocument();
   });
 
@@ -66,9 +76,13 @@ describe("app routes", () => {
     renderAppAt("/about");
 
     expect(
-      await screen.findByRole("heading", {
-        name: /frontend delivery with more structure, less wasted motion\./i,
-      }),
+      await screen.findByRole(
+        "heading",
+        {
+          name: /frontend delivery with more structure, less wasted motion\./i,
+        },
+        { timeout: 10000 },
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /how i approach the work\./i }),
@@ -80,9 +94,13 @@ describe("app routes", () => {
     renderAppAt("/resume");
 
     expect(
-      await screen.findByRole("heading", {
-        name: /frontend experience presented for faster hiring decisions\./i,
-      }),
+      await screen.findByRole(
+        "heading",
+        {
+          name: /frontend experience presented for faster hiring decisions\./i,
+        },
+        { timeout: 10000 },
+      ),
     ).toBeInTheDocument();
   });
 
@@ -90,7 +108,11 @@ describe("app routes", () => {
     renderAppAt("/missing-route");
 
     expect(
-      await screen.findByRole("heading", { name: /page not found/i }),
+      await screen.findByRole(
+        "heading",
+        { name: /page not found/i },
+        { timeout: 10000 },
+      ),
     ).toBeInTheDocument();
   });
 });

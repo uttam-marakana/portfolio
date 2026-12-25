@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
+import { Container, Section, SectionHeading, TextLink } from "../components/ui";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl } from "../lib/site";
 import { useSiteContent } from "../context/siteContent-context";
@@ -48,25 +50,25 @@ export default function About() {
   });
 
   return (
-    <section className="pt-6 pb-8">
-      <div className="page-shell space-y-8">
-        <BackButton fallback="/" />
+    <PageTransition>
+      <section className="pt-8 pb-12 md:pt-12 md:pb-16">
+        <Container>
+          <BackButton fallback="/" />
 
-        <div className="premium-panel overflow-hidden px-6 py-8 md:px-10 md:py-10">
-          <div className="grid gap-8 xl:grid-cols-[0.95fr_1.05fr] xl:items-center">
-            <div className="premium-panel mx-auto w-full max-w-md p-4 md:p-5 xl:max-w-none">
+          <div className="mt-8 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+            <div className="overflow-hidden rounded-2xl border border-(--line-soft) bg-(--surface-1)">
               <img
                 src={site.profileImage}
                 alt={`${site.name} portrait`}
-                width="320"
-                height="400"
-                className="aspect-4/5 w-full rounded-3xl object-cover"
+                width="420"
+                height="500"
+                className="aspect-4/5 w-full object-cover"
               />
             </div>
 
             <div>
               <span className="eyebrow">About the work</span>
-              <h1 className="section-title mt-5">
+              <h1 className="display-title mt-4 text-[clamp(2.1rem,4vw+0.5rem,3.8rem)]">
                 Frontend delivery with more structure, less wasted motion.
               </h1>
               <p className="section-copy mt-5">
@@ -76,7 +78,7 @@ export default function About() {
                 deliberate.
               </p>
 
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/resume"
                   className="premium-button premium-button--solid"
@@ -92,34 +94,42 @@ export default function About() {
                 </a>
               </div>
 
-              <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <div className="mt-10 grid gap-6 sm:grid-cols-3">
                 <div className="metric-card">
                   <p className="metric-value">{personal.experience.length}</p>
-                  <p className="metric-label mt-3">Professional roles</p>
+                  <p className="metric-label mt-2">Professional roles</p>
                 </div>
                 <div className="metric-card">
                   <p className="metric-value">{personal.skills.length}+</p>
-                  <p className="metric-label mt-3">Core capabilities</p>
+                  <p className="metric-label mt-2">Core capabilities</p>
                 </div>
                 <div className="metric-card">
                   <p className="metric-value">Hybrid</p>
-                  <p className="metric-label mt-3">Shopify + React delivery</p>
+                  <p className="metric-label mt-2">Shopify + React delivery</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </Container>
+      </section>
 
-        <div className="premium-panel px-6 py-8 md:px-10">
-          <span className="eyebrow">Working principles</span>
-          <h2 className="section-title mt-5">How I approach the work.</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {principles.map((item) => (
+      <Section borderTop surface="muted">
+        <Container>
+          <SectionHeading
+            eyebrow="Working principles"
+            title="How I approach the work."
+          />
+
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {principles.map((item, idx) => (
               <article
                 key={item.title}
-                className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
+                className="border-t border-(--line-soft) pt-6"
               >
-                <h3 className="font-(--font-display) text-2xl">
+                <span className="font-(--font-display) text-2xl text-(--brand-1)">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 font-(--font-display) text-2xl font-semibold">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-(--text-2)">
@@ -128,8 +138,90 @@ export default function About() {
               </article>
             ))}
           </div>
-        </div>
-      </div>
-    </section>
+        </Container>
+      </Section>
+
+      <Section borderTop>
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <SectionHeading
+                eyebrow="Career progression"
+                title="Experience history"
+              />
+              <div className="mt-8 divide-y divide-(--line-soft) border-y border-(--line-soft)">
+                {personal.experience.map((role) => (
+                  <div
+                    key={`${role.company}-${role.duration}`}
+                    className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div>
+                      <p className="font-semibold text-(--text-1)">
+                        {role.role}
+                      </p>
+                      <p className="text-sm text-(--text-2)">{role.company}</p>
+                    </div>
+                    <span className="text-xs uppercase tracking-[0.14em] text-(--text-2)">
+                      {role.duration}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div>
+                <SectionHeading
+                  eyebrow="Education & Focus"
+                  title="Academic foundation"
+                />
+                <div className="mt-6 rounded-xl border border-(--line-soft) bg-(--surface-1) p-6">
+                  <p className="font-semibold text-(--text-1)">
+                    {personal.education.degree}
+                  </p>
+                  <p className="mt-1 text-sm text-(--text-2)">
+                    {personal.education.institution}
+                  </p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.14em] text-(--brand-1)">
+                    {personal.education.result}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+                  Current learning
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {personal.currentLearning.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-(--line-soft) px-3 py-1 text-xs text-(--text-2)"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-14 flex flex-col gap-4 border-t border-(--line-soft) pt-10 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-(--font-display) text-2xl font-semibold">
+                Ready to discuss a role or project?
+              </h2>
+              <p className="mt-1 text-sm text-(--text-2)">
+                Review the full CV or send a direct message.
+              </p>
+            </div>
+            <div className="flex gap-6">
+              <TextLink to="/resume">View Resume</TextLink>
+              <TextLink to="/contact">Contact</TextLink>
+            </div>
+          </div>
+        </Container>
+      </Section>
+    </PageTransition>
   );
 }

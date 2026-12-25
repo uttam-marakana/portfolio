@@ -4,7 +4,6 @@ import { FaBars, FaSearch, FaTimes, FaMoon, FaSun } from "react-icons/fa";
 import Drawer from "./Drawer";
 import { ThemeContext } from "../context/theme-context";
 import { SearchContext } from "../context/search-context";
-import { motion } from "framer-motion";
 import { useSiteContent } from "../context/siteContent-context";
 
 export default function Navbar() {
@@ -23,10 +22,7 @@ export default function Navbar() {
 
     setSearchTerm(nextValue);
 
-    if (
-      nextValue.trim() &&
-      !location.pathname.startsWith("/projects")
-    ) {
+    if (nextValue.trim() && !location.pathname.startsWith("/projects")) {
       navigate("/projects");
     }
   };
@@ -37,162 +33,147 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
-        className="sticky top-0 z-30 pt-3"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        <div className="page-shell">
-          <div className="section-frame rounded-[1.75rem] px-4 py-3 md:px-6 md:py-4 flex items-center justify-between gap-4">
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <NavLink to="/" className="flex items-center gap-3 min-w-0">
-              <img
-                className="h-12 w-12 rounded-2xl border border-(--line-soft) bg-white/40 p-2"
-                src={site.logoImage}
-                alt={`${site.name} logo`}
-                width={48}
-                height={48}
-              />
+      <header className="sticky top-0 z-30 border-b border-(--line-soft) bg-(--surface-0)/90 backdrop-blur-md">
+        <div className="page-shell flex h-18 items-center justify-between gap-4 md:h-20">
+          <NavLink to="/" className="flex items-center gap-3 min-w-0">
+            <img
+              className="h-9 w-9 rounded-lg border border-(--line-soft) bg-(--surface-2) p-1.5 object-contain"
+              src={site.logoImage}
+              alt={`${site.name} logo`}
+              width={36}
+              height={36}
+            />
+            <div className="min-w-0">
+              <p className="font-semibold tracking-tight text-(--text-1) truncate">
+                {site.name}
+              </p>
+              <p className="text-[0.65rem] uppercase tracking-[0.2em] text-(--text-2) truncate">
+                {site.brandLabel}
+              </p>
+            </div>
+          </NavLink>
 
-              <div className="min-w-0">
-                <p className="font-semibold truncate">{site.name}</p>
-                <p className="text-xs uppercase tracking-[0.24em] text-(--text-2) truncate">
-                  {site.brandLabel}
-                </p>
-              </div>
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex items-center gap-7"
+          >
+            <NavLink
+              to="/projects"
+              className="premium-nav-link"
+              data-active={location.pathname.startsWith("/projects")}
+            >
+              Work
             </NavLink>
-            </motion.div>
+            <NavLink
+              to="/services"
+              className="premium-nav-link"
+              data-active={location.pathname === "/services"}
+            >
+              Services
+            </NavLink>
+            <NavLink
+              to="/about"
+              className="premium-nav-link"
+              data-active={location.pathname === "/about"}
+            >
+              About
+            </NavLink>
+            <NavLink
+              to="/resume"
+              className="premium-nav-link"
+              data-active={location.pathname === "/resume"}
+            >
+              Resume
+            </NavLink>
+          </nav>
 
-            <div className="hidden xl:flex items-center gap-5">
-              <NavLink
-                to="/"
-                className="premium-nav-link"
-                data-active={location.pathname === "/"}
-              >
-                Home
-              </NavLink>
-              <NavLink
-                to="/services"
-                className="premium-nav-link"
-                data-active={location.pathname === "/services"}
-              >
-                Services
-              </NavLink>
-              <NavLink
-                to="/projects"
-                className="premium-nav-link"
-                data-active={location.pathname.startsWith("/projects")}
-              >
-                Projects
-              </NavLink>
-              <NavLink
-                to="/about"
-                className="premium-nav-link"
-                data-active={location.pathname === "/about"}
-              >
-                About
-              </NavLink>
-              <NavLink
-                to="/resume"
-                className="premium-nav-link"
-                data-active={location.pathname === "/resume"}
-              >
-                Resume
-              </NavLink>
-              <NavLink
-                to="/contact"
-                className="premium-nav-link"
-                data-active={location.pathname === "/contact"}
-              >
-                Hire Me
-              </NavLink>
-
-              <div className="flex items-center gap-3 pl-3">
-                <label className="flex items-center gap-2 rounded-full border border-(--line-soft) bg-white/8 px-4 py-2 text-sm text-(--text-2)">
-                  <FaSearch className="text-xs" />
-                  <input
-                    type="text"
-                    placeholder="Search work"
-                    value={searchTerm}
-                    onChange={handleSearchChange}
-                  className="w-36 bg-transparent text-(--text-1) outline-none placeholder:text-(--text-2)"
-                  />
-                </label>
-
-                <motion.button
-                  whileHover={{ scale: 1.08, rotate: 8 }}
-                  whileTap={{ scale: 0.92 }}
-                  onClick={toggleTheme}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
-                  aria-label="Toggle theme"
-                >
-                  {theme === "dark" ? <FaSun /> : <FaMoon />}
-                </motion.button>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 xl:hidden">
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
-                onClick={toggleTheme}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? <FaSun /> : <FaMoon />}
-              </motion.button>
-
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
-                onClick={() => setSearchOpen(true)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
-                aria-label="Open search"
-              >
-                <FaSearch />
-              </motion.button>
-
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
-                onClick={() => setDrawerOpen(true)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--line-soft) bg-white/8"
-                aria-label="Open menu"
-              >
-                <FaBars />
-              </motion.button>
-            </div>
-          </div>
-        </div>
-      </motion.nav>
-
-      {/* Mobile Search Overlay */}
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-[rgba(10,12,14,0.45)] px-4 pt-4 backdrop-blur-sm"
-        >
-          <div className="page-shell">
-            <div className="section-frame flex items-center rounded-[1.75rem] px-4 py-3">
-              <FaSearch className="mr-3 text-(--text-2)" />
+          <div className="hidden lg:flex items-center gap-3">
+            <label className="flex items-center gap-2 rounded-full border border-(--line-soft) bg-(--surface-1) px-3.5 py-1.5 text-sm text-(--text-2) focus-within:border-(--line-strong)">
+              <FaSearch className="text-xs shrink-0" aria-hidden="true" />
               <input
-                autoFocus
                 type="text"
-                placeholder="Search projects"
+                placeholder="Search work"
                 value={searchTerm}
                 onChange={handleSearchChange}
-                className="flex-1 bg-transparent text-lg outline-none placeholder:text-(--text-2)"
+                className="w-28 bg-transparent text-sm text-(--text-1) outline-none placeholder:text-(--text-2) focus:w-36 transition-[width] duration-200"
               />
+            </label>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) text-(--text-1) hover:border-(--line-strong) hover:bg-(--surface-1)"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <FaSun className="text-sm" /> : <FaMoon className="text-sm" />}
+            </button>
+
+            <NavLink
+              to="/contact"
+              className="premium-button premium-button--solid min-h-10 px-5 text-sm"
+            >
+              Contact
+            </NavLink>
+          </div>
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) text-(--text-1)"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <FaSun className="text-sm" /> : <FaMoon className="text-sm" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) text-(--text-1)"
+              aria-label="Open project search"
+              aria-expanded={searchOpen}
+            >
+              <FaSearch className="text-sm" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) text-(--text-1)"
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+            >
+              <FaBars className="text-sm" />
+            </button>
+          </div>
+        </div>
+
+        {searchOpen && (
+          <div className="border-t border-(--line-soft) bg-(--surface-0) py-3 lg:hidden">
+            <div className="page-shell flex items-center gap-3">
+              <label className="flex flex-1 items-center gap-2 rounded-full border border-(--line-soft) bg-(--surface-1) px-4 py-2 text-sm text-(--text-2)">
+                <FaSearch className="text-xs shrink-0" aria-hidden="true" />
+                <input
+                  type="text"
+                  placeholder="Search work"
+                  value={searchTerm}
+                  onChange={handleSearchChange}
+                  autoFocus
+                  className="w-full bg-transparent text-(--text-1) outline-none placeholder:text-(--text-2)"
+                />
+              </label>
               <button
+                type="button"
                 onClick={clearMobileSearch}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft)"
+                aria-label="Close search"
               >
-                <FaTimes />
+                <FaTimes className="text-sm" />
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </header>
 
       <Drawer open={drawerOpen} setOpen={setDrawerOpen} />
     </>

@@ -4,6 +4,7 @@ import { FaReact, FaShopify } from "react-icons/fa";
 import ProjectCard from "../components/ProjectCard";
 import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
+import { Container, Section, SectionHeading, TextLink } from "../components/ui";
 import { SearchContext } from "../context/search-context";
 import { useSiteContent } from "../context/siteContent-context";
 import usePageSeo from "../hooks/usePageSeo";
@@ -22,12 +23,12 @@ function matchesProject(project, searchTerm) {
     project.problem,
     project.solution,
     project.impact,
-    ...project.stack,
+    ...(project.stack ?? []),
     ...(project.services ?? []),
     ...(project.constraints ?? []),
     ...(project.process ?? []),
     ...(project.results ?? []),
-    ...project.highlights,
+    ...(project.highlights ?? []),
   ]
     .join(" ")
     .toLowerCase();
@@ -54,16 +55,14 @@ export default function TechProjects() {
   const isShopify = tech === "shopify";
   const pageTitle = isShopify ? "Shopify Projects" : "React Projects";
   const pageDescription = isShopify
-    ? "Shopify storefront implementations focused on usability, performance, and improved customer experience."
-    : "Frontend applications built using React with focus on scalability, performance, and structured UI architecture.";
+    ? "Storefront implementations, Liquid and theme customization, custom sections and blocks, metafields, and conversion-aware Shopify UX."
+    : "Frontend applications built with React, focused on component architecture, routing, API integration, and maintainable UI delivery.";
 
   usePageSeo({
     title: pageTitle,
     description: pageDescription,
     path: `/projects/${tech}`,
-    image: isShopify
-      ? "/shopify-banner.webp"
-      : "/reactjs-banner.webp",
+    image: isShopify ? "/shopify-banner.webp" : "/reactjs-banner.webp",
     keywords: [
       `${tech} projects`,
       "portfolio work",
@@ -85,56 +84,73 @@ export default function TechProjects() {
 
   return (
     <PageTransition>
-      <section className="pt-6 pb-8">
-        <div className="page-shell space-y-8">
+      <section className="pt-8 pb-12 md:pt-12 md:pb-16">
+        <Container>
           <BackButton fallback="/projects" />
 
-          <div className="premium-panel px-6 py-8 md:px-10">
-            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <span className="eyebrow">{tech} track</span>
-                <div className="mt-5 flex items-center gap-4">
-                  {isShopify ? (
-                    <FaShopify className="text-4xl text-green-500" />
-                  ) : (
-                    <FaReact className="text-4xl text-cyan-400" />
-                  )}
-
-                  <h1 className="section-title capitalize">{tech} projects</h1>
-                </div>
-
-                <p className="section-copy mt-5">{pageDescription}</p>
-
-                {normalizedSearchTerm && (
-                  <p className="mt-5 text-sm text-(--text-2)">
-                    Showing {filteredProjects.length} result
-                    {filteredProjects.length === 1 ? "" : "s"} for "{searchTerm}"
-                  </p>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <div>
+              <div className="flex items-center gap-3">
+                {isShopify ? (
+                  <FaShopify className="text-2xl text-(--brand-1)" />
+                ) : (
+                  <FaReact className="text-2xl text-(--brand-1)" />
                 )}
+                <span className="eyebrow">{tech} track</span>
               </div>
+              <SectionHeading
+                as="h1"
+                title={pageTitle}
+                description={pageDescription}
+                titleClassName="display-title text-[clamp(2.1rem,4vw+0.5rem,4rem)]"
+              />
+            </div>
 
-              <div className="metric-card min-w-[12rem]">
-                <p className="metric-value">{filteredProjects.length}</p>
-                <p className="metric-label mt-3">Matching projects</p>
-              </div>
+            <div className="metric-card lg:justify-self-end lg:w-56">
+              <p className="metric-value">{filteredProjects.length}</p>
+              <p className="metric-label mt-2">
+                {isShopify ? "Shopify builds" : "React builds"}
+              </p>
             </div>
           </div>
+        </Container>
+      </section>
 
+      <Section borderTop>
+        <Container>
           {filteredProjects.length === 0 ? (
-            <div className="premium-panel px-6 py-8 text-(--text-2)">
-              No projects are available for the current filter.
-            </div>
-          ) : (
-            <div className="premium-panel px-6 py-8 md:px-10">
-              <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-                {filteredProjects.map((project) => (
-                  <ProjectCard key={project.id} project={project} />
-                ))}
+            <div className="rounded-xl border border-(--line-soft) bg-(--surface-1) p-10 text-center">
+              <p className="text-(--text-2)">
+                No {tech} projects match the current filter.
+              </p>
+              <div className="mt-4">
+                <TextLink to="/projects">View all projects</TextLink>
               </div>
             </div>
+          ) : (
+            <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+              {filteredProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
           )}
-        </div>
-      </section>
+
+          <div className="mt-16 flex flex-col gap-4 border-t border-(--line-soft) pt-10 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-(--font-display) text-2xl font-semibold">
+                Looking for {isShopify ? "Shopify" : "React"} development help?
+              </h2>
+              <p className="mt-1 text-sm text-(--text-2)">
+                Review service scope or reach out directly to discuss your project.
+              </p>
+            </div>
+            <div className="flex gap-6">
+              <TextLink to="/services">View services</TextLink>
+              <TextLink to="/contact">Contact</TextLink>
+            </div>
+          </div>
+        </Container>
+      </Section>
     </PageTransition>
   );
 }

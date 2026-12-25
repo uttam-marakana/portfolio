@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import CountUp from "react-countup";
 import PageTransition from "../components/PageTransition";
 import BackButton from "../components/BackButton";
+import SocialLinks from "../components/SocialLinks";
+import { Container, Section, SectionHeading } from "../components/ui";
 import usePageSeo from "../hooks/usePageSeo";
 import { getAbsoluteUrl } from "../lib/site";
-import CountUp from "react-countup";
 import { useSiteContent } from "../context/siteContent-context";
 
 export default function Resume() {
@@ -45,231 +47,155 @@ export default function Resume() {
 
   return (
     <PageTransition>
-      <section className="pt-6 pb-8">
-        <div className="page-shell space-y-8">
+      <section className="pt-8 pb-12 md:pt-12 md:pb-16">
+        <Container>
           <BackButton fallback="/" />
 
-          <div className="premium-panel overflow-hidden px-6 py-8 md:px-10 md:py-10">
-            <div className="grid gap-8 xl:grid-cols-[1.08fr_0.92fr] xl:items-start">
-              <div>
-                <span className="eyebrow">Resume</span>
-                <h1 className="section-title mt-5">
-                  Frontend experience presented for faster hiring decisions.
-                </h1>
-                <p className="section-copy mt-5">
-                  {personal.summary} This page brings together the details
-                  recruiters typically scan first: experience, skills,
-                  education, and contact information. Open or download the PDF
-                  for the complete CV.
-                </p>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <div>
+              <span className="eyebrow">Resume</span>
+              <h1 className="display-title mt-4 text-[clamp(2.1rem,4vw+0.5rem,3.8rem)]">
+                Frontend experience presented for faster hiring decisions.
+              </h1>
+              <p className="section-copy mt-5">
+                {personal.summary} Open or download the PDF for the complete CV,
+                or scan the verified roles and technical stack below.
+              </p>
 
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                  <a
-                    href={personal.resumeUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="premium-button premium-button--solid"
-                  >
-                    Open PDF
-                  </a>
-                  <a
-                    href={personal.resumeUrl}
-                    download
-                    className="premium-button premium-button--ghost"
-                  >
-                    Download PDF
-                  </a>
-                  <Link
-                    to="/contact"
-                    className="premium-button premium-button--ghost"
-                  >
-                    Contact
-                  </Link>
-                </div>
-
-                <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                  <div className="metric-card">
-                    <p className="metric-value">
-                      <CountUp start={0} end={personal.experience.length} duration={2} />
-                    </p>
-                    <p className="metric-label mt-3">Professional roles</p>
-                  </div>
-                  <div className="metric-card">
-                    <p className="metric-value">
-                      <CountUp start={0} end={personal.skills.length} duration={2} suffix="+" />
-                    </p>
-                    <p className="metric-label mt-3">Core capabilities</p>
-                  </div>
-                  <div className="metric-card">
-                    <p className="metric-value">BCA</p>
-                    <p className="metric-label mt-3">Academic base</p>
-                  </div>
-                </div>
-
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div className="metric-card">
-                    <p className="metric-label">Current role</p>
-                    <p className="mt-3 text-lg font-medium">
-                      {personal.experience[0].role}
-                    </p>
-                    <p className="mt-2 text-sm text-(--text-2)">
-                      {personal.experience[0].company}
-                    </p>
-                  </div>
-                  <div className="metric-card">
-                    <p className="metric-label">Location</p>
-                    <p className="mt-3 text-lg font-medium">
-                      {personal.location}
-                    </p>
-                    <p className="mt-2 text-sm text-(--text-2)">
-                      Remote collaboration available
-                    </p>
-                  </div>
-                </div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={personal.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="premium-button premium-button--solid"
+                >
+                  Open PDF
+                </a>
+                <a
+                  href={personal.resumeUrl}
+                  download
+                  className="premium-button premium-button--ghost"
+                >
+                  Download PDF
+                </a>
+                <Link
+                  to="/contact"
+                  className="premium-button premium-button--ghost"
+                >
+                  Contact
+                </Link>
               </div>
+            </div>
 
-              <div className="premium-panel mx-auto w-full max-w-md p-4 md:p-5 xl:max-w-none">
-                <img
-                  src={site.profileImage}
-                  alt={`${site.name} portrait`}
-                  width="320"
-                  height="400"
-                  className="aspect-4/5 w-full rounded-3xl object-cover"
-                />
+            <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              <div className="metric-card">
+                <p className="metric-value">
+                  <CountUp start={0} end={personal.experience.length} duration={1.5} />
+                </p>
+                <p className="metric-label mt-2">Professional roles</p>
+              </div>
+              <div className="metric-card">
+                <p className="metric-value">
+                  <CountUp start={0} end={personal.skills.length} duration={1.5} suffix="+" />
+                </p>
+                <p className="metric-label mt-2">Core skills</p>
+              </div>
+              <div className="metric-card">
+                <p className="metric-value">3+</p>
+                <p className="metric-label mt-2">Years building</p>
               </div>
             </div>
           </div>
+        </Container>
+      </section>
 
-          <div className="grid gap-8 lg:grid-cols-[1.04fr_0.96fr]">
-            <div className="premium-panel p-6 md:p-8">
-              <span className="eyebrow">Experience</span>
-              <h2 className="section-title mt-5">
-                Roles that built the current delivery stack.
-              </h2>
-
-              <div className="mt-8 space-y-5">
-                {personal.experience.map((item, index) => (
-                  <article
+      <Section borderTop surface="muted">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <SectionHeading
+                eyebrow="Work history"
+                title="Experience"
+              />
+              <div className="mt-8 divide-y divide-(--line-soft) border-y border-(--line-soft)">
+                {personal.experience.map((item) => (
+                  <div
                     key={`${item.company}-${item.duration}`}
-                    className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
+                    className="flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.22em] text-(--brand-2)">
-                          Role {String(index + 1).padStart(2, "0")}
-                        </p>
-                        <h3 className="mt-3 font-(--font-display) text-2xl">
-                          {item.role}
-                        </h3>
-                        <p className="mt-2 text-sm text-(--text-2)">
-                          {item.company}
-                        </p>
-                      </div>
-                      <span className="rounded-full border border-(--line-soft) px-4 py-2 text-sm text-(--text-2)">
-                        {item.duration}
-                      </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-(--text-1)">
+                        {item.role}
+                      </h3>
+                      <p className="text-sm text-(--text-2)">{item.company}</p>
                     </div>
-                  </article>
+                    <span className="text-xs uppercase tracking-[0.14em] text-(--text-2)">
+                      {item.duration}
+                    </span>
+                  </div>
                 ))}
+              </div>
+
+              <div className="mt-10">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-(--text-2)">
+                  Education
+                </h3>
+                <div className="mt-3 rounded-xl border border-(--line-soft) bg-(--surface-2) p-5">
+                  <p className="font-semibold text-(--text-1)">
+                    {personal.education.degree}
+                  </p>
+                  <p className="mt-1 text-sm text-(--text-2)">
+                    {personal.education.institution}
+                  </p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.14em] text-(--brand-1)">
+                    {personal.education.result}
+                  </p>
+                </div>
               </div>
             </div>
 
             <div className="space-y-8">
-              <div className="premium-panel p-6 md:p-8">
-                <span className="eyebrow">Focus areas</span>
-                <h2 className="section-title mt-5">
-                  The work I’m most useful for.
-                </h2>
-                <div className="mt-8 space-y-4">
-                  {personal.focusAreas.map((item) => (
-                    <article
-                      key={item.title}
-                      className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
+              <div>
+                <SectionHeading
+                  eyebrow="Technical profile"
+                  title="Core skills"
+                />
+                <div className="mt-6 space-y-5">
+                  {personal.skillTracks.map((track) => (
+                    <div
+                      key={track.title}
+                      className="border-t border-(--line-soft) pt-4"
                     >
-                      <h3 className="text-xl font-semibold">{item.title}</h3>
-                      <p className="mt-3 text-sm leading-7 text-(--text-2)">
-                        {item.body}
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-(--text-1)">
+                        {track.title}
                       </p>
-                    </article>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {track.items.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-full border border-(--line-soft) bg-(--surface-2) px-3 py-1 text-xs text-(--text-2)"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
 
-              <div className="premium-panel p-6 md:p-8">
-                <span className="eyebrow">Education</span>
-                <h2 className="section-title mt-5">Academic foundation</h2>
-                <article className="mt-8 rounded-3xl border border-(--line-soft) bg-white/6 p-5">
-                  <h3 className="font-(--font-display) text-2xl">
-                    {personal.education.degree}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-(--text-2)">
-                    {personal.education.institution}
-                  </p>
-                  <p className="mt-4 text-xs uppercase tracking-[0.22em] text-(--brand-2)">
-                    {personal.education.result}
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[1fr_0.92fr]">
-            <div className="premium-panel p-6 md:p-8">
-              <span className="eyebrow">Skill snapshot</span>
-              <h2 className="section-title mt-5">
-                Capability areas used most often.
-              </h2>
-
-              <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {personal.skillTracks.map((group) => (
-                  <article
-                    key={group.title}
-                    className="rounded-3xl border border-(--line-soft) bg-white/6 p-5"
-                  >
-                    <h3 className="text-xl font-semibold">{group.title}</h3>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {group.items.map((skill) => (
-                        <li
-                          key={skill}
-                          className="rounded-full border border-(--line-soft) px-3 py-2 text-sm text-(--text-2)"
-                        >
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="premium-panel p-6 md:p-8">
-              <span className="eyebrow">Current learning</span>
-              <h2 className="section-title mt-5">
-                Where the skill set is expanding now.
-              </h2>
-
-              <ul className="mt-8 space-y-3">
-                {personal.currentLearning.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-3xl border border-(--line-soft) bg-white/6 px-5 py-4 text-sm leading-7 text-(--text-2)"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 rounded-3xl border border-(--line-soft) bg-white/6 p-5">
-                <p className="text-xs uppercase tracking-[0.22em] text-(--brand-2)">
-                  Contact
+              <div className="border-t border-(--line-soft) pt-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-(--text-2)">
+                  Direct links
                 </p>
-                <p className="mt-4 text-base font-medium">{personal.email}</p>
-                <p className="mt-2 text-sm text-(--text-2)">{personal.phone}</p>
+                <div className="mt-4">
+                  <SocialLinks />
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
     </PageTransition>
   );
 }
