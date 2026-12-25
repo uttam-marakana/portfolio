@@ -34,39 +34,43 @@ export function MaskReveal({
   children,
   delay = 0,
   className = "",
-  as = "div",
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const Component = motion[as] || motion.div;
 
   if (shouldReduceMotion) {
-    return <div className={`w-full sm:w-auto ${className}`.trim()}>{children}</div>;
+    return <div className={className}>{children}</div>;
   }
 
   return (
-    <div className={`overflow-hidden ${className}`.trim()}>
-      <Component
-        initial={{ y: "100%", opacity: 0 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, delay, ease: EASE_EDITORIAL }}
+    <motion.div
+      className={`overflow-hidden py-1 ${className}`.trim()}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0 }}
+    >
+      <motion.div
+        variants={{
+          hidden: { y: "28%", opacity: 0 },
+          visible: { y: "0%", opacity: 1 },
+        }}
+        transition={{ duration: 0.55, delay, ease: EASE_EDITORIAL }}
       >
         {children}
-      </Component>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
 export function Reveal({
   children,
   delay = 0,
-  y = 18,
+  y = 12,
   className = "",
 }) {
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
-    return <div className={`w-full sm:w-auto ${className}`.trim()}>{children}</div>;
+    return <div className={className}>{children}</div>;
   }
 
   return (
@@ -74,8 +78,8 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_EDITORIAL }}
+      viewport={{ once: true, amount: 0 }}
+      transition={{ duration: 0.48, delay, ease: EASE_EDITORIAL }}
     >
       {children}
     </motion.div>
@@ -95,8 +99,8 @@ export function HairlineRule({ className = "" }) {
       className={`h-px w-full origin-left bg-(--line-soft) ${className}`.trim()}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.75, ease: EASE_EDITORIAL }}
+      viewport={{ once: true, amount: 0 }}
+      transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
     />
   );
 }
@@ -110,7 +114,9 @@ export function Magnetic({ children, strength = 0.22, className = "" }) {
   const springY = useSpring(y, { stiffness: 260, damping: 20 });
 
   if (shouldReduceMotion) {
-    return <div className={`w-full sm:w-auto ${className}`.trim()}>{children}</div>;
+    return (
+      <div className={`w-full sm:w-auto ${className}`.trim()}>{children}</div>
+    );
   }
 
   const handleMouseMove = (event) => {
@@ -151,7 +157,7 @@ export function InteractiveCard({ children, className = "" }) {
   const springRy = useSpring(rotateY, { stiffness: 220, damping: 22 });
 
   if (shouldReduceMotion) {
-    return <div className={`w-full sm:w-auto ${className}`.trim()}>{children}</div>;
+    return <div className={className}>{children}</div>;
   }
 
   const handleMouseMove = (event) => {
@@ -206,7 +212,7 @@ export function ScrollParallax({ children, offset = 18, className = "" }) {
   const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
 
   if (shouldReduceMotion) {
-    return <div className={`w-full sm:w-auto ${className}`.trim()}>{children}</div>;
+    return <div className={className}>{children}</div>;
   }
 
   return (
