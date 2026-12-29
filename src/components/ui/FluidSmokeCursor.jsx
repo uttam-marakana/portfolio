@@ -15,6 +15,11 @@ const DEFAULT_CONFIG = {
 export default function FluidSmokeCursor({ config: userConfig = {} }) {
   const { theme } = useContext(ThemeContext);
   const canvasRef = useRef(null);
+  const isLightRef = useRef(theme !== "dark");
+
+  useEffect(() => {
+    isLightRef.current = theme !== "dark";
+  }, [theme]);
 
   useEffect(() => {
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
@@ -122,11 +127,17 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
     const displayShader = compileShader(
       gl.FRAGMENT_SHADER,
       `precision highp float; precision mediump sampler2D;
-       varying vec2 vUv; uniform sampler2D uTexture;
+       varying vec2 vUv; uniform sampler2D uTexture; uniform float uIsLight;
        void main () {
          vec3 c = texture2D(uTexture, vUv).rgb;
-         float a = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
-         gl_FragColor = vec4(c, a);
+         float intensity = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
+         if (uIsLight > 0.5) {
+           vec3 ink = clamp(c, 0.0, 1.0) * 0.48;
+           float a = clamp(intensity * 0.85, 0.0, 0.72);
+           gl_FragColor = vec4(ink, a);
+         } else {
+           gl_FragColor = vec4(c, intensity);
+         }
        }`,
     );
 
@@ -614,6 +625,10 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       displayProgram.bind();
       gl.uniform1i(displayProgram.uniforms.uTexture, density.first[2]);
+      gl.uniform1f(
+        displayProgram.uniforms.uIsLight,
+        isLightRef.current ? 1.0 : 0.0,
+      );
       blit(null);
 
       rafId = requestAnimationFrame(update);
@@ -641,7 +656,7 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
         height: "100vh",
         pointerEvents: "none",
         zIndex: 9999,
-        opacity: isDark ? 0.85 : 0.45,
+        opacity: isDark ? 0.85 : 0.65,
         mixBlendMode: isDark ? "screen" : "normal",
       }}
     />
