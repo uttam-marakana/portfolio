@@ -66,6 +66,9 @@ export default function Contact() {
       "hire React developer",
       "freelance frontend developer",
       "Shopify storefront consultation",
+      "Shopify app configuration",
+      "Shopify theme rebuild",
+      "Shopify product and collection migration",
     ],
     schema: {
       "@context": "https://schema.org",

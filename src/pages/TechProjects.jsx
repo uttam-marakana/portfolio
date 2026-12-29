@@ -98,7 +98,11 @@ export default function TechProjects() {
       ? [
           "Shopify projects",
           "Shopify Liquid theme development",
+          "Shopify theme rebuild",
           "Shopify storefront customization",
+          "Shopify app configuration",
+          "Shopify product and collection migration",
+          "Shopify catalog management",
           "custom Shopify sections",
           "ecommerce frontend developer",
         ]

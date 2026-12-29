@@ -46,6 +46,9 @@ export default function About() {
       "Shopify developer background",
       "React frontend engineer",
       "Shopify Liquid experience",
+      "Shopify app configuration",
+      "Shopify theme rebuild",
+      "Shopify product and collection management",
       "frontend developer Rajkot",
     ],
     schema: {

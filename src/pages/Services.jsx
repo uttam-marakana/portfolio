@@ -67,6 +67,10 @@ export default function Services() {
     image: "/portfolio.webp",
     keywords: [
       "Shopify theme development",
+      "Shopify theme rebuild",
+      "Shopify app configuration",
+      "Shopify product and collection migration",
+      "Shopify store management",
       "Shopify CRO optimization",
       "ReactJS frontend development",
       "custom Shopify sections",
