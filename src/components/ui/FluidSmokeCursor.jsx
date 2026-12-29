@@ -132,9 +132,10 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
          vec3 c = texture2D(uTexture, vUv).rgb;
          float intensity = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
          if (uIsLight > 0.5) {
-           vec3 ink = clamp(c, 0.0, 1.0) * 0.48;
-           float a = clamp(intensity * 0.85, 0.0, 0.72);
-           gl_FragColor = vec4(ink, a);
+           float minC = min(c.r, min(c.g, c.b));
+           vec3 vivid = clamp((c - minC * 0.8) * 1.25, 0.08, 0.92);
+           float a = clamp(intensity * 0.9, 0.0, 0.78);
+           gl_FragColor = vec4(vivid, a);
          } else {
            gl_FragColor = vec4(c, intensity);
          }
@@ -467,11 +468,14 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
       density.swap();
     }
 
-    const nextSmokeColor = () => [
-      Math.random() + 0.25,
-      Math.random() + 0.25,
-      Math.random() + 0.25,
-    ];
+    const nextSmokeColor = () => {
+      const hue = Math.random() * Math.PI * 2;
+      return [
+        0.55 + 0.45 * Math.sin(hue),
+        0.55 + 0.45 * Math.sin(hue + (Math.PI * 2) / 3),
+        0.55 + 0.45 * Math.sin(hue + (Math.PI * 4) / 3),
+      ];
+    };
 
     const onPointerMove = (e) => {
       moveCount++;
@@ -656,8 +660,8 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
         height: "100vh",
         pointerEvents: "none",
         zIndex: 9999,
-        opacity: isDark ? 0.85 : 0.65,
-        mixBlendMode: isDark ? "screen" : "normal",
+        opacity: isDark ? 0.85 : 0.75,
+        mixBlendMode: isDark ? "screen" : "multiply",
       }}
     />
   );
