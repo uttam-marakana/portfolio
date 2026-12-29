@@ -1,27 +1,19 @@
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
+import { ThemeContext } from "../../context/theme-context";
 
 const DEFAULT_CONFIG = {
   TEXTURE_DOWNSAMPLE: 1,
-  DENSITY_DISSIPATION: 0.98,
-  VELOCITY_DISSIPATION: 0.99,
+  DENSITY_DISSIPATION: 0.975,
+  VELOCITY_DISSIPATION: 0.97,
   PRESSURE_DISSIPATION: 0.8,
   PRESSURE_ITERATIONS: 25,
-  CURL: 35,
+  CURL: 22,
   SPLAT_RADIUS: 0.002,
+  SIM_SPEED: 0.45,
 };
 
-function getThemeMode() {
-  const root = document.documentElement;
-  const attr = root.getAttribute("data-theme");
-  if (attr === "light" || attr === "dark") return attr;
-  if (root.classList.contains("dark")) return "dark";
-  if (root.classList.contains("light")) return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 export default function FluidSmokeCursor({ config: userConfig = {} }) {
+  const { theme } = useContext(ThemeContext);
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -36,10 +28,11 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
 
     const config = { ...DEFAULT_CONFIG, ...userConfig };
     const params = {
-      alpha: false,
+      alpha: true,
       depth: false,
       stencil: false,
       antialias: false,
+      premultipliedAlpha: false,
     };
 
     let gl = canvas.getContext("webgl2", params);
@@ -67,7 +60,7 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
         ? halfFloat.HALF_FLOAT_OES
         : gl.UNSIGNED_BYTE;
 
-    gl.clearColor(0, 0, 0, 1);
+    gl.clearColor(0, 0, 0, 0);
 
     function compileShader(type, source) {
       const shader = gl.createShader(type);
@@ -130,7 +123,11 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
       gl.FRAGMENT_SHADER,
       `precision highp float; precision mediump sampler2D;
        varying vec2 vUv; uniform sampler2D uTexture;
-       void main () { gl_FragColor = texture2D(uTexture, vUv); }`,
+       void main () {
+         vec3 c = texture2D(uTexture, vUv).rgb;
+         float a = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
+         gl_FragColor = vec4(c, a);
+       }`,
     );
 
     const splatShader = compileShader(
@@ -459,14 +456,16 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
       density.swap();
     }
 
+    const nextSmokeColor = () => [
+      Math.random() + 0.25,
+      Math.random() + 0.25,
+      Math.random() + 0.25,
+    ];
+
     const onPointerMove = (e) => {
       moveCount++;
       if (moveCount > 25) {
-        colorArr = [
-          Math.random() + 0.25,
-          Math.random() + 0.25,
-          Math.random() + 0.25,
-        ];
+        colorArr = nextSmokeColor();
         moveCount = 0;
       }
       if (!pointer.hasPos) {
@@ -474,8 +473,8 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
         pointer.y = e.clientY;
         pointer.hasPos = true;
       }
-      pointer.dx = (e.clientX - pointer.x) * 10.0;
-      pointer.dy = (e.clientY - pointer.y) * 10.0;
+      pointer.dx = (e.clientX - pointer.x) * 4.5;
+      pointer.dy = (e.clientY - pointer.y) * 4.5;
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       pointer.color = colorArr;
@@ -483,18 +482,16 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
     };
 
     const onPointerDown = (e) => {
-      const burst = [
-        Math.random() * 2.2 + 0.8,
-        Math.random() * 2.2 + 0.8,
-        Math.random() * 2.2 + 0.8,
-      ];
-      splat(
-        e.clientX,
-        e.clientY,
-        (Math.random() - 0.5) * 600,
-        (Math.random() - 0.5) * 600,
-        burst,
-      );
+      colorArr = nextSmokeColor();
+      const angle = Math.random() * Math.PI * 2;
+      const force = 45;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.hasPos = true;
+      pointer.dx = Math.cos(angle) * force;
+      pointer.dy = Math.sin(angle) * force;
+      pointer.color = colorArr;
+      pointer.moved = true;
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -506,7 +503,7 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
     function update() {
       resizeCanvas();
       const now = Date.now();
-      const dt = Math.min((now - lastTime) / 1000, 0.016);
+      const dt = Math.min((now - lastTime) / 1000, 0.016) * config.SIM_SPEED;
       lastTime = now;
 
       gl.viewport(0, 0, textureWidth, textureHeight);
@@ -631,7 +628,7 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
     };
   }, [userConfig]);
 
-  const isDark = getThemeMode() === "dark";
+  const isDark = theme === "dark";
 
   return (
     <canvas
@@ -643,9 +640,9 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
         width: "100vw",
         height: "100vh",
         pointerEvents: "none",
-        zIndex: -1,
-        opacity: isDark ? 0.85 : 0.22,
-        mixBlendMode: isDark ? "screen" : "multiply",
+        zIndex: 9999,
+        opacity: isDark ? 0.85 : 0.45,
+        mixBlendMode: isDark ? "screen" : "normal",
       }}
     />
   );
