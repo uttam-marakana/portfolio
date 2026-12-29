@@ -7,7 +7,7 @@ export default function Footer() {
   const { personal, site } = content;
 
   return (
-    <footer className="border-t border-(--line-soft) bg-(--surface-0) pt-8 pb-6 md:pt-10">
+    <footer className="border-t border-(--line-soft) bg-(--surface-0)/65 pt-8 pb-6 md:pt-10">
       <div className="page-shell">
         <div className="grid gap-6 pb-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>

@@ -212,7 +212,7 @@ export default function Home() {
       {/* Kinetic Capability Marquee */}
       <div
         aria-label="Core capabilities ticker"
-        className="overflow-hidden border-t border-(--line-soft) bg-(--surface-1) py-3.5"
+        className="overflow-hidden border-t border-(--line-soft) bg-(--surface-1)/65 py-3.5"
       >
         <div className="marquee-track flex items-center gap-10 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.2em] text-(--text-2)">
           {[...marqueeItems, ...marqueeItems].map((item, idx) => (

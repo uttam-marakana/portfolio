@@ -7,9 +7,9 @@ export default function Section({
 }) {
   const surfaceClass =
     surface === "muted"
-      ? "bg-(--surface-1)"
+      ? "bg-(--surface-1)/65"
       : surface === "elevated"
-        ? "bg-(--surface-2)"
+        ? "bg-(--surface-2)/75"
         : "";
 
   return (
