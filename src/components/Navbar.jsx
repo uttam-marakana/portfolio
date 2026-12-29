@@ -32,6 +32,24 @@ export default function Navbar() {
     setSearchOpen(false);
   };
 
+  const navItems = [
+    { to: "/projects", label: "Work", isActive: location.pathname.startsWith("/projects") },
+    { to: "/services", label: "Services", isActive: location.pathname === "/services" },
+    { to: "/about", label: "About", isActive: location.pathname === "/about" },
+    { to: "/resume", label: "Resume", isActive: location.pathname === "/resume" },
+  ];
+
+  const renderThemeToggle = (extraClass = "") => (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) text-(--text-1) ${extraClass}`.trim()}
+      aria-label="Toggle theme"
+    >
+      {theme === "dark" ? <FaSun className="text-sm" /> : <FaMoon className="text-sm" />}
+    </button>
+  );
+
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-(--line-soft) bg-(--surface-0)/90 backdrop-blur-md">
@@ -58,34 +76,16 @@ export default function Navbar() {
             aria-label="Primary"
             className="hidden lg:flex items-center gap-7"
           >
-            <NavLink
-              to="/projects"
-              className="premium-nav-link"
-              data-active={location.pathname.startsWith("/projects")}
-            >
-              Work
-            </NavLink>
-            <NavLink
-              to="/services"
-              className="premium-nav-link"
-              data-active={location.pathname === "/services"}
-            >
-              Services
-            </NavLink>
-            <NavLink
-              to="/about"
-              className="premium-nav-link"
-              data-active={location.pathname === "/about"}
-            >
-              About
-            </NavLink>
-            <NavLink
-              to="/resume"
-              className="premium-nav-link"
-              data-active={location.pathname === "/resume"}
-            >
-              Resume
-            </NavLink>
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className="premium-nav-link"
+                data-active={item.isActive}
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
@@ -100,14 +100,7 @@ export default function Navbar() {
               />
             </label>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) text-(--text-1) hover:border-(--line-strong) hover:bg-(--surface-1)"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? <FaSun className="text-sm" /> : <FaMoon className="text-sm" />}
-            </button>
+            {renderThemeToggle("hover:border-(--line-strong) hover:bg-(--surface-1)")}
 
             <NavLink
               to="/contact"
@@ -118,14 +111,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line-soft) text-(--text-1)"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? <FaSun className="text-sm" /> : <FaMoon className="text-sm" />}
-            </button>
+            {renderThemeToggle()}
 
             <button
               type="button"

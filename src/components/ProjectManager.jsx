@@ -159,24 +159,22 @@ export default function ProjectManager({
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
+  const loadDraft = (nextProject, touched) => {
+    setDraft(nextProject);
+    setListDraft(toListDraft(nextProject));
+    setSlugTouched(touched);
+    setError("");
+    setNotice("");
+  };
+
   useEffect(() => {
     if (activeView === "new") {
-      const fresh = emptyProject();
-      setDraft(fresh);
-      setListDraft(toListDraft(fresh));
-      setSlugTouched(false);
-      setError("");
-      setNotice("");
+      loadDraft(emptyProject(), false);
       return;
     }
 
     if (activeView === "edit" && currentProject) {
-      const cloned = structuredClone(currentProject);
-      setDraft(cloned);
-      setListDraft(toListDraft(cloned));
-      setSlugTouched(true);
-      setError("");
-      setNotice("");
+      loadDraft(structuredClone(currentProject), true);
     }
   }, [activeView, activeProjectId, currentProject]);
 
@@ -219,13 +217,12 @@ export default function ProjectManager({
     }
   };
 
+  const confirmDiscard = () =>
+    !hasUnsavedChanges() ||
+    globalThis.confirm("Discard unsaved project changes?");
+
   const handleBackToList = () => {
-    if (
-      hasUnsavedChanges() &&
-      !globalThis.confirm("Discard unsaved project changes?")
-    ) {
-      return;
-    }
+    if (!confirmDiscard()) return;
     setError("");
     setNotice("");
     navigateTo("/admin/projects", "list", projects[0]?.id ?? "");
@@ -235,36 +232,16 @@ export default function ProjectManager({
     if (mode === "standalone" && selectedId === project.id && !isCreating) {
       return;
     }
-    if (
-      hasUnsavedChanges() &&
-      !globalThis.confirm("Discard unsaved project changes?")
-    ) {
-      return;
-    }
+    if (!confirmDiscard()) return;
 
-    const cloned = structuredClone(project);
-    setDraft(cloned);
-    setListDraft(toListDraft(cloned));
-    setSlugTouched(true);
-    setError("");
-    setNotice("");
+    loadDraft(structuredClone(project), true);
     navigateTo(`/admin/projects/${project.id}/edit`, "edit", project.id);
   };
 
   const beginNewProject = () => {
-    if (
-      hasUnsavedChanges() &&
-      !globalThis.confirm("Discard unsaved project changes?")
-    ) {
-      return;
-    }
+    if (!confirmDiscard()) return;
 
-    const fresh = emptyProject();
-    setDraft(fresh);
-    setListDraft(toListDraft(fresh));
-    setSlugTouched(false);
-    setError("");
-    setNotice("");
+    loadDraft(emptyProject(), false);
     navigateTo("/admin/projects/new", "new", "");
   };
 

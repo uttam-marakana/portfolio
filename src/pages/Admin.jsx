@@ -326,14 +326,20 @@ export default function Admin() {
     };
   }, [projects]);
 
-  const handleSignIn = async (event) => {
-    event.preventDefault();
+  const requireAdminClient = () => {
     setAuthError("");
 
     if (!adminClient) {
       setAuthError("The Supabase client is not available.");
-      return;
+      return false;
     }
+
+    return true;
+  };
+
+  const handleSignIn = async (event) => {
+    event.preventDefault();
+    if (!requireAdminClient()) return;
 
     try {
       const { data, error } = await adminClient.auth.signInWithPassword({
@@ -355,12 +361,7 @@ export default function Admin() {
   };
 
   const handleSignOut = async () => {
-    setAuthError("");
-
-    if (!adminClient) {
-      setAuthError("The Supabase client is not available.");
-      return;
-    }
+    if (!requireAdminClient()) return;
 
     try {
       const { error } = await adminClient.auth.signOut();

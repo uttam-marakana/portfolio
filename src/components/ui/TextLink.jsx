@@ -8,8 +8,20 @@ export default function TextLink({
   external = false,
 }) {
   const baseClass = `group inline-flex items-center gap-2 text-sm font-medium text-(--text-1) hover:text-(--brand-1) ${className}`.trim();
+  const isExternal = Boolean(href || external);
+  const content = (
+    <>
+      <span>{children}</span>
+      <span
+        aria-hidden="true"
+        className="transition-transform duration-200 group-hover:translate-x-1"
+      >
+        {isExternal ? "↗" : "→"}
+      </span>
+    </>
+  );
 
-  if (href || external) {
+  if (isExternal) {
     return (
       <a
         href={href || to}
@@ -17,26 +29,14 @@ export default function TextLink({
         rel="noreferrer"
         className={baseClass}
       >
-        <span>{children}</span>
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-200 group-hover:translate-x-1"
-        >
-          ↗
-        </span>
+        {content}
       </a>
     );
   }
 
   return (
     <Link to={to} className={baseClass}>
-      <span>{children}</span>
-      <span
-        aria-hidden="true"
-        className="transition-transform duration-200 group-hover:translate-x-1"
-      >
-        →
-      </span>
+      {content}
     </Link>
   );
 }

@@ -14,8 +14,8 @@ import { getProjectDetailsPath } from "./lib/site";
 
 const Navbar = lazy(() => import("./components/Navbar"));
 const Footer = lazy(() => import("./components/Footer"));
-const SolarSystemCursor = lazy(
-  () => import("./components/ui/SolarSystemCursor"),
+const FluidSmokeCursor = lazy(
+  () => import("./components/ui/FluidSmokeCursor"),
 );
 
 const Home = lazy(() => import("./pages/Home"));
@@ -63,7 +63,7 @@ function PublicRoute() {
       "
     >
       <Suspense fallback={null}>
-        <SolarSystemCursor />
+        <FluidSmokeCursor />
       </Suspense>
 
       <Suspense fallback={null}>
