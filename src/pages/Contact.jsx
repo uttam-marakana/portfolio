@@ -16,6 +16,11 @@ import { getAbsoluteUrl } from "../lib/site";
 import { useSiteContent } from "../context/siteContent-context";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FIELD_LABEL_CLASS =
+  "mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)";
+const FIELD_INPUT_CLASS =
+  "w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)";
+
 const serviceOptions = ["Shopify", "React", "CRO", "General"];
 const engagementNotes = [
   "Storefront redesigns and Shopify theme customization",
@@ -280,9 +285,7 @@ export default function Contact() {
                 >
                   <div className="grid gap-5 md:grid-cols-2">
                     <label className="block">
-                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                        Your name
-                      </span>
+                      <span className={FIELD_LABEL_CLASS}>Your name</span>
                       <input
                         type="text"
                         name="name"
@@ -290,14 +293,12 @@ export default function Contact() {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Your name"
-                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                        className={FIELD_INPUT_CLASS}
                       />
                     </label>
 
                     <label className="block">
-                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                        Email
-                      </span>
+                      <span className={FIELD_LABEL_CLASS}>Email</span>
                       <input
                         type="email"
                         name="email"
@@ -305,21 +306,19 @@ export default function Contact() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="you@company.com"
-                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                        className={FIELD_INPUT_CLASS}
                       />
                     </label>
                   </div>
 
                   <div className="grid gap-5 md:grid-cols-2">
                     <label className="block">
-                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                        Project type
-                      </span>
+                      <span className={FIELD_LABEL_CLASS}>Project type</span>
                       <select
                         name="projectType"
                         value={formData.projectType}
                         onChange={handleChange}
-                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                        className={FIELD_INPUT_CLASS}
                       >
                         <option value="">Select track (optional)</option>
                         {serviceOptions.map((option) => (
@@ -331,7 +330,7 @@ export default function Contact() {
                     </label>
 
                     <label className="block">
-                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+                      <span className={FIELD_LABEL_CLASS}>
                         Budget (optional)
                       </span>
                       <input
@@ -340,7 +339,7 @@ export default function Contact() {
                         value={formData.budget}
                         onChange={handleChange}
                         placeholder="e.g. $500–$1,500 or Hourly"
-                        className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                        className={FIELD_INPUT_CLASS}
                       />
                     </label>
                   </div>
@@ -361,9 +360,7 @@ export default function Contact() {
                   </div>
 
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
-                      Project details
-                    </span>
+                    <span className={FIELD_LABEL_CLASS}>Project details</span>
                     <textarea
                       name="message"
                       required
@@ -371,7 +368,7 @@ export default function Contact() {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Describe the project, current challenges, and timeline (minimum 20 characters)..."
-                      className="w-full rounded-xl border border-(--line-soft) bg-(--surface-0) px-4 py-2.5 text-sm text-(--text-1) outline-none focus:border-(--brand-1)"
+                      className={FIELD_INPUT_CLASS}
                     />
                   </label>
 

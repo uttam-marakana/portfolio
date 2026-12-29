@@ -20,10 +20,11 @@ const DARK_COLORS = [
 ];
 
 const LIGHT_COLORS = [
-  [0.42, 0.22, 0.78], // deep indigo-violet
-  [0.12, 0.56, 0.74], // slate teal
-  [0.72, 0.26, 0.48], // berry rose
-  [0.24, 0.45, 0.82], // cobalt
+  [0.92, 0.34, 1.28], // luminous orchid-magenta
+  [0.14, 0.86, 1.32], // vibrant aqua-cyan
+  [1.32, 0.44, 0.68], // coral-rose
+  [0.48, 0.42, 1.36], // iris-periwinkle
+  [0.22, 1.08, 0.84], // seafoam-mint
 ];
 
 function readThemeMode() {
@@ -175,8 +176,12 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
          vec3 c = texture2D(uTexture, vUv).rgb;
          float amt = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
          vec3 darkOut = c;
-         vec3 lightTint = clamp(c * 0.65, 0.0, 0.72);
-         vec3 lightOut = mix(vec3(1.0), clamp(vec3(1.0) - lightTint, 0.22, 1.0), amt * 0.55);
+
+         vec3 norm = c / (max(amt, 0.0001));
+         vec3 pigment = mix(vec3(0.45), clamp(norm, 0.0, 1.0), 0.72);
+         float ink = pow(amt, 0.78) * 0.62;
+         vec3 lightOut = mix(vec3(1.0), clamp(vec3(1.0) - pigment * ink, 0.18, 1.0), clamp(amt * 1.15, 0.0, 1.0));
+
          gl_FragColor = vec4(mix(darkOut, lightOut, uLightMode), 1.0);
        }`,
     );
@@ -699,7 +704,7 @@ export default function FluidSmokeCursor({ config: userConfig = {} }) {
         height: "100vh",
         pointerEvents: "none",
         zIndex: -1,
-        opacity: isLight ? 0.45 : 0.85,
+        opacity: isLight ? 0.52 : 0.85,
         mixBlendMode: isLight ? "multiply" : "screen",
       }}
     />
