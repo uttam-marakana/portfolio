@@ -14,8 +14,10 @@ import { getProjectDetailsPath } from "./lib/site";
 
 const Navbar = lazy(() => import("./components/Navbar"));
 const Footer = lazy(() => import("./components/Footer"));
-const FluidSmokeCursor = lazy(
-  () => import("./components/ui/FluidSmokeCursor"),
+const FluidSmokeCursor = lazy(() =>
+  import("./components/ui/FluidSmokeCursor").catch(() => ({
+    default: () => null,
+  })),
 );
 
 const Home = lazy(() => import("./pages/Home"));
