@@ -83,6 +83,7 @@ export default function TechProjects() {
   );
 
   const isShopify = tech === "shopify";
+  const isKnownTech = tech === "shopify" || tech === "react";
   const pageTitle = isShopify ? "Shopify Projects" : "React Projects";
   const pageDescription = isShopify
     ? "Storefront implementations, Liquid and theme customization, custom sections and blocks, metafields, and conversion-aware Shopify UX."
@@ -93,6 +94,7 @@ export default function TechProjects() {
     title: pageTitle,
     description: pageDescription,
     path: `/projects/${tech}`,
+    noIndex: !isKnownTech,
     image: isShopify ? "/shopify-banner.webp" : "/reactjs-banner.webp",
     keywords: isShopify
       ? [

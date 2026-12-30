@@ -5,6 +5,15 @@ import tailwindcss from "@tailwindcss/vite";
 import projectsData from "./src/data/projectsData.js";
 import { getProjectDetailsPath } from "./src/lib/site.js";
 
+function escapeXml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
 function generateSeoFiles(siteUrl) {
   const staticRoutes = ["/", "/about", "/services", "/resume", "/projects", "/contact"];
   const techRoutes = [...new Set(projectsData.map((project) => `/projects/${project.tech}`))];
@@ -29,7 +38,11 @@ function generateSeoFiles(siteUrl) {
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
-  .map((route) => `  <url><loc>${normalizedSiteUrl}${route}</loc></url>`)
+  .map((route) => {
+    const priority = route === "/" ? "1.0" : staticRoutes.includes(route) ? "0.8" : "0.7";
+    const changefreq = route === "/" || route === "/projects" ? "weekly" : "monthly";
+    return `  <url><loc>${escapeXml(`${normalizedSiteUrl}${route}`)}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  })
   .join("\n")}
 </urlset>
 `;

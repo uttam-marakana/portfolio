@@ -47,21 +47,30 @@ export default function usePageSeo({
   useEffect(() => {
     const canonicalUrl = getAbsoluteUrl(path);
     const imageUrl = getAbsoluteUrl(image);
-    const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+    const fullTitle = title.includes("Uttam Marakana")
+      ? title
+      : `${title} | Uttam Marakana`;
     const robotsValue = noIndex ? "noindex, nofollow" : "index, follow";
 
     document.title = fullTitle;
 
     upsertMeta("name", "description", description);
-    upsertMeta("name", "keywords", keywordsContent);
     upsertMeta("name", "robots", robotsValue);
-    upsertMeta("name", "theme-color", "#0f172a");
+
+    const existingKeywords = document.head.querySelector('meta[name="keywords"]');
+    if (keywordsContent) {
+      upsertMeta("name", "keywords", keywordsContent);
+    } else if (existingKeywords) {
+      existingKeywords.remove();
+    }
 
     upsertMeta("property", "og:title", fullTitle);
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:type", type);
+    upsertMeta("property", "og:locale", "en_US");
     upsertMeta("property", "og:url", canonicalUrl);
     upsertMeta("property", "og:image", imageUrl);
+    upsertMeta("property", "og:image:alt", fullTitle);
     upsertMeta("property", "og:site_name", SITE_NAME);
 
     upsertMeta("name", "twitter:card", "summary_large_image");
