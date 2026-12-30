@@ -100,19 +100,102 @@ export default function ThreeOrbit({ projects = [] }) {
     archGroup.add(ringMesh);
     scene.add(archGroup);
 
-    // Group 2: Storefront Knot (TorusKnot + Orbiting Accent Ring)
-    const knotGroup = new THREE.Group();
-    const knotGeo = new THREE.TorusKnotGeometry(1.02, 0.28, 96, 14);
-    const knotMat = new THREE.MeshBasicMaterial({
-      color: secondaryHex,
-      wireframe: true,
+    // Group 2: Double DNA Helix (Twin Strands + Base-Pair Rungs + Nodes)
+    const dnaGroup = new THREE.Group();
+    const pairCount = 22;
+    const helixHeight = 3.2;
+    const helixRadius = 0.78;
+    const helixTurns = Math.PI * 3.2;
+
+    const strandAPoints = [];
+    const strandBPoints = [];
+    const rungPositions = new Float32Array(pairCount * 6);
+
+    const nodeGeo = new THREE.SphereGeometry(0.068, 12, 12);
+    const nodeAMat = new THREE.MeshBasicMaterial({
+      color: primaryHex,
       transparent: true,
-      opacity: dark ? 0.68 : 0.55,
+      opacity: dark ? 0.92 : 0.85,
     });
-    const knotMesh = new THREE.Mesh(knotGeo, knotMat);
-    knotGroup.add(knotMesh);
-    knotGroup.visible = modeRef.current === "commerce";
-    scene.add(knotGroup);
+    const nodeBMat = new THREE.MeshBasicMaterial({
+      color: secondaryHex,
+      transparent: true,
+      opacity: dark ? 0.92 : 0.85,
+    });
+
+    for (let i = 0; i < pairCount; i += 1) {
+      const t = i / (pairCount - 1);
+      const y = (t - 0.5) * helixHeight;
+      const angle = t * helixTurns;
+
+      const xA = Math.cos(angle) * helixRadius;
+      const zA = Math.sin(angle) * helixRadius;
+      const xB = -xA;
+      const zB = -zA;
+
+      strandAPoints.push(new THREE.Vector3(xA, y, zA));
+      strandBPoints.push(new THREE.Vector3(xB, y, zB));
+
+      const offset = i * 6;
+      rungPositions[offset] = xA;
+      rungPositions[offset + 1] = y;
+      rungPositions[offset + 2] = zA;
+      rungPositions[offset + 3] = xB;
+      rungPositions[offset + 4] = y;
+      rungPositions[offset + 5] = zB;
+
+      const nodeA = new THREE.Mesh(nodeGeo, nodeAMat);
+      nodeA.position.set(xA, y, zA);
+      dnaGroup.add(nodeA);
+
+      const nodeB = new THREE.Mesh(nodeGeo, nodeBMat);
+      nodeB.position.set(xB, y, zB);
+      dnaGroup.add(nodeB);
+    }
+
+    const strandAGeo = new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(strandAPoints),
+      96,
+      0.022,
+      8,
+      false,
+    );
+    const strandAMat = new THREE.MeshBasicMaterial({
+      color: primaryHex,
+      transparent: true,
+      opacity: dark ? 0.72 : 0.62,
+    });
+    dnaGroup.add(new THREE.Mesh(strandAGeo, strandAMat));
+
+    const strandBGeo = new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(strandBPoints),
+      96,
+      0.022,
+      8,
+      false,
+    );
+    const strandBMat = new THREE.MeshBasicMaterial({
+      color: secondaryHex,
+      transparent: true,
+      opacity: dark ? 0.72 : 0.62,
+    });
+    dnaGroup.add(new THREE.Mesh(strandBGeo, strandBMat));
+
+    const rungGeo = new THREE.BufferGeometry();
+    rungGeo.setAttribute(
+      "position",
+      new THREE.BufferAttribute(rungPositions, 3),
+    );
+    const rungMat = new THREE.LineBasicMaterial({
+      color: neutralHex,
+      transparent: true,
+      opacity: dark ? 0.42 : 0.36,
+    });
+    dnaGroup.add(new THREE.LineSegments(rungGeo, rungMat));
+
+    dnaGroup.rotation.z = 0.28;
+    dnaGroup.visible = modeRef.current === "commerce";
+    scene.add(dnaGroup);
 
     // Group 3: Node Field (3D Spherical Particle Constellation)
     const particleCount = 180;
@@ -182,7 +265,7 @@ export default function ThreeOrbit({ projects = [] }) {
     const animate = () => {
       const currentMode = modeRef.current;
       archGroup.visible = currentMode === "architecture";
-      knotGroup.visible = currentMode === "commerce";
+      dnaGroup.visible = currentMode === "commerce";
       particles.visible =
         currentMode === "constellation" || currentMode === "architecture";
 
@@ -195,8 +278,8 @@ export default function ThreeOrbit({ projects = [] }) {
         innerMesh.rotation.y -= 0.01;
         ringMesh.rotation.z += 0.004;
 
-        knotGroup.rotation.y += 0.006;
-        knotGroup.rotation.x += (targetY * 0.45 - knotGroup.rotation.x) * 0.04;
+        dnaGroup.rotation.y += 0.008;
+        dnaGroup.rotation.x += (targetY * 0.35 - dnaGroup.rotation.x) * 0.04;
 
         particles.rotation.y +=
           currentMode === "constellation" ? 0.004 : -0.0012;
@@ -229,8 +312,15 @@ export default function ThreeOrbit({ projects = [] }) {
       innerMat.dispose();
       ringGeo.dispose();
       ringMat.dispose();
-      knotGeo.dispose();
-      knotMat.dispose();
+      strandAGeo.dispose();
+      strandAMat.dispose();
+      strandBGeo.dispose();
+      strandBMat.dispose();
+      rungGeo.dispose();
+      rungMat.dispose();
+      nodeGeo.dispose();
+      nodeAMat.dispose();
+      nodeBMat.dispose();
       particleGeo.dispose();
       particleMat.dispose();
       renderer.dispose();
