@@ -36,7 +36,9 @@ export default function ThreeOrbit({ projects = [] }) {
     const mount = mountRef.current;
     if (!mount) return undefined;
 
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const reduceMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    );
     reducedMotionRef.current = Boolean(reduceMotion?.matches);
     const handleMotionPreference = (event) => {
       reducedMotionRef.current = event.matches;
@@ -161,8 +163,12 @@ export default function ThreeOrbit({ projects = [] }) {
     const handlePointerMove = (event) => {
       const bounds = mount.getBoundingClientRect();
       pointer.current = {
-        x: ((event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5) * 1.4,
-        y: ((event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5) * 1.1,
+        x:
+          ((event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5) *
+          1.4,
+        y:
+          ((event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5) *
+          1.1,
       };
     };
     const handlePointerLeave = () => {
@@ -177,7 +183,8 @@ export default function ThreeOrbit({ projects = [] }) {
       const currentMode = modeRef.current;
       archGroup.visible = currentMode === "architecture";
       knotGroup.visible = currentMode === "commerce";
-      particles.visible = currentMode === "constellation" || currentMode === "architecture";
+      particles.visible =
+        currentMode === "constellation" || currentMode === "architecture";
 
       if (!reducedMotionRef.current) {
         const targetX = pointer.current.x;
@@ -191,7 +198,8 @@ export default function ThreeOrbit({ projects = [] }) {
         knotGroup.rotation.y += 0.006;
         knotGroup.rotation.x += (targetY * 0.45 - knotGroup.rotation.x) * 0.04;
 
-        particles.rotation.y += currentMode === "constellation" ? 0.004 : -0.0012;
+        particles.rotation.y +=
+          currentMode === "constellation" ? 0.004 : -0.0012;
         particles.rotation.x += (targetY * 0.3 - particles.rotation.x) * 0.03;
 
         camera.position.x += (targetX * 0.45 - camera.position.x) * 0.04;
@@ -243,7 +251,7 @@ export default function ThreeOrbit({ projects = [] }) {
                 key={mode.id}
                 type="button"
                 onClick={() => setActiveMode(mode.id)}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:px-4 ${
+                className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:px-4 ${
                   isActive
                     ? "text-(--surface-0)"
                     : "border border-(--line-soft) text-(--text-2) hover:text-(--text-1)"
