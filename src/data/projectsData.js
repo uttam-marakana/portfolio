@@ -950,8 +950,7 @@ const projectsData = [
         image:
           "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/02_Swashine_Glowbox_Collection.webp",
         alt: "Swashine Glowbox collection page",
-        caption:
-          "Collection page for browsing available LED glowbox products.",
+        caption: "Collection page for browsing available LED glowbox products.",
       },
       {
         image:
@@ -990,19 +989,22 @@ const projectsData = [
         image:
           "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/08_Swashine_Glowbox_About_Us.webp",
         alt: "Swashine Glowbox about us page",
-        caption: "About page presenting the brand and Swastik Industries context.",
+        caption:
+          "About page presenting the brand and Swastik Industries context.",
       },
       {
         image:
           "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/09_Swashine_Glowbox_Product_Gallery.webp",
         alt: "Swashine Glowbox product gallery",
-        caption: "Product gallery showcasing the glowbox range and applications.",
+        caption:
+          "Product gallery showcasing the glowbox range and applications.",
       },
       {
         image:
           "/assets/images/projectGalleries/ReactJS/ReactJs-Website/SwashineGlowbox/10_Swashine_Glowbox_Reviews.webp",
         alt: "Swashine Glowbox reviews page",
-        caption: "Reviews section presenting customer feedback and trust signals.",
+        caption:
+          "Reviews section presenting customer feedback and trust signals.",
       },
       {
         image:
@@ -1314,76 +1316,139 @@ const projectsData = [
   },
 
   {
-    id: "tradeos-dashboard",
+    id: "mark-intelligence",
     tech: "react",
     featured: false,
-    title: "TradeOS Dashboard",
+    title: "Mark Intelligence",
     sector: "Trading / Analytics Platform",
-    role: "React execution intelligence dashboard",
-    timeline: "Decision-control dashboard build",
-
+    role: "Full-stack React trading intelligence & execution dashboard",
+    timeline: "Market intelligence & decision-control platform build",
     shortDescription:
-      "A trading decision-control system focused on discipline, pre-trade validation, risk enforcement, and behavioral analytics.",
-
+      "An end-to-end market intelligence, strategy backtesting, option positioning, AI copilot, and paper trading workspace built for Indian derivatives.",
     overview:
-      "TradeOS is a React dashboard designed as an execution intelligence system for traders, combining immutable trade logs, pre-trade analysis, enforcement rules, scoring, and performance analytics in one operator-facing interface.",
-
+      "Mark Intelligence (Market OS) is a React and Supabase-powered trading command center designed for Indian equity and derivatives traders. It combines live Upstox market feeds, an options chain matrix, strategy backtesting with modeled costs, an AI decision-support copilot, risk enforcement, and a structured trade journal inside one unified dark-mode workspace.",
     problem:
-      "Most trading interfaces stop at charting or logging. The harder problem is preventing emotional entries, enforcing session rules, and giving traders a clearer operating system before they commit to a trade.",
-
+      "Most retail trading setups split charting, option chain analysis, backtesting, news, and journaling across disconnected tabs—making it harder to validate a thesis, track rule adherence, and avoid emotional entries.",
     solution:
-      "I structured the product around React components, reusable calculation utilities, session stores, and dedicated enforcement engines for risk, discipline, execution validation, analytics, and behavior warnings. The system evaluates trades before execution instead of only reporting after the fact.",
-
+      "I built a modular workspace covering 12+ dedicated views: real-time Markets, Option Chain matrix, Strategy Backtest Lab (with slippage and brokerage modeling), AI Trading Copilot (powered by Gemini and explicitly blocked from executing live trades), a Trade Thesis builder with live R:R math, Historical Analytics, Portfolio & Risk stress testing, and a strict Paper Broker gateway.",
     impact:
-      "The result feels closer to a serious trading control layer than a generic dashboard demo, showing stronger product thinking around discipline, decision support, and measurable execution quality.",
-
-    image: "/assets/images/projects/tradeos.webp",
-
-    // github: "uttam-marakana/trading-dashboard",
-
-    preview: "",
-
+      "Delivers a cohesive, process-first trading operating system that prioritizes evidence-based setups, disciplined risk boundaries, and repeatable execution over raw chart watching.",
+    image:
+      "/assets/images/projects/ReactJS/Mark_Intelligence/00_Mark_Intelligence_Project_Banner_Card.webp",
+    gallery: [
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/01_Mark_Intelligence_Markets_Dashboard.webp",
+        alt: "Markets Intelligence Dashboard",
+        caption:
+          "Markets command center with live index KPIs, price structure indicators, and nearest 8 strikes positioning.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/02_Mark_Intelligence_NIFTY_Market_View.webp",
+        alt: "NIFTY Live Chart and Paper Order Panel",
+        caption:
+          "Interactive NIFTY 15m candlestick chart with EMA/pattern overlays and a safe paper-trading order ticket.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/03_Mark_Intelligence_Backtest_Lab.webp",
+        alt: "Strategy Backtest Lab",
+        caption:
+          "Historical strategy replay with modeled slippage/brokerage, equity curve, drawdown, and trade-by-trade logs.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/04_Mark_Intelligence_Option_Chain_Matrix.webp",
+        alt: "Derivatives Option Chain Matrix",
+        caption:
+          "Full option chain matrix displaying strikes, premiums, Open Interest (OI), IV skew, and Greeks.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/05_Mark_Intelligence_Trading_Copilot.webp",
+        alt: "AI Trading Copilot",
+        caption:
+          "Evidence-bound AI decision-support assistant outlining bullish, bearish, and neutral scenarios without trade execution access.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/06_Mark_Intelligence_Historical_Analytics.webp",
+        alt: "Historical Performance Analytics",
+        caption:
+          "Equity curve, drawdown chart, setup performance breakdown, and behavioral decision-pattern tracking.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/07_Mark_Intelligence_Decision_Analyzer.webp",
+        alt: "Decision Engine Analyzer",
+        caption:
+          "Scenario engine combining market regime, technical score, PCR, and support/resistance zones into a trade thesis.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/08_Mark_Intelligence_Trade_Thesis_Builder.webp",
+        alt: "Trade Thesis Builder Modal",
+        caption:
+          "Structured trade planner for Indices and Stocks with automated lot sizing, risk, reward, R:R, and quality score calculation.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/09_Mark_Intelligence_Broker_Connection.webp",
+        alt: "Broker Connection and Safety Controls",
+        caption:
+          "Upstox API synchronization and paper-mode execution gateway with live order submission explicitly disabled.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/10_Mark_Intelligence_Portfolio_Risk.webp",
+        alt: "Portfolio and Risk Intelligence",
+        caption:
+          "Exposure monitoring, net portfolio Greeks (Delta, Gamma, Theta, Vega), and modeled scenario stress tests.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/11_Mark_Intelligence_Market_Context_Derivatives.webp",
+        alt: "Market Context Derivatives View",
+        caption:
+          "Strike-level Call/Put OI buildup, PCR, and Max Pain context integrated directly beneath live market views.",
+      },
+      {
+        src: "/assets/images/projects/ReactJS/Mark_Intelligence/12_Mark_Intelligence_Workspace_Settings.webp",
+        alt: "Workspace Settings and Diagnostics",
+        caption:
+          "Centralized risk preferences, default analysis parameters, notification rules, and backend health diagnostics.",
+      },
+    ],
+    github: "https://github.com/uttam-marakana/market-intelligence-dashboard",
+    preview: "https://market-intelligence-dashboard-dun.vercel.app",
     stack: [
       "React",
+      "TypeScript",
+      "Tailwind CSS",
       "Vite",
-      "Bootstrap",
-      "Formik",
-      "Recharts",
-      "LocalStorage",
-      "Day.js",
+      "Supabase",
+      "Upstox API",
+      "Gemini AI",
+      "Python",
     ],
-
     services: [
-      "Execution dashboard UI",
-      "Risk and discipline rule modeling",
-      "Analytics and charting surfaces",
-      "Decision-support workflow design",
+      "Trading terminal UI/UX architecture",
+      "Live market & option chain integration",
+      "Strategy backtesting & cost modeling",
+      "AI decision-support & risk workflow design",
     ],
-
     constraints: [
-      "The interface had to support fast trading decisions without turning into visual noise",
-      "Validation, scorecards, and analytics needed to work together instead of as disconnected widgets",
-      "The product needed to feel like an operating system for discipline, not just a trade logger",
+      "Present dense derivatives, backtest, and charting data cleanly without visual clutter",
+      "Enforce strict execution safety boundaries so AI and analytics services cannot trigger live broker orders",
+      "Maintain consistent risk calculations across paper trading, thesis planning, and portfolio views",
     ],
-
     process: [
-      "Designed the app around pre-trade evaluation rather than only post-trade reporting",
-      "Split business logic into risk, execution, behavior, and discipline engines for clearer reasoning",
-      "Used charts, summaries, and warnings to keep the interface readable under data-heavy conditions",
-      "Structured state and persistence so the workflow stayed practical for repeat trading sessions",
+      "Architected a unified dark-mode workspace spanning Markets, Option Chain, Backtest Lab, Analyzer, Copilot, Journal, and Risk modules",
+      "Integrated Upstox API market data alongside a local paper-trading adapter and Supabase persistence layer",
+      "Built an automated backtest engine accounting for slippage, brokerage per order, risk-per-trade, and lot sizing",
+      "Added an evidence-bound AI Copilot and structured Trade Thesis modal to standardize pre-trade validation",
     ],
-
     results: [
-      "A more distinctive product concept than a generic admin-style dashboard",
-      "Clearer evidence of complex domain modeling inside a React frontend",
-      "A trading interface that emphasizes decision quality, rule enforcement, and operator discipline",
+      "A complete 12-module trading intelligence platform deployed on Vercel with live data polling and demo-mode fallback",
+      "Clear demonstration of full-stack domain modeling across fintech UI, derivatives math, and AI integration",
+      "Safe, process-oriented workflow that separates market analysis and simulation from live order execution",
     ],
-
     highlights: [
-      "Pre-trade intelligence with risk, R:R, net PnL, and break-even preview",
-      "Execution engine that can block invalid or high-risk trades before entry",
-      "Discipline system with daily trade caps, loss limits, and session lock rules",
-      "Behavioral analytics for overtrading, expectancy drift, and repeated mistakes",
+      "Live Upstox market pulse, candlestick charts with EMA/pattern overlays, and full Option Chain matrix",
+      "Backtest Lab featuring modeled slippage/brokerage, equity curves, max drawdown, and 200+ trade replay logs",
+      "Evidence-bound AI Trading Copilot (Gemini) restricted from live order execution",
+      "Structured Trade Thesis builder for Indices & Stocks with automated lot math and live R:R previews",
+      "Dedicated Paper Broker gateway with server-side execution locks and Portfolio Greeks stress testing",
     ],
   },
 
