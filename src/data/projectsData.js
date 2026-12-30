@@ -875,7 +875,6 @@ const projectsData = [
     impact:
       "The implementation provides a structured product showcase and enquiry workflow, with a dedicated administrative interface and SEO support. Measured sales growth, traffic improvements, and conversion results have not been established from the available source code.",
     image: "/assets/images/projects/swashine_glowbox.png",
-    github: "uttam-marakana/swashine-glowbox",
     preview: "https://swashine.com/",
     stack: [
       "React 18",
