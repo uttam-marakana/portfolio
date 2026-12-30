@@ -334,7 +334,7 @@ export default function ThreeOrbit({ projects = [] }) {
                     {selectedProject.timeline}
                   </span>
                 </div>
-                <h3 className="mt-3 font-(--font-display) text-2xl font-semibold text-(--text-1)">
+                <h3 className="mt-3 font-(--font-display) text-2xl text-(--text-1)">
                   {selectedProject.title}
                 </h3>
                 <p className="mt-1.5 text-sm font-medium text-(--brand-1)">
