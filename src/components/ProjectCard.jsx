@@ -14,7 +14,7 @@ export default function ProjectCard({ project }) {
         data-cursor="view"
         className="group block h-full"
       >
-        <article className="flex h-full flex-col border-b border-(--line-soft) pb-6">
+        <article className="flex h-full min-w-0 flex-col border-b border-(--line-soft) pb-6">
           <div className="project-media-stage aspect-16/10 overflow-hidden bg-(--surface-1)">
             <ProjectImage
               src={project.image}
@@ -26,9 +26,9 @@ export default function ProjectCard({ project }) {
           </div>
 
           <div className="mt-4 flex flex-1 flex-col">
-            <div className="flex items-center justify-between gap-4 text-xs uppercase tracking-[0.16em] text-(--text-2)">
-              <span>{project.sector}</span>
-              <span className="inline-flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs uppercase tracking-[0.16em] text-(--text-2)">
+              <span className="min-w-0 truncate">{project.sector}</span>
+              <span className="inline-flex shrink-0 items-center gap-2">
                 <span className="text-(--brand-1)">{project.tech}</span>
                 {project.github && !loading && !error && (
                   <span>
@@ -38,13 +38,13 @@ export default function ProjectCard({ project }) {
               </span>
             </div>
 
-            <div className="mt-2 flex items-start justify-between gap-4">
-              <h3 className="font-(--font-display) text-2xl font-semibold leading-snug text-(--text-1) transition-colors group-hover:text-(--brand-1)">
+            <div className="mt-2 flex items-start justify-between gap-3">
+              <h3 className="min-w-0 font-(--font-display) text-2xl font-semibold leading-snug text-(--text-1) break-words transition-colors group-hover:text-(--brand-1)">
                 {project.title}
               </h3>
               <span
                 aria-hidden="true"
-                className="mt-1 text-xl text-(--text-2) transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-(--brand-1)"
+                className="mt-1 shrink-0 text-xl text-(--text-2) transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-(--brand-1)"
               >
                 ↗
               </span>
@@ -69,9 +69,9 @@ export default function ProjectCard({ project }) {
               ))}
             </div>
 
-            <div className="mt-auto flex items-center justify-between gap-4 pt-4 text-xs text-(--text-2)">
-              <span>{project.timeline}</span>
-              <span className="font-medium text-(--text-1) transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-(--brand-1)">
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-4 text-xs text-(--text-2)">
+              <span className="min-w-0">{project.timeline}</span>
+              <span className="shrink-0 font-medium text-(--text-1) transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-(--brand-1)">
                 View case study →
               </span>
             </div>

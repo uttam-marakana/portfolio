@@ -71,7 +71,7 @@ export default function About() {
 
           <div className="mt-5 grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
             <Reveal y={16}>
-              <ScrollParallax offset={12} className="rounded-2xl border border-(--line-soft) bg-(--surface-1)">
+              <ScrollParallax offset={12} className="overflow-hidden rounded-2xl border border-(--line-soft) bg-(--surface-1)">
                 <img
                   src={site.profileImage}
                   alt={`${site.name} portrait`}
@@ -272,7 +272,7 @@ export default function About() {
                 Review the full CV or send a direct message.
               </p>
             </div>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
               <TextLink to="/resume">View Resume</TextLink>
               <TextLink to="/contact">Contact</TextLink>
             </div>

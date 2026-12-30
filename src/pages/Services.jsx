@@ -163,9 +163,9 @@ export default function Services() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <div>
+                    <div className="min-w-0">
                       <span className="eyebrow">{service.eyebrow}</span>
-                      <h3 className="mt-2 font-(--font-display) text-2xl font-semibold">
+                      <h3 className="mt-2 font-(--font-display) text-2xl font-semibold break-words">
                         {service.title}
                       </h3>
                       <p className="mt-3 text-sm leading-6 text-(--text-2) md:text-base">
@@ -173,11 +173,11 @@ export default function Services() {
                       </p>
                     </div>
 
-                    <ul className="grid gap-2.5 sm:grid-cols-2">
+                    <ul className="grid min-w-0 gap-2.5 sm:grid-cols-2">
                       {service.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="rounded-xl border border-(--line-soft) bg-(--surface-2) p-3.5 text-sm leading-6 text-(--text-1) transition-colors hover:border-(--line-strong)"
+                          className="min-w-0 rounded-xl border border-(--line-soft) bg-(--surface-2) p-3.5 text-sm leading-6 text-(--text-1) break-words transition-colors hover:border-(--line-strong)"
                         >
                           {item}
                         </li>
@@ -309,8 +309,8 @@ export default function Services() {
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                       className="flex w-full items-center justify-between gap-4 text-left font-medium text-(--text-1)"
                     >
-                      <span>{faq.q}</span>
-                      <span className="text-lg text-(--brand-1)">
+                      <span className="min-w-0 break-words">{faq.q}</span>
+                      <span className="shrink-0 text-lg text-(--brand-1)">
                         {isOpen ? "−" : "+"}
                       </span>
                     </button>

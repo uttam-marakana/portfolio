@@ -164,7 +164,7 @@ export default function Home() {
             </div>
 
             <Reveal delay={0.14} y={20} className="lg:justify-self-end lg:w-full lg:max-w-xs">
-              <ScrollParallax offset={12} className="rounded-2xl border border-(--line-soft) bg-(--surface-1)">
+              <ScrollParallax offset={12} className="overflow-hidden rounded-2xl border border-(--line-soft) bg-(--surface-1)">
                 <img
                   src={site.profileImage}
                   alt={`${site.name} portrait`}
@@ -174,9 +174,9 @@ export default function Home() {
                   className="aspect-4/5 w-full object-cover"
                 />
               </ScrollParallax>
-              <div className="mt-3 flex items-center justify-between border-t border-(--line-soft) pt-2.5 text-xs uppercase tracking-[0.14em] text-(--text-2)">
-                <span>{personal.role}</span>
-                <span>{personal.location}</span>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-(--line-soft) pt-2.5 text-xs uppercase tracking-[0.14em] text-(--text-2)">
+                <span className="min-w-0">{personal.role}</span>
+                <span className="shrink-0">{personal.location}</span>
               </div>
             </Reveal>
           </div>

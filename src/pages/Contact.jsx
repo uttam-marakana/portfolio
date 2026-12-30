@@ -200,8 +200,8 @@ export default function Contact() {
         <Container>
           <BackButton fallback="/" />
 
-          <div className="mt-5 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="space-y-8">
+          <div className="mt-5 grid min-w-0 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="min-w-0 space-y-8">
               <div>
                 <Reveal y={10}>
                   <span className="eyebrow">Contact</span>
@@ -221,11 +221,11 @@ export default function Contact() {
               </div>
 
               <div className="grid gap-5 border-t border-(--line-soft) pt-5 sm:grid-cols-2 lg:grid-cols-1">
-                <div>
+                <div className="min-w-0">
                   <p className="metric-label">Direct email</p>
                   <a
                     href={`mailto:${personal.email}`}
-                    className="mt-1.5 block text-lg font-medium text-(--text-1) hover:text-(--brand-1)"
+                    className="mt-1.5 block break-words text-lg font-medium text-(--text-1) hover:text-(--brand-1)"
                   >
                     {personal.email}
                   </a>
@@ -269,8 +269,8 @@ export default function Contact() {
               </div>
             </div>
 
-            <Reveal delay={0.08} y={16}>
-              <div className="rounded-2xl border border-(--line-soft) bg-(--surface-2) p-6 md:p-8">
+            <Reveal delay={0.08} y={16} className="min-w-0">
+              <div className="rounded-2xl border border-(--line-soft) bg-(--surface-2) p-5 sm:p-6 md:p-8">
                 <span className="eyebrow">Project brief</span>
                 <h2 className="section-title mt-3">Send the details</h2>
                 <p className="mt-2.5 text-sm leading-6 text-(--text-2)">

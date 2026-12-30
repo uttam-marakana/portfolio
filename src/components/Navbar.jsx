@@ -53,7 +53,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-(--line-soft) bg-(--surface-0)/90 backdrop-blur-md">
-        <div className="page-shell flex h-16 items-center justify-between gap-4 md:h-18">
+        <div className="page-shell flex h-16 items-center justify-between gap-2 sm:gap-4 md:h-18">
           <NavLink to="/" className="flex items-center gap-3 min-w-0">
             <img
               className="h-9 w-9 rounded-lg border border-(--line-soft) bg-(--surface-2) p-1.5 object-contain"
