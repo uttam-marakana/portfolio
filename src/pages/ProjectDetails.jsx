@@ -173,8 +173,8 @@ export default function ProjectDetails() {
         <Container>
           <BackButton fallback="/projects" />
 
-          <div className="mt-5 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
+          <div className="mt-5 grid min-w-0 gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div className="min-w-0">
               <Reveal y={10}>
                 <span className="eyebrow">{project.tech} case study</span>
               </Reveal>
@@ -184,7 +184,7 @@ export default function ProjectDetails() {
                 </h1>
               </MaskReveal>
               <Reveal delay={0.12} y={12}>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-(--text-2) md:text-lg">
+                <p className="mt-4 max-w-2xl text-base leading-7 text-(--text-2) break-words md:text-lg">
                   {project.overview}
                 </p>
               </Reveal>
@@ -230,28 +230,28 @@ export default function ProjectDetails() {
             </Reveal>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="metric-card">
+          <div className="mt-8 grid min-w-0 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="metric-card min-w-0">
               <p className="metric-label">Role</p>
-              <p className="mt-1.5 text-sm font-medium text-(--text-1)">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1) break-words">
                 {project.role}
               </p>
             </div>
-            <div className="metric-card">
+            <div className="metric-card min-w-0">
               <p className="metric-label">Sector</p>
-              <p className="mt-1.5 text-sm font-medium text-(--text-1)">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1) break-words">
                 {project.sector}
               </p>
             </div>
-            <div className="metric-card">
+            <div className="metric-card min-w-0">
               <p className="metric-label">Timeline</p>
-              <p className="mt-1.5 text-sm font-medium text-(--text-1)">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1) break-words">
                 {project.timeline}
               </p>
             </div>
-            <div className="metric-card">
+            <div className="metric-card min-w-0">
               <p className="metric-label">Stack</p>
-              <p className="mt-1.5 text-sm text-(--text-1)">
+              <p className="mt-1.5 text-sm text-(--text-1) break-words">
                 {(project.stack ?? []).slice(0, 4).join(" · ")}
               </p>
             </div>
@@ -276,8 +276,8 @@ export default function ProjectDetails() {
 
       {/* Main Content + Optional TOC */}
       <Container className="pb-10">
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="space-y-8">
+        <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="min-w-0 space-y-8">
             {/* Gallery */}
             {galleryItems.length > 0 && (
               <section id="gallery" className="scroll-mt-24">
@@ -296,8 +296,8 @@ export default function ProjectDetails() {
                       className="project-media-image"
                     />
                   </div>
-                  <div className="flex flex-col gap-3 border-t border-(--line-soft) p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-sm leading-6 text-(--text-2)">
+                  <div className="flex min-w-0 flex-col gap-3 border-t border-(--line-soft) p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="min-w-0 text-sm leading-6 text-(--text-2) break-words">
                       {galleryItems[activeGalleryIndex]?.caption}
                     </p>
                     {galleryItems.length > 1 && (
@@ -379,23 +379,23 @@ export default function ProjectDetails() {
               id="challenge"
               className="scroll-mt-24 border-t border-(--line-soft) pt-8"
             >
-              <div className="grid gap-8 md:grid-cols-2">
-                <div>
+              <div className="grid min-w-0 gap-8 md:grid-cols-2">
+                <div className="min-w-0">
                   <span className="eyebrow">Problem</span>
                   <h2 className="section-title mt-3">What needed to improve</h2>
-                  <p className="mt-3 text-sm leading-7 text-(--text-2) md:text-base">
+                  <p className="mt-3 text-sm leading-7 text-(--text-2) break-words md:text-base">
                     {project.problem}
                   </p>
                 </div>
 
                 {project.constraints?.length > 0 && (
-                  <div>
+                  <div className="min-w-0">
                     <span className="eyebrow">Constraints & Objectives</span>
                     <ul className="mt-4 space-y-2.5 border-t border-(--line-soft) pt-3 text-sm leading-6 text-(--text-2)">
                       {project.constraints.map((item) => (
-                        <li key={item} className="flex gap-2.5">
-                          <span className="text-(--brand-1)">—</span>
-                          <span>{item}</span>
+                        <li key={item} className="flex min-w-0 gap-2.5">
+                          <span className="shrink-0 text-(--brand-1)">—</span>
+                          <span className="min-w-0 break-words">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -409,23 +409,23 @@ export default function ProjectDetails() {
               id="delivery"
               className="scroll-mt-24 border-t border-(--line-soft) pt-8"
             >
-              <div className="grid gap-8 md:grid-cols-2">
-                <div>
+              <div className="grid min-w-0 gap-8 md:grid-cols-2">
+                <div className="min-w-0">
                   <span className="eyebrow">Implementation</span>
                   <h2 className="section-title mt-3">What I implemented</h2>
-                  <p className="mt-3 text-sm leading-7 text-(--text-2) md:text-base">
+                  <p className="mt-3 text-sm leading-7 text-(--text-2) break-words md:text-base">
                     {project.solution}
                   </p>
                 </div>
 
                 {project.services?.length > 0 && (
-                  <div>
+                  <div className="min-w-0">
                     <span className="eyebrow">Individual Contribution</span>
                     <ul className="mt-4 space-y-2.5 border-t border-(--line-soft) pt-3 text-sm leading-6 text-(--text-2)">
                       {project.services.map((item) => (
-                        <li key={item} className="flex gap-2.5">
-                          <span className="text-(--brand-1)">•</span>
-                          <span>{item}</span>
+                        <li key={item} className="flex min-w-0 gap-2.5">
+                          <span className="shrink-0 text-(--brand-1)">•</span>
+                          <span className="min-w-0 break-words">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -434,13 +434,15 @@ export default function ProjectDetails() {
               </div>
 
               {project.process?.length > 0 && (
-                <div className="mt-8 grid gap-5 border-t border-(--line-soft) pt-6 sm:grid-cols-2">
+                <div className="mt-8 grid min-w-0 gap-5 border-t border-(--line-soft) pt-6 sm:grid-cols-2">
                   {project.process.map((step, index) => (
-                    <div key={step} className="flex gap-3">
-                      <span className="font-(--font-display) text-lg text-(--brand-1)">
+                    <div key={step} className="flex min-w-0 gap-3">
+                      <span className="shrink-0 font-(--font-display) text-lg text-(--brand-1)">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <p className="text-sm leading-6 text-(--text-2)">{step}</p>
+                      <p className="min-w-0 text-sm leading-6 text-(--text-2) break-words">
+                        {step}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -456,11 +458,11 @@ export default function ProjectDetails() {
                 eyebrow="Results"
                 title="Delivered outcomes"
               />
-              <div className="mt-6 grid gap-3.5 md:grid-cols-2">
+              <div className="mt-6 grid min-w-0 gap-3.5 md:grid-cols-2">
                 {(project.results ?? []).map((item) => (
                   <div
                     key={item}
-                    className="rounded-xl border border-(--line-soft) bg-(--surface-1) p-4 text-sm leading-6 text-(--text-1)"
+                    className="min-w-0 rounded-xl border border-(--line-soft) bg-(--surface-1) p-4 text-sm leading-6 text-(--text-1) break-words"
                   >
                     {item}
                   </div>
@@ -472,9 +474,11 @@ export default function ProjectDetails() {
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
                     Key takeaways & attribution
                   </p>
-                  <ul className="mt-2.5 space-y-1.5 text-sm text-(--text-2)">
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-(--text-2) break-words">
                     {project.highlights.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item} className="break-words">
+                        {item}
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -485,14 +489,14 @@ export default function ProjectDetails() {
             {project.github && (
               <section
                 id="readme"
-                className="scroll-mt-24 border-t border-(--line-soft) pt-8"
+                className="min-w-0 scroll-mt-24 border-t border-(--line-soft) pt-8"
               >
                 <SectionHeading
                   eyebrow="Technical notes"
                   title="Repository README"
                   description="Supporting technical documentation fetched directly from GitHub."
                 />
-                <article className="premium-prose prose mt-6 max-w-none prose-headings:scroll-mt-24 prose-p:text-(--text-2) prose-li:text-(--text-2) prose-strong:text-(--text-1) prose-code:text-(--brand-1)">
+                <article className="premium-prose prose mt-6 w-full min-w-0 max-w-none break-words prose-headings:scroll-mt-24 prose-p:text-(--text-2) prose-li:text-(--text-2) prose-strong:text-(--text-1) prose-code:text-(--brand-1)">
                   {loading ? (
                     <p className="text-(--text-2)">Loading README...</p>
                   ) : readme ? (
@@ -512,6 +516,17 @@ export default function ProjectDetails() {
                             <h2 id={slugifyHeading(headingText)} {...props} />
                           );
                         },
+                        pre: ({ ...props }) => (
+                          <pre
+                            className="max-w-full overflow-x-auto"
+                            {...props}
+                          />
+                        ),
+                        table: ({ ...props }) => (
+                          <div className="w-full overflow-x-auto">
+                            <table {...props} />
+                          </div>
+                        ),
                       }}
                     >
                       {readme}

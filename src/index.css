@@ -227,6 +227,7 @@ main {
   color: var(--text-2);
   font-size: 1.02rem;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 /* Editorial buttons */
@@ -401,16 +402,48 @@ main {
 /* Rich text container */
 .premium-prose {
   color: var(--text-2);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .premium-prose :where(h1, h2, h3, h4) {
   color: var(--text-1);
   font-family: var(--font-display);
   letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
 }
 
 .premium-prose a {
   color: var(--brand-1);
+  overflow-wrap: anywhere;
+}
+
+.premium-prose :where(code) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.premium-prose :where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.premium-prose :where(pre code) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.premium-prose :where(img, video, svg) {
+  max-width: 100%;
+  height: auto;
+}
+
+.premium-prose :where(table) {
+  max-width: 100%;
 }
 
 /* Mobile responsive adjustments */

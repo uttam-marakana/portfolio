@@ -41,14 +41,28 @@ export default function ReadmeTOC({ content }) {
 
   return (
     <motion.nav
+      aria-label="README table of contents"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
+      className="min-w-0 max-w-full border-t border-(--line-soft) pt-6 xl:sticky xl:top-24 xl:w-60 xl:self-start xl:border-t-0 xl:border-l xl:pt-0 xl:pl-6"
     >
-      <ul>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
+        On this README
+      </p>
+      <ul className="space-y-2 text-sm">
         {headings.map((h) => (
-          <li key={h.id} className={active === h.id ? "active" : ""}>
-            <a href={`#${h.id}`}>{h.text}</a>
+          <li key={h.id}>
+            <a
+              href={`#${h.id}`}
+              className={`block break-words transition-colors hover:text-(--brand-1) ${
+                active === h.id
+                  ? "font-medium text-(--brand-1)"
+                  : "text-(--text-2)"
+              }`}
+            >
+              {h.text}
+            </a>
           </li>
         ))}
       </ul>
