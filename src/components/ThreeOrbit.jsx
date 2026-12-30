@@ -20,6 +20,7 @@ export default function ThreeOrbit({ projects = [] }) {
   );
   const reducedMotionRef = useRef(false);
   const pointer = useRef({ x: 0, y: 0 });
+  const baseZRef = useRef(5.4);
   const modeRef = useRef(activeMode);
   const isDarkRef = useRef(theme === "dark");
 
@@ -44,7 +45,7 @@ export default function ThreeOrbit({ projects = [] }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.z = 5.2;
+    camera.position.set(0, 0, baseZRef.current);
 
     let renderer;
     try {
@@ -54,6 +55,9 @@ export default function ThreeOrbit({ projects = [] }) {
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
     mount.appendChild(renderer.domElement);
 
     const dark = theme === "dark";
@@ -105,7 +109,7 @@ export default function ThreeOrbit({ projects = [] }) {
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
     knotGroup.add(knotMesh);
-    knotGroup.visible = activeMode === "commerce";
+    knotGroup.visible = modeRef.current === "commerce";
     scene.add(knotGroup);
 
     // Group 3: Node Field (3D Spherical Particle Constellation)
@@ -136,8 +140,17 @@ export default function ThreeOrbit({ projects = [] }) {
 
     const resize = () => {
       const { width, height } = mount.getBoundingClientRect();
+      if (width === 0 || height === 0) return;
+
+      const aspect = width / height;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height, false);
-      camera.aspect = width / Math.max(height, 1);
+      camera.aspect = aspect;
+
+      const nextBaseZ = aspect < 1.05 ? Math.min(5.4 / aspect, 10.5) : 5.4;
+      baseZRef.current = nextBaseZ;
+      camera.position.z = nextBaseZ;
+      camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
     };
     resize();
@@ -183,6 +196,10 @@ export default function ThreeOrbit({ projects = [] }) {
 
         camera.position.x += (targetX * 0.45 - camera.position.x) * 0.04;
         camera.position.y += (-targetY * 0.35 - camera.position.y) * 0.04;
+        camera.position.z += (baseZRef.current - camera.position.z) * 0.08;
+        camera.lookAt(0, 0, 0);
+      } else {
+        camera.position.set(0, 0, baseZRef.current);
         camera.lookAt(0, 0, 0);
       }
 
@@ -211,13 +228,13 @@ export default function ThreeOrbit({ projects = [] }) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [theme, activeMode]);
+  }, [theme]);
 
   const featuredNodes = projects.slice(0, 4);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-      <div className="space-y-4">
+    <div className="grid min-w-0 gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap gap-2">
           {modelModes.map((mode) => {
             const isActive = activeMode === mode.id;
@@ -226,7 +243,7 @@ export default function ThreeOrbit({ projects = [] }) {
                 key={mode.id}
                 type="button"
                 onClick={() => setActiveMode(mode.id)}
-                className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:px-4 ${
                   isActive
                     ? "text-(--surface-0)"
                     : "border border-(--line-soft) text-(--text-2) hover:text-(--text-1)"
@@ -245,7 +262,7 @@ export default function ThreeOrbit({ projects = [] }) {
           })}
         </div>
 
-        <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-(--line-soft) bg-(--surface-1) sm:h-80">
+        <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-(--line-soft) bg-(--surface-1) sm:h-80 lg:h-96">
           <div
             ref={mountRef}
             aria-label="Interactive Three.js 3D model visualization"
@@ -253,9 +270,9 @@ export default function ThreeOrbit({ projects = [] }) {
             className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
           />
 
-          <div className="pointer-events-none absolute inset-x-4 bottom-3 flex items-center justify-between text-[0.68rem] uppercase tracking-[0.16em] text-(--text-2)">
-            <span>Move pointer to orbit</span>
-            <span>WebGL · Three.js</span>
+          <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 text-[0.6rem] uppercase tracking-[0.12em] text-(--text-2) sm:inset-x-4 sm:bottom-3 sm:text-[0.68rem] sm:tracking-[0.16em]">
+            <span className="truncate">Move pointer to orbit</span>
+            <span className="shrink-0">WebGL · Three.js</span>
           </div>
 
           <div className="pointer-events-none absolute inset-0 z-10">
@@ -268,7 +285,7 @@ export default function ThreeOrbit({ projects = [] }) {
                   aria-label={`Inspect ${project.title}`}
                   style={{
                     left: `${16 + index * 21}%`,
-                    top: `${20 + (index % 2) * 44}%`,
+                    top: `${22 + (index % 2) * 44}%`,
                   }}
                   animate={{ scale: isSelected ? 1.28 : [1, 1.15, 1] }}
                   transition={{
@@ -277,7 +294,7 @@ export default function ThreeOrbit({ projects = [] }) {
                     delay: index * 0.2,
                   }}
                   onClick={() => setSelectedProject(project)}
-                  className={`pointer-events-auto absolute flex h-7 w-7 items-center justify-center rounded-full border text-[0.65rem] font-semibold transition-colors ${
+                  className={`pointer-events-auto absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[0.65rem] font-semibold transition-colors ${
                     isSelected
                       ? "border-(--brand-1) bg-(--brand-1) text-(--button-text)"
                       : "border-(--line-strong) bg-(--surface-2) text-(--text-1) hover:border-(--brand-1)"
@@ -291,7 +308,7 @@ export default function ThreeOrbit({ projects = [] }) {
         </div>
       </div>
 
-      <div className="min-h-60 rounded-2xl border border-(--line-soft) bg-(--surface-2) p-6">
+      <div className="min-h-52 min-w-0 rounded-2xl border border-(--line-soft) bg-(--surface-2) p-5 sm:min-h-60 sm:p-6">
         <AnimatePresence mode="wait">
           {selectedProject ? (
             <motion.div
