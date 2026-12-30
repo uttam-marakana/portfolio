@@ -1333,77 +1333,88 @@ const projectsData = [
       "I built a modular workspace covering 12+ dedicated views: real-time Markets, Option Chain matrix, Strategy Backtest Lab (with slippage and brokerage modeling), AI Trading Copilot (powered by Gemini and explicitly blocked from executing live trades), a Trade Thesis builder with live R:R math, Historical Analytics, Portfolio & Risk stress testing, and a strict Paper Broker gateway.",
     impact:
       "Delivers a cohesive, process-first trading operating system that prioritizes evidence-based setups, disciplined risk boundaries, and repeatable execution over raw chart watching.",
-    image:
-      "/assets/images/projects/ReactJS/Mark_Intelligence/00_Mark_Intelligence_Project_Banner_Card.webp",
+    image: "/assets/images/projects/mark-Intellegence.png",
     gallery: [
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/01_Mark_Intelligence_Markets_Dashboard.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/01_Mark_Intelligence_Markets_Dashboard.webp",
         alt: "Markets Intelligence Dashboard",
         caption:
           "Markets command center with live index KPIs, price structure indicators, and nearest 8 strikes positioning.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/02_Mark_Intelligence_NIFTY_Market_View.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/02_Mark_Intelligence_NIFTY_Market_View.webp",
         alt: "NIFTY Live Chart and Paper Order Panel",
         caption:
           "Interactive NIFTY 15m candlestick chart with EMA/pattern overlays and a safe paper-trading order ticket.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/03_Mark_Intelligence_Backtest_Lab.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/03_Mark_Intelligence_Backtest_Lab.webp",
         alt: "Strategy Backtest Lab",
         caption:
           "Historical strategy replay with modeled slippage/brokerage, equity curve, drawdown, and trade-by-trade logs.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/04_Mark_Intelligence_Option_Chain_Matrix.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/04_Mark_Intelligence_Option_Chain_Matrix.webp",
         alt: "Derivatives Option Chain Matrix",
         caption:
           "Full option chain matrix displaying strikes, premiums, Open Interest (OI), IV skew, and Greeks.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/05_Mark_Intelligence_Trading_Copilot.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/05_Mark_Intelligence_Trading_Copilot.webp",
         alt: "AI Trading Copilot",
         caption:
           "Evidence-bound AI decision-support assistant outlining bullish, bearish, and neutral scenarios without trade execution access.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/06_Mark_Intelligence_Historical_Analytics.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/06_Mark_Intelligence_Historical_Analytics.webp",
         alt: "Historical Performance Analytics",
         caption:
           "Equity curve, drawdown chart, setup performance breakdown, and behavioral decision-pattern tracking.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/07_Mark_Intelligence_Decision_Analyzer.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/07_Mark_Intelligence_Decision_Analyzer.webp",
         alt: "Decision Engine Analyzer",
         caption:
           "Scenario engine combining market regime, technical score, PCR, and support/resistance zones into a trade thesis.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/08_Mark_Intelligence_Trade_Thesis_Builder.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/08_Mark_Intelligence_Trade_Thesis_Builder.webp",
         alt: "Trade Thesis Builder Modal",
         caption:
           "Structured trade planner for Indices and Stocks with automated lot sizing, risk, reward, R:R, and quality score calculation.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/09_Mark_Intelligence_Broker_Connection.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/09_Mark_Intelligence_Broker_Connection.webp",
         alt: "Broker Connection and Safety Controls",
         caption:
           "Upstox API synchronization and paper-mode execution gateway with live order submission explicitly disabled.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/10_Mark_Intelligence_Portfolio_Risk.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/10_Mark_Intelligence_Portfolio_Risk.webp",
         alt: "Portfolio and Risk Intelligence",
         caption:
           "Exposure monitoring, net portfolio Greeks (Delta, Gamma, Theta, Vega), and modeled scenario stress tests.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/11_Mark_Intelligence_Market_Context_Derivatives.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/11_Mark_Intelligence_Market_Context_Derivatives.webp",
         alt: "Market Context Derivatives View",
         caption:
           "Strike-level Call/Put OI buildup, PCR, and Max Pain context integrated directly beneath live market views.",
       },
       {
-        src: "/assets/images/projects/ReactJS/Mark_Intelligence/12_Mark_Intelligence_Workspace_Settings.webp",
+        image:
+          "/assets/images/projectGalleries/ReactJS/ReactJs-Website/TradeOSDashboard/12_Mark_Intelligence_Workspace_Settings.webp",
         alt: "Workspace Settings and Diagnostics",
         caption:
           "Centralized risk preferences, default analysis parameters, notification rules, and backend health diagnostics.",
