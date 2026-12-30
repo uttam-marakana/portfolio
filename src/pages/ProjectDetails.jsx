@@ -184,7 +184,7 @@ export default function ProjectDetails() {
                 </h1>
               </MaskReveal>
               <Reveal delay={0.12} y={12}>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-(--text-2) break-words md:text-lg">
+                <p className="mt-4 max-w-2xl text-base leading-7 text-(--text-2) wrap-break-word md:text-lg">
                   {project.overview}
                 </p>
               </Reveal>
@@ -233,25 +233,25 @@ export default function ProjectDetails() {
           <div className="mt-8 grid min-w-0 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="metric-card min-w-0">
               <p className="metric-label">Role</p>
-              <p className="mt-1.5 text-sm font-medium text-(--text-1) break-words">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1) wrap-break-word">
                 {project.role}
               </p>
             </div>
             <div className="metric-card min-w-0">
               <p className="metric-label">Sector</p>
-              <p className="mt-1.5 text-sm font-medium text-(--text-1) break-words">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1) wrap-break-word">
                 {project.sector}
               </p>
             </div>
             <div className="metric-card min-w-0">
               <p className="metric-label">Timeline</p>
-              <p className="mt-1.5 text-sm font-medium text-(--text-1) break-words">
+              <p className="mt-1.5 text-sm font-medium text-(--text-1) wrap-break-word">
                 {project.timeline}
               </p>
             </div>
             <div className="metric-card min-w-0">
               <p className="metric-label">Stack</p>
-              <p className="mt-1.5 text-sm text-(--text-1) break-words">
+              <p className="mt-1.5 text-sm text-(--text-1) wrap-break-word">
                 {(project.stack ?? []).slice(0, 4).join(" · ")}
               </p>
             </div>
@@ -297,7 +297,7 @@ export default function ProjectDetails() {
                     />
                   </div>
                   <div className="flex min-w-0 flex-col gap-3 border-t border-(--line-soft) p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="min-w-0 text-sm leading-6 text-(--text-2) break-words">
+                    <p className="min-w-0 text-sm leading-6 text-(--text-2) wrap-break-word">
                       {galleryItems[activeGalleryIndex]?.caption}
                     </p>
                     {galleryItems.length > 1 && (
@@ -383,7 +383,7 @@ export default function ProjectDetails() {
                 <div className="min-w-0">
                   <span className="eyebrow">Problem</span>
                   <h2 className="section-title mt-3">What needed to improve</h2>
-                  <p className="mt-3 text-sm leading-7 text-(--text-2) break-words md:text-base">
+                  <p className="mt-3 text-sm leading-7 text-(--text-2) wrap-break-word md:text-base">
                     {project.problem}
                   </p>
                 </div>
@@ -395,7 +395,7 @@ export default function ProjectDetails() {
                       {project.constraints.map((item) => (
                         <li key={item} className="flex min-w-0 gap-2.5">
                           <span className="shrink-0 text-(--brand-1)">—</span>
-                          <span className="min-w-0 break-words">{item}</span>
+                          <span className="min-w-0 wrap-break-word">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -413,7 +413,7 @@ export default function ProjectDetails() {
                 <div className="min-w-0">
                   <span className="eyebrow">Implementation</span>
                   <h2 className="section-title mt-3">What I implemented</h2>
-                  <p className="mt-3 text-sm leading-7 text-(--text-2) break-words md:text-base">
+                  <p className="mt-3 text-sm leading-7 text-(--text-2) wrap-break-word md:text-base">
                     {project.solution}
                   </p>
                 </div>
@@ -425,7 +425,7 @@ export default function ProjectDetails() {
                       {project.services.map((item) => (
                         <li key={item} className="flex min-w-0 gap-2.5">
                           <span className="shrink-0 text-(--brand-1)">•</span>
-                          <span className="min-w-0 break-words">{item}</span>
+                          <span className="min-w-0 wrap-break-word">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -440,7 +440,7 @@ export default function ProjectDetails() {
                       <span className="shrink-0 font-(--font-display) text-lg text-(--brand-1)">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <p className="min-w-0 text-sm leading-6 text-(--text-2) break-words">
+                      <p className="min-w-0 text-sm leading-6 text-(--text-2) wrap-break-word">
                         {step}
                       </p>
                     </div>
@@ -462,7 +462,7 @@ export default function ProjectDetails() {
                 {(project.results ?? []).map((item) => (
                   <div
                     key={item}
-                    className="min-w-0 rounded-xl border border-(--line-soft) bg-(--surface-1) p-4 text-sm leading-6 text-(--text-1) break-words"
+                    className="min-w-0 rounded-xl border border-(--line-soft) bg-(--surface-1) p-4 text-sm leading-6 text-(--text-1) wrap-break-word"
                   >
                     {item}
                   </div>
@@ -474,9 +474,9 @@ export default function ProjectDetails() {
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-(--text-2)">
                     Key takeaways & attribution
                   </p>
-                  <ul className="mt-2.5 space-y-1.5 text-sm text-(--text-2) break-words">
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-(--text-2) wrap-break-word">
                     {project.highlights.map((item) => (
-                      <li key={item} className="break-words">
+                      <li key={item} className="wrap-break-word">
                         {item}
                       </li>
                     ))}
@@ -496,7 +496,7 @@ export default function ProjectDetails() {
                   title="Repository README"
                   description="Supporting technical documentation fetched directly from GitHub."
                 />
-                <article className="premium-prose prose mt-6 w-full min-w-0 max-w-none break-words prose-headings:scroll-mt-24 prose-p:text-(--text-2) prose-li:text-(--text-2) prose-strong:text-(--text-1) prose-code:text-(--brand-1)">
+                <article className="premium-prose prose mt-6 w-full min-w-0 max-w-none wrap-break-word prose-headings:scroll-mt-24 prose-p:text-(--text-2) prose-li:text-(--text-2) prose-strong:text-(--text-1) prose-code:text-(--brand-1)">
                   {loading ? (
                     <p className="text-(--text-2)">Loading README...</p>
                   ) : readme ? (

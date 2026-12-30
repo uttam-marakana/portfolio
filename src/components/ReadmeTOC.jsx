@@ -55,7 +55,7 @@ export default function ReadmeTOC({ content }) {
           <li key={h.id}>
             <a
               href={`#${h.id}`}
-              className={`block break-words transition-colors hover:text-(--brand-1) ${
+              className={`block wrap-break-word transition-colors hover:text-(--brand-1) ${
                 active === h.id
                   ? "font-medium text-(--brand-1)"
                   : "text-(--text-2)"

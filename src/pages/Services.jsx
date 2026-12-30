@@ -165,7 +165,7 @@ export default function Services() {
 
                     <div className="min-w-0">
                       <span className="eyebrow">{service.eyebrow}</span>
-                      <h3 className="mt-2 font-(--font-display) text-2xl font-semibold break-words">
+                      <h3 className="mt-2 font-(--font-display) text-2xl font-semibold wrap-break-word">
                         {service.title}
                       </h3>
                       <p className="mt-3 text-sm leading-6 text-(--text-2) md:text-base">
@@ -177,7 +177,7 @@ export default function Services() {
                       {service.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="min-w-0 rounded-xl border border-(--line-soft) bg-(--surface-2) p-3.5 text-sm leading-6 text-(--text-1) break-words transition-colors hover:border-(--line-strong)"
+                          className="min-w-0 rounded-xl border border-(--line-soft) bg-(--surface-2) p-3.5 text-sm leading-6 text-(--text-1) wrap-break-word transition-colors hover:border-(--line-strong)"
                         >
                           {item}
                         </li>
@@ -309,7 +309,7 @@ export default function Services() {
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                       className="flex w-full items-center justify-between gap-4 text-left font-medium text-(--text-1)"
                     >
-                      <span className="min-w-0 break-words">{faq.q}</span>
+                      <span className="min-w-0 wrap-break-word">{faq.q}</span>
                       <span className="shrink-0 text-lg text-(--brand-1)">
                         {isOpen ? "−" : "+"}
                       </span>

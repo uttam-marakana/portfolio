@@ -39,7 +39,7 @@ export default function ProjectCard({ project }) {
             </div>
 
             <div className="mt-2 flex items-start justify-between gap-3">
-              <h3 className="min-w-0 font-(--font-display) text-2xl font-semibold leading-snug text-(--text-1) break-words transition-colors group-hover:text-(--brand-1)">
+              <h3 className="min-w-0 font-(--font-display) text-2xl font-semibold leading-snug text-(--text-1) wrap-break-word transition-colors group-hover:text-(--brand-1)">
                 {project.title}
               </h3>
               <span

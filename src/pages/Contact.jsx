@@ -225,7 +225,7 @@ export default function Contact() {
                   <p className="metric-label">Direct email</p>
                   <a
                     href={`mailto:${personal.email}`}
-                    className="mt-1.5 block break-words text-lg font-medium text-(--text-1) hover:text-(--brand-1)"
+                    className="mt-1.5 block wrap-break-word text-lg font-medium text-(--text-1) hover:text-(--brand-1)"
                   >
                     {personal.email}
                   </a>
