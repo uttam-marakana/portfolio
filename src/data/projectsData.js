@@ -1441,6 +1441,7 @@ const projectsData = [
       "Present dense derivatives, backtest, and charting data cleanly without visual clutter",
       "Enforce strict execution safety boundaries so AI and analytics services cannot trigger live broker orders",
       "Maintain consistent risk calculations across paper trading, thesis planning, and portfolio views",
+      "Full live market feeds require an authenticated Upstox user login; non-Upstox users run in demo mode with a few feature limitations",
     ],
     process: [
       "Architected a unified dark-mode workspace spanning Markets, Option Chain, Backtest Lab, Analyzer, Copilot, Journal, and Risk modules",
@@ -1459,6 +1460,7 @@ const projectsData = [
       "Evidence-bound AI Trading Copilot (Gemini) restricted from live order execution",
       "Structured Trade Thesis builder for Indices & Stocks with automated lot math and live R:R previews",
       "Dedicated Paper Broker gateway with server-side execution locks and Portfolio Greeks stress testing",
+      "* Note: The current live demo works with an Upstox user login; other visitors can explore in demo mode with a few limitations.",
     ],
   },
 

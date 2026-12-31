@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
 export default function BackButton({
+  to,
   fallback = "/",
   label = "Back",
   className = "",
@@ -10,6 +11,13 @@ export default function BackButton({
   const location = useLocation();
 
   const handleClick = () => {
+    if (to) {
+      if (location.pathname !== to) {
+        navigate(to);
+      }
+      return;
+    }
+
     if (typeof window !== "undefined" && window.history.state?.idx > 0) {
       navigate(-1);
       return;

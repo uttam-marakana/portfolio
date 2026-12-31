@@ -171,7 +171,9 @@ export default function ProjectDetails() {
       {/* 01. Project Hero & 02. Overview Strip */}
       <section className="pt-5 pb-7 md:pt-7 md:pb-9">
         <Container>
-          <BackButton fallback="/projects" />
+          <BackButton
+            to={project.tech ? `/projects/${project.tech}` : "/projects"}
+          />
 
           <div className="mt-5 grid min-w-0 gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="min-w-0">
