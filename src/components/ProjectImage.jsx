@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const IMAGE_CACHE_VERSION = "20261231";
+
 export default function ProjectImage({
   src,
   alt,
@@ -8,8 +10,12 @@ export default function ProjectImage({
   decoding = "async",
 }) {
   const [failedSrc, setFailedSrc] = useState(null);
+  const resolvedSrc =
+    src && src.startsWith("/assets/images/") && !src.includes("?")
+      ? `${src}?v=${IMAGE_CACHE_VERSION}`
+      : src;
 
-  if (!src || failedSrc === src) {
+  if (!resolvedSrc || failedSrc === resolvedSrc) {
     return (
       <div
         role="img"
@@ -23,12 +29,12 @@ export default function ProjectImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading={loading}
       decoding={decoding}
       className={className}
-      onError={() => setFailedSrc(src)}
+      onError={() => setFailedSrc(resolvedSrc)}
     />
   );
 }
