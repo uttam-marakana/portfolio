@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { FaReact, FaShopify } from "react-icons/fa";
 import PageTransition from "../components/PageTransition";
 import ProjectCard from "../components/ProjectCard";
-import BackButton from "../components/BackButton";
 import {
   Container,
   InteractiveCard,
@@ -137,9 +136,7 @@ export default function Projects() {
     <PageTransition>
       <section className="pt-5 pb-7 md:pt-7 md:pb-9">
         <Container>
-          <BackButton fallback="/" />
-
-          <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <SectionHeading
               as="h1"
               eyebrow="Project library"

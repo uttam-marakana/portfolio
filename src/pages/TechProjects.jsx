@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import { FaReact, FaShopify } from "react-icons/fa";
 import ProjectCard from "../components/ProjectCard";
 import PageTransition from "../components/PageTransition";
-import BackButton from "../components/BackButton";
 import { Container, Reveal, Section, SectionHeading, TextLink } from "../components/ui";
 import { SearchContext } from "../context/search-context";
 import { useSiteContent } from "../context/siteContent-context";
@@ -132,9 +131,7 @@ export default function TechProjects() {
     <PageTransition>
       <section className="pt-5 pb-7 md:pt-7 md:pb-9">
         <Container>
-          <BackButton fallback="/projects" />
-
-          <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
               <div className="flex items-center gap-3">
                 {isShopify ? (
